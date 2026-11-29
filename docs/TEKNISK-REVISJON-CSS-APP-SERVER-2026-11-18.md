@@ -280,3 +280,21 @@ Denne oversikten er en **faktisk filkartlegging**, ikke en påstand om at `app.j
 **Regresjon:** Ny `tests/test-source-presentation.cjs` utfører de faktiske hjelpefunksjonene i isolert JS-miljø og kontrollerer norsk sortering (inkludert `Ø` før `Å`), manglende input, kildetypeetiketter, gyldig/utløpt/kommende avtaleperiode, urimelige datoperioder, uforandret inputliste og scriptrekkefølge. Testen er koblet til `npm run test-sourcebank` og dermed normal `npm test`. `tests/test-public-assets.cjs` krever at filen leveres gjennom Express. Nye tester bruker ingen ekstern KI.
 
 **Begrensning:** Dette er en modulær arkitekturrevisjon med avgrenset testdekning, ikke en fagsjekk av kildebanken eller en påstand om at `app.js` er ferdig refaktorert. Enkelte tidligere, mellomliggende commits kan være røde fordi `index.html` og servernes offentlige filsett ble oppdatert sekvensielt. **Sluttstatus må kontrolleres på seneste commit** i GitHub Actions, ikke tillegges en ufullstendig mellomversjon.
+
+
+## Etterkontroll 30.11.2026 – utestående kodegjeld før innlevering
+
+Denne etterkontrollen gjelder revisjonsgren `quality/final-claude-review-20261130`, **ikke** de historiske linjetallene i første gjennomgang.
+
+| Fil | Fysiske linjer på revisjonsgrenen | Tolkning |
+| --- | ---: | --- |
+| `app.js` | 4 483 | Fortsatt stor, samler flere UI-ansvarsområder; fullstendig oppdeling er **ikke** gjennomført |
+| `server.js` | 1 979 | Eksisterende HTTP-ratelimiter er flyttet uendret til `src/server/rate-limit.js` |
+| `styles-overrides.css` | 1 507 | 354 `!important`, fortsatt vesentlig overstyringsgjeld |
+| `styles-responsive.css` | 1 773 | 263 `!important`, fortsatt behov for kaskadekontroll |
+
+Ny separat kontrakttest verifiserer limiterens 429-/Retry-After-kontrakt og isolasjon mellom IP-adresser. I CSS er kun to tidligere, identisk gjentatte regler for hjelpekilder fjernet. Dette er **avgrensede, funksjonsbevarende endringer**, ikke en påstand om at all strukturell gjeld er fjernet.
+
+**Hvorfor ikke gjøre full omskriving nå?** Sikkerhetsgrenser, autentisering, frontend-hendelser, PWA og CSS-kaskade er tett koblet. Stor refaktorering tett på levering kan forverre stabilitet selv om kildefilene blir kortere. Neste naturlige forbedring etter innlevering er å dele klienten etter brukerflyt og serveren etter API-domene, hver med nettleser-/integrasjonsbevis. Kildekontroll og Quality Gate må fortsatt kjøres på faktisk merge-commit.
+
+**Git-struktur:** 14 gamle arbeidsgrener kan knyttes til allerede flettede PR-er. `scripts/prune-merged-branches.ps1` gir en SHA-kontrollert forhåndsvisning og en eksplisitt `-Apply`-modus for opprydding fra en autentisert lokal Git-klone. Grener slettes **ikke** ved å opprette skriptet; `main` og `pilot-ux-v20.11` er unntatt.
