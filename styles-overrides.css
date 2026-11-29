@@ -925,9 +925,7 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 
 /* v20.11.51 GJENOPPRETT GAMMEL HJELP-KILDEVISNING */
 
-#help-view .resource-links li{margin:8px 0}
 #help-view .resource-links a{color:var(--accent);font-weight:650}
-#help-view .resource-links a:hover{text-decoration:underline}
 #help-view .help-sector-source-summary{display:grid;gap:8px}
 #help-view .help-mini-source-group{border-top:1px solid var(--border);padding-top:8px}
 #help-view .help-mini-source-group:first-child{border-top:0;padding-top:0}
