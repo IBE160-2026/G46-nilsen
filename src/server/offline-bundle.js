@@ -107,7 +107,9 @@ export function buildOfflineBundle(root,out,{trackedFiles,revision}={}){
       fs.mkdirSync(path.dirname(target),{recursive:true});
       fs.copyFileSync(src,target);
     }
-    fs.cpSync(depDir,path.join(out,"node_modules"),{recursive:true,dereference:false});
+    // npm creates relative symlinks in node_modules/.bin. Preserve them verbatim:
+    // the default cp behavior rewrites links to absolute build-machine paths.
+    fs.cpSync(depDir,path.join(out,"node_modules"),{recursive:true,dereference:false,verbatimSymlinks:true});
     const files=walkFiles(out).map(absolute=>{
       const relative=path.relative(out,absolute).split(path.sep).join("/");
       const stat=fs.lstatSync(absolute);
