@@ -891,8 +891,7 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 }
 
 /* v20.11.50 TVING TYDELIGE PILER I HJELP-KILDEBANK */
-#help-source-library .help-source-category>summary,
-#help-source-library .source-group>summary{
+#help-source-library .help-source-category>summary{
   min-height:54px !important;
   padding:14px 48px 14px 16px !important;
   font-size:1rem !important;
@@ -903,6 +902,8 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   min-height:46px !important;
   padding:12px 44px 12px 14px !important;
   font-size:.95rem !important;
+  font-weight:800 !important;
+  line-height:1.3 !important;
 }
 #help-source-library .help-source-category>summary::after,
 #help-source-library .source-group>summary::after{
