@@ -11,6 +11,7 @@
     "test-internal-network": "node tests/test-internal-network-readiness.mjs && node tests/test-internal-provider-http.mjs && node tests/test-internal-chat-adapter.mjs && node tests/test-offline-approved-evidence.mjs",
     "sources:inventory": "node scripts/mirror-sources.mjs",
     "sources:mirror": "node scripts/mirror-sources.mjs --download",
+    "offline:preflight": "node scripts/check-offline-readiness.mjs",
     "test-ai": "node tests/test-ai.js",
     "test-ai:full": "node tests/test-ai.js --all",
     "test-ai:stress": "node tests/test-ai-stress.js",
