@@ -39,6 +39,10 @@ function walkFiles(root){
   return entries;
 }
 export function trackedProjectFiles(root){
+  // A commit ID must identify the exact source files being packaged.
+  const changes=execFileSync("git",["status","--porcelain","--untracked-files=no"],{
+    cwd:root,encoding:"utf8"}).trim();
+  if(changes)throw new Error("BUNDLE_TRACKED_FILES_NOT_CLEAN");
   const names=execFileSync("git",["ls-files","-z"],{cwd:root,encoding:"buffer"})
     .toString("utf8").split("\0").filter(Boolean);
   const revision=execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim();
