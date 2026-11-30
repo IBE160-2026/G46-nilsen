@@ -37,3 +37,8 @@ Kilde-ID må finnes i de 167 registrerte oppføringene. `sha256` er nøyaktig SH
 Sett `INTERNAL_SOURCE_PACKAGE_DIR=/intern/sti/approved-source-package`. Applikasjonen leser pakken ved oppstart og avviser ugyldige ID-er, feil filnavn, manglende godkjenning og kontrollsumavvik. Med tom eller ikke-konfigurert pakke brukes **ingen** registrerte eksterne URL-er som dokumenterte offline-kilder. Godkjente utdrag kan hentes deterministisk blant allerede utvalgte kandidater og legges til KI-prompten med rett kilde-ID. Innføringen gir **lokal tekstgjenfinning**, ikke semantisk vektorsøk eller en full RAG-arkitektur.
 
 Et utvalg med 167 oppføringer i registeret er fortsatt **ikke** 167 innholdsgodkjente dokumenter. Før faktisk drift må man ha kontroll på manglende kilder, gyldighet, systemets håndtering av senere regelendringer og en faglig attestert komplett pakke. Automatisk intern test kan verifisere teknisk kontrollsum og ruting, men ikke juridisk korrekthet.
+
+
+## Kontroll før intern utrulling
+
+Kjør `npm run offline:preflight` med intern konfigurasjon. Den leser alle 167 registrerte kilder og rapporterer nøyaktig hvilke som mangler godkjent, kontrollsumverifisert lokalt dokument. Den avslutter med feilstatus når noe mangler. **Et grønt preflight-resultat erstatter ikke test med den faktiske lokale KI-en, autentisering, formell sikkerhetsgodkjenning eller faktisk blokkert ekstern nettverkstrafikk.**
