@@ -216,7 +216,7 @@ async function touch(cdp,selector) {
           containerWidth,heroHeight:panelRect.height,headingFontSize:getComputedStyle(heading).fontSize,
           imageBesideCopy:b.left>=copyRect.right-2,
           sameRow:Math.abs(panelRect.top-b.top)<5,
-          imageFillsPanel:Math.abs(panelRect.bottom-b.bottom)<5,
+          imageFillsPanel:split ? (restRect.top >= b.bottom-2 && restRect.top <= b.bottom+16) : Math.abs(panelRect.bottom-b.bottom)<5,
           titleLeftOfImage:titleRect.right<=b.left+1,
           p:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
           image:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},
