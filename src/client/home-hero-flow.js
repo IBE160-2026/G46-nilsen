@@ -33,6 +33,12 @@
       sample.className = 'hero-intro-measure';
       sample.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;inset:auto;width:' +
         original.getBoundingClientRect().width + 'px;max-width:none;margin:0;';
+      const originalStyle = getComputedStyle(original);
+      sample.style.font = originalStyle.font;
+      sample.style.lineHeight = originalStyle.lineHeight;
+      sample.style.letterSpacing = originalStyle.letterSpacing;
+      sample.style.overflowWrap = originalStyle.overflowWrap;
+      sample.style.whiteSpace = originalStyle.whiteSpace;
       copy.append(sample);
       try {
         const node = sample.firstChild;
