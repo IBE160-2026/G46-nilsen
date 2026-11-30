@@ -783,6 +783,13 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 #home-view .hero-copy {
   min-width: 0;
 }
+#home-view .hero-visual {
+  min-width: 0;
+  margin-left: 0;
+}
+#home-view .hero-visual img {
+  width: 100%;
+}
 #home-view .hero-copy > p[data-content-key="home.hero.intro"] {
   box-sizing: border-box;
   width: 100%;
