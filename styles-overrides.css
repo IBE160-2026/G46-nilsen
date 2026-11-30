@@ -778,60 +778,18 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   }
 }
 
-/* v20.11.8: The introduction belongs to the text column; never stretch it
-   over the picture. At intermediate desktop widths the hero stacks naturally. */
+/* v20.11.9: Preserve the original side-by-side hero image (including its
+   56px faded transition). Constrain ONLY the introduction so it wraps before
+   the image starts; the heading and picture keep their original geometry. */
 #home-view .hero-copy {
   min-width: 0;
-  max-width: 100%;
-  width: 100%;
-}
-/* Preserve two genuinely independent grid tracks on wide screens.
-   A long intro may wrap, but must never paint into the image track. */
-@media (min-width: 1281px) {
-  #home-view .hero-panel {
-    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  }
-  #home-view .hero-copy {
-    padding-right: clamp(16px, 2vw, 32px);
-  }
-}
-#home-view .hero-visual {
-  min-width: 0;
-  margin-left: 0;
-}
-#home-view .hero-visual img {
-  width: 100%;
 }
 #home-view .hero-copy > p[data-content-key="home.hero.intro"] {
   box-sizing: border-box;
-  width: min(100%, 560px);
-  max-width: 100%;
+  width: auto;
+  max-width: min(560px, calc(100% - 66px));
   white-space: normal;
   overflow-wrap: break-word;
-  margin-top: 10px;
-}
-@media (min-width: 641px) and (max-width: 1280px) {
-  #home-view .hero-panel {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 18px 18px 0;
-  }
-  #home-view .hero-copy {
-    padding: 0 0 14px;
-  }
-  #home-view .hero-copy > p[data-content-key="home.hero.intro"] {
-    max-width: 100%;
-  }
-  #home-view .hero-visual {
-    min-width: 0;
-    margin-left: 0;
-  }
-  #home-view .hero-visual img {
-    width: 100%;
-    height: clamp(150px, 22vw, 220px);
-    object-fit: cover;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
 }
 
 /* v20.11.45 Valgfri yrkes-/sektorkontekst */
