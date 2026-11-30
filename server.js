@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import { createRateLimiter } from "./src/server/rate-limit.js";
+import { validateInternalEndpoint } from "./src/server/internal-endpoints.js";
 import { topicCatalog, topicClassificationSchema } from "./src/server/topic-contracts.js";
 import { simulationStyleInstructions, simulationFidelityInstructions, sanitizeSimulationTurns, simulationContextText } from "./src/server/simulation-contracts.js";
 import { historyPayload, rowToHistory } from "./src/server/history-contracts.js";
@@ -37,6 +38,22 @@ const renderCommit = String(process.env.RENDER_GIT_COMMIT || "").trim();
 const buildCommit = /^[0-9a-f]{7,40}$/i.test(renderCommit) ? renderCommit.slice(0, 7) : "";
 const contactEmail = process.env.CONTACT_EMAIL || "";
 const occupationContextEnabled = String(process.env.OCCUPATION_CONTEXT_ENABLED || "false").toLowerCase() === "true";
+// Intranet mode is opt-in and fail-closed. No provider outside approved internal hosts.
+const internalNetworkMode = process.env.INTERNAL_NETWORK_MODE === "1";
+const internalEndpointOptions = {
+  allowedHosts: process.env.INTERNAL_ALLOWED_HOSTS || "",
+  allowHttp: process.env.INTERNAL_ALLOW_HTTP === "1"
+};
+if (internalNetworkMode) {
+  validateInternalEndpoint(process.env.INTERNAL_AI_BASE_URL, internalEndpointOptions);
+  validateInternalEndpoint(process.env.SUPABASE_URL, internalEndpointOptions);
+}
+const internalAiBaseUrl = internalNetworkMode
+  ? validateInternalEndpoint(process.env.INTERNAL_AI_BASE_URL, internalEndpointOptions) : "";
+const internalAiModel = String(process.env.INTERNAL_AI_MODEL || "").trim();
+if (internalNetworkMode && (!internalAiModel || internalAiModel.length > 120 || /[\r\n]/.test(internalAiModel))) {
+  throw new Error("INTERNAL_AI_MODEL_REQUIRED");
+}
 
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
@@ -120,16 +137,17 @@ app.get("/api/public-config", (_req, res) => {
 
 const apiKey = process.env.OPENAI_API_KEY;
 const openRouterApiKey = process.env.OPENROUTER_API_KEY;
-const defaultModel = process.env.OPENAI_MODEL || (openRouterApiKey ? "openrouter/free" : "gpt-5.6-luna");
+const defaultModel = internalNetworkMode ? "internal/local" :
+  (process.env.OPENAI_MODEL || (openRouterApiKey ? "openrouter/free" : "gpt-5.6-luna"));
 // Even if a test forgets the offline fetch guard, both AI providers are bound
 // to the loopback fake when synthetic benchmark mode is explicitly enabled.
 const fakeProviderBase = benchmarkLiveMockOnly
   ? 'http://127.0.0.1:' + process.env.TEST_FAKE_OPENAI_PORT + '/v1' : null;
-const client = apiKey ? new OpenAI({
+const client = !internalNetworkMode && apiKey ? new OpenAI({
   apiKey, timeout: 90000, maxRetries: 0,
   ...(fakeProviderBase ? { baseURL:fakeProviderBase } : {})
 }) : null;
-const openRouterClient = openRouterApiKey ? new OpenAI({
+const openRouterClient = !internalNetworkMode && openRouterApiKey ? new OpenAI({
   apiKey: openRouterApiKey,
   baseURL: fakeProviderBase || "https://openrouter.ai/api/v1",
   timeout: 90000,
@@ -139,10 +157,20 @@ const openRouterClient = openRouterApiKey ? new OpenAI({
     "X-Title": "Samtalestøtte"
   }
 }) : null;
-function hasAnyAiClient(){ return Boolean(client || openRouterClient); }
-function modelClient(modelId){ return AI_MODELS[modelId]?.provider === "openrouter" ? openRouterClient : client; }
+const internalAiClient = internalNetworkMode ? new OpenAI({
+  apiKey: process.env.INTERNAL_AI_API_KEY || "local-no-auth-key",
+  baseURL: internalAiBaseUrl, timeout: 90000, maxRetries: 0
+}) : null;
+function hasAnyAiClient(){ return Boolean(client || openRouterClient || internalAiClient); }
+function modelClient(modelId) {
+  const provider = AI_MODELS[modelId]?.provider;
+  return provider === "internal" ? internalAiClient :
+    provider === "openrouter" ? openRouterClient : client;
+}
 
-const AI_MODELS = {
+const AI_MODELS = internalNetworkMode ? {
+  "internal/local": { label:"Intern KI", tier:"Lukket nett", provider:"internal", inputPerMillion:0, outputPerMillion:0 }
+} : {
   "gpt-5.6-luna": { label: "GPT-5.6 Luna", tier: "Kostnad", provider:"openai", inputPerMillion: 0.20, outputPerMillion: 1.20 },
   "gpt-5.6-terra": { label: "GPT-5.6 Terra", tier: "Balansert", provider:"openai", inputPerMillion: 2.00, outputPerMillion: 12.00 },
   "gpt-5.6-sol": { label: "GPT-5.6 Sol", tier: "Høyest kvalitet", provider:"openai", inputPerMillion: 4.00, outputPerMillion: 20.00 },
@@ -170,8 +198,7 @@ async function getActiveModel() {
       if (candidate && AI_MODELS[candidate]) selected = candidate;
     }
   } catch (_) {}
-  if (!AI_MODELS[selected]) selected = openRouterClient ? 'openrouter/free' : 'gpt-5.6-luna';
-  if (!modelClient(selected)) selected = openRouterClient ? 'openrouter/free' : 'gpt-5.6-luna';
+  if (!AI_MODELS[selected] || !modelClient(selected)) selected = defaultModel;
   activeModelCache = { value: selected, expiresAt: Date.now() + 30000 };
   return selected;
 }
@@ -328,7 +355,16 @@ async function createTrackedResponse(params) {
         "web_search_call.action.sources"
       ])];
     }
-    const response = await selectedClient.responses.create({ ...cleanParams, model: modelUsed });
+    // Internal Responses-compatible APIs do not necessarily implement OpenAI web search.
+    // Never permit a model tool call to leave the closed network.
+    if (internalNetworkMode) {
+      delete cleanParams.tools;
+      delete cleanParams.tool_choice;
+      delete cleanParams.include;
+    }
+    const response = await selectedClient.responses.create({
+      ...cleanParams, model: internalNetworkMode ? internalAiModel : modelUsed
+    });
     const routedModel = AI_MODELS[modelUsed]?.provider === 'openrouter' ? String(response?.model || modelUsed) : modelUsed;
     const usageSummary = await logAiUsage({ functionName, modelUsed:routedModel, response, isTest, benchmarkRunId, benchmarkCaseId, topicId, subtopic });
     Object.defineProperty(response, '__samtalestotteModel', { value:routedModel, enumerable:false });
