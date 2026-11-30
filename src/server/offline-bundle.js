@@ -64,6 +64,7 @@ export function verifyOfflineBundle(bundleDir,{checkRuntime=true}={}){
     expected.add(relative);
     const absolute=path.resolve(root,relative);
     if(!inside(root,absolute))throw new Error("BUNDLE_PATH_ESCAPE");
+    if(!inside(root,fs.realpathSync(absolute)))throw new Error("BUNDLE_EXTERNAL_SYMLINK:"+relative);
     const stat=fs.lstatSync(absolute);
     if(file.kind==="file"){
       if(!stat.isFile()||!Number.isSafeInteger(file.size)||stat.size!==file.size||
@@ -100,7 +101,7 @@ export function buildOfflineBundle(root,out,{trackedFiles,revision}={}){
     for(const name of project.names){
       checkDistributionPath(name);
       const src=path.resolve(root,name);
-      if(!inside(root,src)||!fs.lstatSync(src).isFile())
+      if(!inside(root,src)||!inside(root,fs.realpathSync(src))||!fs.lstatSync(src).isFile())
         throw new Error("BUNDLE_INVALID_TRACKED_FILE:"+name);
       const target=path.join(out,name);
       fs.mkdirSync(path.dirname(target),{recursive:true});
