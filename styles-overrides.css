@@ -616,21 +616,21 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 
 /* GJENOPPRETT HISTORISK RÅDSKORT-UTSEENDE (fasit fra b5e3acb) */
 #structured-guidance .guidance-card {
-  position: relative !important;
-  display: grid !important;
-  grid-template-columns: 30px minmax(0,1fr) !important;
-  gap: 10px !important;
-  align-items: start !important;
-  padding: 14px 15px !important;
-  border: 1px solid var(--border) !important;
-  border-left: 3px solid color-mix(in srgb,var(--accent) 72%,var(--border)) !important;
-  border-radius: 14px !important;
-  background: color-mix(in srgb,var(--surface) 96%,var(--accent-soft)) !important;
-  box-shadow: 0 3px 12px rgba(18,55,53,.035) !important;
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0,1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  border-left: 3px solid color-mix(in srgb,var(--accent) 72%,var(--border));
+  border-radius: 14px;
+  background: color-mix(in srgb,var(--surface) 96%,var(--accent-soft));
+  box-shadow: 0 3px 12px rgba(18,55,53,.035);
 }
 
 #structured-guidance .guidance-card > div {
-  display: block !important;
+  display: block;
   min-width: 0;
 }
 
@@ -652,17 +652,17 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 }
 
 #structured-guidance .guidance-card .guidance-copy {
-  margin: 0 !important;
-  width: 100% !important;
-  max-width: none !important;
+  margin: 0;
+  width: 100%;
+  max-width: none;
 }
 
 @media (max-width:640px) {
   #structured-guidance .guidance-card {
-    grid-template-columns: 25px minmax(0,1fr) !important;
-    gap: 8px !important;
-    padding: 11px 11px 12px !important;
-    border-radius: 13px !important;
+    grid-template-columns: 25px minmax(0,1fr);
+    gap: 8px;
+    padding: 11px 11px 12px;
+    border-radius: 13px;
   }
 
   #structured-guidance .guidance-card .evidence-details > summary {
@@ -1159,23 +1159,23 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 
   /* Når kortet åpnes får innholdet full tilgjengelig bredde igjen. */
   #structured-guidance .guidance-card:has(.evidence-details[open]){
-    width:100% !important;
-    max-width:none !important;
-    justify-self:stretch !important;
-    padding:14px 15px !important;
-    grid-template-columns:30px minmax(0,1fr) !important;
-    gap:10px !important;
+    width:100%;
+    max-width:none;
+    justify-self:stretch;
+    padding:14px 15px;
+    grid-template-columns:30px minmax(0,1fr);
+    gap:10px;
   }
 
   #structured-guidance .guidance-card:has(.evidence-details:not([open])) .guidance-number{
-    font-size:.88rem !important;
+    font-size:.88rem;
   }
 }
 
 @media (max-width:640px){
   #structured-guidance .guidance-card{
-    width:100% !important;
-    max-width:none !important;
+    width:100%;
+    max-width:none;
   }
 }
 
@@ -1247,36 +1247,36 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
    Smalere og med innholdet vertikalt midtstilt. */
 @media (min-width:641px){
   #structured-guidance .guidance-card:has(.evidence-details:not([open])){
-    width:min(100%,460px) !important;
-    max-width:460px !important;
-    min-height:46px !important;
-    justify-self:start !important;
-    align-items:center !important;
-    padding:8px 10px !important;
-    grid-template-columns:24px minmax(0,1fr) !important;
-    gap:7px !important;
+    width:min(100%,460px);
+    max-width:460px;
+    min-height:46px;
+    justify-self:start;
+    align-items:center;
+    padding:8px 10px;
+    grid-template-columns:24px minmax(0,1fr);
+    gap:7px;
   }
   #structured-guidance .guidance-card:has(.evidence-details:not([open]))>div{
-    align-self:center !important;
+    align-self:center;
   }
   #structured-guidance .guidance-card:has(.evidence-details:not([open])) .evidence-details{
-    display:flex !important;
-    align-items:center !important;
-    min-height:30px !important;
+    display:flex;
+    align-items:center;
+    min-height:30px;
   }
   #structured-guidance .guidance-card:has(.evidence-details:not([open])) .evidence-details>summary{
-    display:flex !important;
-    align-items:center !important;
-    min-height:30px !important;
-    margin:0 !important;
-    padding:0 !important;
-    font-size:.92rem !important;
-    line-height:1.2 !important;
+    display:flex;
+    align-items:center;
+    min-height:30px;
+    margin:0;
+    padding:0;
+    font-size:.92rem;
+    line-height:1.2;
   }
   #structured-guidance .guidance-card:has(.evidence-details:not([open])) .guidance-number{
-    align-self:center !important;
-    margin:0 !important;
-    line-height:1 !important;
+    align-self:center;
+    margin:0;
+    line-height:1;
   }
 }
 
@@ -1353,13 +1353,13 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   flex:1 1 auto;
 }
 #structured-guidance .guidance-card-chevron{
-  display:inline-block !important;
-  flex:0 0 auto !important;
-  margin-left:auto !important;
-  color:var(--muted) !important;
-  font-size:1.05rem !important;
-  line-height:1 !important;
-  font-weight:700 !important;
+  display:inline-block;
+  flex:0 0 auto;
+  margin-left:auto;
+  color:var(--muted);
+  font-size:1.05rem;
+  line-height:1;
+  font-weight:700;
   transform:rotate(0deg);
   transition:transform .18s ease;
 }
