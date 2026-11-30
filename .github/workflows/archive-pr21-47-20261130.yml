@@ -1,0 +1,110 @@
+name: One-time archive and prune merged branches (30 Nov 2026)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/archive-pr21-47-20261130.yml
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  archive-and-prune:
+    if: github.repository == 'IBE160-2026/G46-nilsen'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout history for archive tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Verify merged PRs, archive original tips and delete only verified old branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Exactly 27 merged PR branches. Keep main and pilot-ux-v20.11.
+          entries=(
+            '21|docs/sensor-navigation-quality-20261125'
+            '22|test/document-navigation-links-20261125'
+            '23|docs/compact-readme-sensor-20261125'
+            '24|test/readme-sensor-contract-20261125'
+            '25|docs/compact-submission-checklist-20261126'
+            '26|docs/compact-project-status-20261127'
+            '27|docs/document-map-history-20261127'
+            '28|docs/reflection-draft-clarity-20261127'
+            '29|docs/test-evidence-guide-20261127'
+            '30|docs/bmad-single-status-source-20261127'
+            '31|test/canonical-doc-links-20261127'
+            '32|docs/prd-historical-metadata-20261127'
+            '33|test/html-asset-integrity-20261127'
+            '34|docs/final-submission-preflight-20261129'
+            '35|quality/final-claude-review-20261130'
+            '36|docs/reflection-ai-collaboration-humor-20261130'
+            '37|refactor/css-client-server-cleanup-20261130'
+            '38|refactor/css-important-consolidation-20261130'
+            '39|fix/info-version-image-preview-20261130'
+            '40|fix/home-intro-wrap-20261130'
+            '41|fix/restore-hero-image-wrap-only-20261130'
+            '42|fix/home-hero-side-by-side-20261130'
+            '43|fix/hero-compact-at-half-window-20261130'
+            '44|fix/home-hero-3-lines-flow-20261130'
+            '45|fix/hero-remainder-natural-width-20261130'
+            '46|fix/hero-whole-intro-below-20261130'
+            '47|fix/hero-native-float-wrap-20261130'
+          )
+          declare -a names=()
+          declare -a shas=()
+          declare -a tags=()
+          # Full preflight before any remote mutations.
+          for entry in "${entries[@]}"; do
+            IFS='|' read -r pr branch <<< "$entry"
+            [[ "$branch" != main && "$branch" != pilot-ux-v20.11 ]] || exit 1
+            body="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${pr}")"
+            merged="$(jq -r '.merged_at // empty' <<< "$body")"
+            pr_branch="$(jq -r '.head.ref' <<< "$body")"
+            base="$(jq -r '.base.ref' <<< "$body")"
+            pr_sha="$(jq -r '.head.sha' <<< "$body")"
+            actual="$(git ls-remote --heads origin "refs/heads/${branch}" | cut -f1)"
+            if [[ -z "$merged" || "$pr_branch" != "$branch" || "$base" != main || -z "$actual" || "$actual" != "$pr_sha" ]]; then
+              echo "::error::PR ${pr}: branch missing/moved/not merged; nothing deleted"
+              exit 1
+            fi
+            git cat-file -e "${pr_sha}^{commit}"
+            tag="archive/merged-pr-${pr}-head-20261130"
+            if git ls-remote --tags origin "refs/tags/${tag}" | grep -q .; then
+              echo "::error::Archive tag already exists: ${tag}; review before retry"
+              exit 1
+            fi
+            names+=("$branch")
+            shas+=("$pr_sha")
+            tags+=("$tag")
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Preserve each exact tip as an annotated tag first.
+          for i in "${!names[@]}"; do
+            git tag -a "${tags[$i]}" "${shas[$i]}" -m "Archived exact original head of merged PR ${entries[$i]}"
+            git push origin "refs/tags/${tags[$i]}"
+          done
+          # Verify ALL archived commits on origin before deleting ANY branches.
+          for i in "${!names[@]}"; do
+            remote="$(git ls-remote origin "refs/tags/${tags[$i]}^{}" | cut -f1)"
+            if [[ "$remote" != "${shas[$i]}" ]]; then
+              echo "::error::Unverified remote tag ${tags[$i]}; no branches deleted"
+              exit 1
+            fi
+          done
+          for i in "${!names[@]}"; do
+            current="$(git ls-remote --heads origin "refs/heads/${names[$i]}" | cut -f1)"
+            if [[ "$current" != "${shas[$i]}" ]]; then
+              echo "::error::Branch moved after archival: ${names[$i]}; stop deletion"
+              exit 1
+            fi
+            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/git/refs/heads/${names[$i]}" >/dev/null
+            echo "Archived and deleted ${names[$i]} -> ${tags[$i]}"
+          done
+          echo "Successfully archived and deleted ${#names[@]} completed working branches"
