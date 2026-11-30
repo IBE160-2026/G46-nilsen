@@ -83,6 +83,18 @@ Hver tillatt fil hentes fra den eksakte registrerte HTTPS-URL-en (bare same-host
 
 **Viktig:** HTML-snapshots er ikke renset juridisk tekst og skal ikke automatisk brukes som RAG-bevis. Det neste, særskilte arbeidet er tekstuttrekk, kapittel/paragraf-ID, kildehenvisninger, gyldighet, faglig kontroll, indeksering og søk. En kilde-URL er ikke en kilde med lokal etterprøvbar fulltekst.
 
+### Forbered tekstutkast fra nedlastede kilder
+
+Etter særskilt rettighetsvurdering og `npm run sources:mirror` kan en godkjent innhentings-/kontrollmaskin kjøre:
+
+```bash
+npm run sources:prepare-review
+```
+
+Verktøyet leser **kun lokale**, registrerte kildekopier i `offline-data/source-snapshots/`, verifiserer SHA-256 fra nedlastingsmanifestet og lager lesbare utkast i `offline-data/review-drafts/`. For PDF kreves at et lokalt `pdftotext`-program (Poppler) er installert og tilgjengelig i PATH. Ingen nettjeneste benyttes. HTML blir grovt tekstuttrukket; tabeller, figurer, fotnoter, formatering og lovhenvisninger må kontrolleres mot originalen. Skannede PDF-er uten tekstlag gir ikke pålitelig resultat og krever særskilt godkjent OCR-/manuell behandling.
+
+Utkastmanifestet har alltid `approved:0`, og hvert utkast har `contentReviewed:false`, `legallyValidated:false` og `approvedForAI:false`. Utkastene kan **ikke** brukes direkte av KI. Etter manuell kontroll må godkjent tekst og en separat korrekt `approved-source-package/manifest.json` opprettes som beskrevet i [importformatet](OFFLINE-KILDEPAKKE-FORMAT.md). Overfør ikke ikke-godkjent utkast som om det var rettskilde.
+
 ### Godkjente kildeutdrag til intern KI
 
 For å hindre at en ren URL omtales som verifisert innhold, leser lukket modus bare lokale tekstutdrag med dokumentert faglig/bruksmessig godkjenning og korrekt SHA-256. Se [importformatet](OFFLINE-KILDEPAKKE-FORMAT.md). Konfigurer `INTERNAL_SOURCE_PACKAGE_DIR`. Uten denne pakken vises ingen registerkilde som lokalt dokumentert kildegrunnlag. Lokal gjenfinning er leksikalsk – ikke full RAG.
