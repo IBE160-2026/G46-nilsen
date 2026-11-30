@@ -61,3 +61,7 @@ Thumbs.db
 *~
 
 data/*.tmp
+
+# Actual source snapshots, license approvals and transfer bundles are private;
+# never commit mirrored third-party text or internal-network credentials.
+offline-data/
