@@ -17,6 +17,8 @@ if(manifest.schemaVersion!==1||!Array.isArray(manifest.sources))
 const inventory=new Map(collectSourceInventory(path.join(root,"data")).map(x=>[x.id,x]));
 const records=[],seen=new Set();
 fs.mkdirSync(outputDir,{recursive:true});
+if(path.dirname(fs.realpathSync(outputDir))!==fs.realpathSync(offline))
+  throw new Error("DRAFT_UNSAFE_OUTPUT_DIRECTORY");
 for(const record of manifest.sources){
   if(!inventory.has(record.id)||seen.has(record.id))
     throw new Error("DRAFT_INVALID_SOURCE_ID:"+record.id);
@@ -29,7 +31,10 @@ for(const record of manifest.sources){
       const draft=extractReviewDraft(bytes,record.contentType);
       const filename=record.id+".txt";
       if(!/^[A-Za-z0-9_-]{2,100}\.txt$/.test(filename)) throw new Error("DRAFT_INVALID_ID");
-      fs.writeFileSync(path.join(outputDir,filename),draft,{flag:"w",mode:0o600});
+      const dest=path.join(outputDir,filename);
+      if(fs.existsSync(dest)&&!fs.lstatSync(dest).isFile())
+        throw new Error("DRAFT_UNSAFE_OUTPUT_FILE");
+      fs.writeFileSync(dest,draft,{flag:"w",mode:0o600});
       Object.assign(result,draftMetadata(record,draft),{status:"needs_human_review",file:filename});
     }catch(error){
       result.status="failed";
