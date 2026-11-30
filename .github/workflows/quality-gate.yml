@@ -356,3 +356,21 @@ jobs:
           assert.ok(valid,"Offline staged demo did not start");
           console.log("Staged application runs without npm install or external API credentials");
           NODE
+
+      - name: Archive verified bundle with symlinks preserved (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/samtalestotte-offline-linux-x64.tar.gz" samtalestotte-release
+          cd "$RUNNER_TEMP"
+          sha256sum samtalestotte-offline-linux-x64.tar.gz > samtalestotte-offline-linux-x64.tar.gz.sha256
+      - name: Retain portable offline bundle from validated main run (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: samtalestotte-offline-linux-x64
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/samtalestotte-offline-linux-x64.tar.gz
+            ${{ runner.temp }}/samtalestotte-offline-linux-x64.tar.gz.sha256
