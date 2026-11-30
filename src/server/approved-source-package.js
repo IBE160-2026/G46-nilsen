@@ -50,7 +50,7 @@ export function selectApprovedEvidence(documents, candidateIds, question, limit=
   if(!wanted.length) return [];
   return [...new Set(candidateIds)].map(id=>documents.get(id)).filter(Boolean)
     .map(doc=>{
-      const termSet=new Set(doc.text.toLocaleLowerCase("nb-NO").normalize("NFKC").match(/[\\p{L}\\p{N}]{3,}/gu)||[]);
+      const termSet=new Set(doc.text.toLocaleLowerCase("nb-NO").normalize("NFKC").match(/[\p{L}\p{N}]{3,}/gu)||[]);
       const score=wanted.reduce((n,term)=>n+(termSet.has(term)?1:0),0);
       const lower=doc.text.toLocaleLowerCase("nb-NO");
       let start=0;
