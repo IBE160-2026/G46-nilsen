@@ -168,6 +168,38 @@ async function touch(cdp,selector) {
     console.log("Image preview "+width+": full illustration inside dialog and no close button overlay: PASS");
 
   }
+  // Desktop browser at roughly half-width: text and image must not overlap.
+  for(const width of [900, 1100, 1280, 1440]){
+    await cdp.send("Emulation.setDeviceMetricsOverride",{
+      width,height:900,screenWidth:width,screenHeight:900,deviceScaleFactor:1,mobile:false
+    });
+    await cdp.send("Emulation.setTouchEmulationEnabled",{enabled:false});
+    await cdp.send("Page.navigate",{url:BASE+"?desktop-hero="+width});
+    await wait(cdp,"document.readyState==='complete' && document.querySelector('#home-view .hero-visual img')?.complete","desktop hero "+width);
+    for(const collapsed of [false,true]){
+      await js(cdp,`(()=>{
+        const sidebar=document.querySelector('.sidebar');
+        sidebar.classList.toggle('sidebar-collapsed',${collapsed});
+      })()`);
+      await js(cdp,"new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))");
+      const hero=await js(cdp,`(()=>{
+        const p=document.querySelector('#home-view .hero-copy > p[data-content-key="home.hero.intro"]');
+        const image=document.querySelector('#home-view .hero-visual img');
+        const a=p.getBoundingClientRect(),b=image.getBoundingClientRect();
+        const overlap=a.left<b.right-1 && a.right>b.left+1 &&
+          a.top<b.bottom-1 && a.bottom>b.top+1;
+        return {overlap,p:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
+          image:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},
+          screen:document.documentElement.clientWidth};
+      })()`);
+      assert.ok(!hero.overlap,"Homepage introduction overlaps image at "+width+
+        " collapsed="+collapsed+": "+JSON.stringify(hero));
+      assert.ok(hero.p.left>=-1 && hero.p.right<=width+1,
+        "Homepage introduction extends outside viewport at "+width+": "+JSON.stringify(hero));
+      console.log("Desktop hero "+width+" collapsed="+collapsed+": text and picture separate: PASS");
+    }
+  }
+
   await setMobile(cdp,390,844);
   await cdp.send("Page.navigate",{url:BASE+"?mobile-print=touch"});
   await wait(cdp,"document.querySelector('#topic-grid [data-topic-id=\"fravaer-oppfolging\"]')","touch topic available");
