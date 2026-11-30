@@ -7,7 +7,8 @@ const path = require("node:path");
 const { spawn, execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 
-const REF = process.env.CSS_BROWSER_BASELINE || "8b084af4bacf21c1b4c65a456e5fb3e0587ec57e";
+// Baseline: latest pre-fix green main. Compare only changes introduced by this UI fix.
+const REF = process.env.CSS_BROWSER_BASELINE || "4e5abe17e3c36fb6688c8b059ad8e5b6f5c54646";
 const PORT_A = 32970, PORT_B = 32971, DEBUG = 32972;
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 const root = process.cwd();
@@ -111,14 +112,17 @@ async function capture(cdp,baseUrl,width,theme,state,view,media="screen",openDet
     "const sidebar=document.querySelector('.sidebar');"+
     "sidebar?.classList.toggle('sidebar-collapsed',"+(state==="collapsed")+");"+
     "document.querySelector('.app-shell')?.classList.toggle('sidebar-collapsed-layout',"+(state==="collapsed")+");"+
-    "for(const v of document.querySelectorAll('.view'))v.classList.toggle('active',v.id==="+JSON.stringify(view)+");"+
+    "for(const v of document.querySelectorAll('.view')){const selected=v.id==="+JSON.stringify(view)+";v.classList.toggle('active-view',selected);v.classList.toggle('active',selected);}"+
     "if("+JSON.stringify(openDetails)+"){document.querySelectorAll('#help-view details').forEach(d=>d.open=true);}"+
     "document.querySelector('#auth-dialog')?.setAttribute('hidden','');"+
     "document.querySelector('#auth-dialog')?.classList.remove('is-open');"+
     "const style=document.createElement('style');style.textContent='*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}';document.head.appendChild(style);"+
     "const props="+JSON.stringify(cssProps)+";"+
     // Nye Help-seksjoner finnes bare i etterversjonen. Sammenlign fortsatt alle eksisterende noder.
-    "const all=[...document.querySelectorAll('body *:not(.skip-link):not(.main-skip-target)')].filter(e=>!e.closest('.leader-reference,.leader-reference-section,.help-contact-entry'));"+
+    // Intentional homepage-hero and image-dialog layout changes are verified by the
+    // dedicated real-Chrome geometry tests in test-mobile-print-browser.cjs.
+    // Exclude precisely those two subtrees from the historical pixel-parity baseline.
+    "const all=[...document.querySelectorAll('body *:not(.skip-link):not(.main-skip-target)')].filter(e=>!e.closest('.leader-reference,.leader-reference-section,.help-contact-entry,#home-view .hero-panel,#image-preview-dialog'));"+
     "const result={};"+
     "all.forEach((e,i)=>{const rect=e.getBoundingClientRect();if(rect.width<0.5||rect.height<0.5)return;"+
     "const st=getComputedStyle(e),x=props.map(p=>st.getPropertyValue(p));"+

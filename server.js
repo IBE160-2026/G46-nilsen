@@ -31,7 +31,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const app = express();
 const port = process.env.PORT || 3000;
-const appVersion = process.env.APP_VERSION || "20.11.6";
+// Keep the displayed release number synchronized with package.json.
+const appVersion = JSON.parse(fs.readFileSync(path.join(__dirname, "package.json"), "utf8")).version;
+const renderCommit = String(process.env.RENDER_GIT_COMMIT || "").trim();
+const buildCommit = /^[0-9a-f]{7,40}$/i.test(renderCommit) ? renderCommit.slice(0, 7) : "";
 const contactEmail = process.env.CONTACT_EMAIL || "";
 const occupationContextEnabled = String(process.env.OCCUPATION_CONTEXT_ENABLED || "false").toLowerCase() === "true";
 
@@ -112,7 +115,7 @@ app.use((req, res, next) => {
 });
 
 app.get("/api/public-config", (_req, res) => {
-  res.json({ appVersion, contactEmail });
+  res.json({ appVersion, buildCommit, contactEmail });
 });
 
 const apiKey = process.env.OPENAI_API_KEY;

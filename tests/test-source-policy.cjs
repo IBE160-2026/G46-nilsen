@@ -152,7 +152,7 @@ assert(leaderHelp.includes('id="leader-quick-references"'),"Hjelp mangler kurate
 assert((leaderHelp.match(/data-open-info="contact"/g)||[]).length >= 2,"Om og Hjelp må begge ha Kontakt-inngang");
 assert((leaderHelp.match(/class="help-contact-entry/g)||[]).length === 1,"Hjelp må bare ha én Kontakt-seksjon");
 assert(leaderHelp.indexOf("leader-reference-section")<leaderHelp.indexOf("BRUK AV SAMTALESTØTTE"),"Oppslagsverket skal ligge først i Hjelp");
-assert(styled.includes("dialog.image-preview-dialog .brand-logo-dialog-card img"),"Manglende helbildefremvisning");
+assert(styled.includes("dialog.image-preview-dialog .image-preview-dialog-media img") && leaderHelp.includes('class="image-preview-dialog-media"') && leaderHelp.includes('id="image-preview-dialog-close"'),"Manglende helbildefremvisning med separat lukkeknapp");
 assert(app.includes("readableSourceTier")&&app.includes("Hvorfor kilden er relevant"),"Kildebanken må forklare kildevalg og nivå");
 assert(app.includes('class="spoken-example"')&&styled.includes(".spoken-example"),"Muntlige formuleringer må ha egen visuell stil");
 assert(server.includes("evidence_sources: evidenceSources")&&server.includes("source_ids', 'supplementary_sources'"),"Oppfølging skal returnere strukturerte kilder");

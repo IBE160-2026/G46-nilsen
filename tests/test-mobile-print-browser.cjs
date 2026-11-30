@@ -137,7 +137,70 @@ async function touch(cdp,selector) {
     assert.ok(layout.profile.left>=-1&&layout.profile.right<=width+1,"Profile off-screen "+width+": "+JSON.stringify(layout));
     assert.deepEqual(layout.errors,[],"Mobile JavaScript exception "+width);
     console.log("Mobile viewport "+width+" x "+height+": no horizontal document overflow, profile visible: PASS");
+
+    // Open the real homepage hero illustration. Text embedded in the image
+    // must stay visible; the close control must never cover the image.
+    await js(cdp, "document.querySelector('#home-view .hero-visual img').click()");
+    await wait(cdp,"document.querySelector('#image-preview-dialog')?.open","image preview at "+width);
+    await wait(cdp,"document.querySelector('#image-preview-dialog-image')?.complete && document.querySelector('#image-preview-dialog-image')?.naturalWidth>0","image pixels loaded at "+width);
+    const preview=await js(cdp,`(()=>{
+      const dialog=document.querySelector('#image-preview-dialog');
+      const image=document.querySelector('#image-preview-dialog-image');
+      const media=dialog.querySelector('.image-preview-dialog-media');
+      const close=dialog.querySelector('#image-preview-dialog-close');
+      const d=dialog.getBoundingClientRect(),i=image.getBoundingClientRect();
+      const m=media.getBoundingClientRect(),b=close.getBoundingClientRect();
+      return {complete:image.complete,naturalWidth:image.naturalWidth,
+        viewport:{width:innerWidth,height:innerHeight},
+        dialog:{left:d.left,right:d.right,top:d.top,bottom:d.bottom},
+        image:{left:i.left,right:i.right,top:i.top,bottom:i.bottom,width:i.width,height:i.height},
+        media:{left:m.left,right:m.right,top:m.top,bottom:m.bottom},
+        close:{top:b.top,bottom:b.bottom}};
+    })()`);
+    assert.ok(preview.complete&&preview.naturalWidth>0,"Image preview failed to load at "+width+": "+JSON.stringify(preview));
+    assert.ok(preview.image.width>0&&preview.image.height>0,"Empty enlarged image at "+width);
+    assert.ok(preview.dialog.top>=-1&&preview.dialog.bottom<=height+1,"Preview dialog off-screen at "+width+": "+JSON.stringify(preview));
+    assert.ok(preview.image.left>=preview.media.left-1&&preview.image.right<=preview.media.right+1&&
+      preview.image.top>=preview.media.top-1&&preview.image.bottom<=preview.media.bottom+1,
+      "Image clipped by preview container at "+width+": "+JSON.stringify(preview));
+    assert.ok(preview.close.bottom<=preview.image.top+1,"Close button overlays image text at "+width+": "+JSON.stringify(preview));
+    await js(cdp,"document.querySelector('#image-preview-dialog-close').click()");
+    assert.equal(await js(cdp,"document.querySelector('#image-preview-dialog').open"),false,"Close preview at "+width);
+    console.log("Image preview "+width+": full illustration inside dialog and no close button overlay: PASS");
+
   }
+  // Desktop browser at roughly half-width: text and image must not overlap.
+  for(const width of [900, 1100, 1280, 1440]){
+    await cdp.send("Emulation.setDeviceMetricsOverride",{
+      width,height:900,screenWidth:width,screenHeight:900,deviceScaleFactor:1,mobile:false
+    });
+    await cdp.send("Emulation.setTouchEmulationEnabled",{enabled:false});
+    await cdp.send("Page.navigate",{url:BASE+"?desktop-hero="+width});
+    await wait(cdp,"document.readyState==='complete' && document.querySelector('#home-view .hero-visual img')?.complete","desktop hero "+width);
+    for(const collapsed of [false,true]){
+      await js(cdp,`(()=>{
+        const sidebar=document.querySelector('.sidebar');
+        sidebar.classList.toggle('sidebar-collapsed',${collapsed});
+      })()`);
+      await js(cdp,"new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))");
+      const hero=await js(cdp,`(()=>{
+        const p=document.querySelector('#home-view .hero-copy > p[data-content-key="home.hero.intro"]');
+        const image=document.querySelector('#home-view .hero-visual img');
+        const a=p.getBoundingClientRect(),b=image.getBoundingClientRect();
+        const overlap=a.left<b.right-1 && a.right>b.left+1 &&
+          a.top<b.bottom-1 && a.bottom>b.top+1;
+        return {overlap,p:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
+          image:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},
+          screen:document.documentElement.clientWidth};
+      })()`);
+      assert.ok(!hero.overlap,"Homepage introduction overlaps image at "+width+
+        " collapsed="+collapsed+": "+JSON.stringify(hero));
+      assert.ok(hero.p.left>=-1 && hero.p.right<=width+1,
+        "Homepage introduction extends outside viewport at "+width+": "+JSON.stringify(hero));
+      console.log("Desktop hero "+width+" collapsed="+collapsed+": text and picture separate: PASS");
+    }
+  }
+
   await setMobile(cdp,390,844);
   await cdp.send("Page.navigate",{url:BASE+"?mobile-print=touch"});
   await wait(cdp,"document.querySelector('#topic-grid [data-topic-id=\"fravaer-oppfolging\"]')","touch topic available");
