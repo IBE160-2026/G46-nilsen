@@ -47,7 +47,13 @@ assert(css.includes('v20.11.1 DESKTOP / TABLET RESPONSIVE NORMALIZATION'), 'Desk
 assert(css.includes('@media (min-width:641px)'), 'Desktop skal beholdes over 640px');
 assert(!css.includes('max-width:700px') && !css.includes('max-width: 700px'), 'Gammel 700px mobilgrense finnes fortsatt');
 assert(css.includes('content: normal !important;') && css.includes('#simulation-view .simulation-logo-crop img'), 'Samtaleøvelse skal bruke samme bilde i alle temaer');
-assert(css.includes('grid-template-columns: repeat(2,minmax(0,1fr)) !important;'), 'Mellombredde på PC/tablet skal ikke falle til én mobilkolonne');
+const mediumGridMarker = '#simulation-view .simulation-launch-grid {';
+const mediumGridStart = css.indexOf(mediumGridMarker);
+assert(mediumGridStart >= 0, 'Samtaleøvelse mangler eget mellombredde-grid');
+const mediumGridRule = css.slice(mediumGridStart + mediumGridMarker.length, css.indexOf('}', mediumGridStart))
+  .replaceAll(' !important', '');
+assert(mediumGridRule.includes('grid-template-columns: repeat(2,minmax(0,1fr));'),
+  'Mellombredde på PC/tablet skal ikke falle til én mobilkolonne');
 assert(css.includes('display: none !important;') && css.includes('.sidebar,'), 'Mobil skal skjule desktop-sidefeltet');
 assert(backlog.includes('## 12. Voice / tale i samtaleøvelsen'), 'Voice-funn mangler i brukertestbackloggen');
 assert(fs.existsSync('docs/VERSJONSSTRATEGI.md'), 'Versjonsstrategi mangler');
