@@ -13,7 +13,7 @@
 - `npm run sources:inventory` lager en kildeoversikt med **167** registrerte kilder (61 generelle, 99 yrke-/rettskilder og 7 avtalekilder). Nye endringer i registrene krever at inventory-/regresjonstestene oppdateres.
 - `npm run sources:mirror` kan hente kildefiler på en **nettilkoblet, godkjent innhentingsmaskin** etter uttrykkelig rettighetskontroll per kilde. Innhold lagres i lokal `offline-data/`, aldri i offentlig repo.
 
-**Ikke gjort:** Ingen lokal LLM er installert. Ingen lokal fulltekst-/RAG-indeks er bygget. Ingen kilde er attestert fulltekst-speilet eller faglig godkjent av disse endringene. Ingen fullstendig nettisolert systemtest er utført.
+**Ikke gjort:** Ingen lokal LLM er installert eller testet i målmiljøet. Det er bygget en minnebasert leksikalsk passasjeindeks for godkjent lokal kildepakke (ikke semantisk RAG), men ingen av de 167 reelle kildene er attestert fulltekst-speilet eller faglig godkjent. Ingen fullstendig nettisolert systemtest på målmiljøet er utført.
 
 ## 2. Konfigurasjon for en intern testinstallasjon
 
@@ -53,7 +53,15 @@ Hovedregistrene:
 npm run sources:inventory
 ```
 
-Før rettighetsgjennomgang kan man lage en CSV-sjekkliste med én rad per registrerte kilde:\n\n```bash\nnode scripts/export-source-review.mjs\n```\n\nFilen opprettes som `offline-data/source-review-checklist.csv` med alle 167 ID-er, titler, URL-er og kontrollfelter. **Alle** starter med `NOT_REVIEWED`, `document_acquired=NO` og `content_reviewed=NO`. Dette er en arbeidsliste for mennesker, ikke en maskinell godkjenning. CSV-filen må håndteres i godkjent dokumentarbeidsflyt; å skrive JA i regnearket aktiverer ikke kilder automatisk. Rettighetsbeslutninger må fortsatt dokumenteres særskilt før `sources:mirror` og senere faglig godkjenning.\n\nResultat: `offline-data/source-mirror-manifest.json`. Alle kildene får eksplisitt status `not_mirrored` inntil det finnes en virkelig innhentet og dokumentert kopi. Dette er **ikke** dokumentasjon på nedlastede dokumenter.
+Før rettighetsgjennomgang kan man lage en CSV-sjekkliste med én rad per registrerte kilde:
+
+```bash
+node scripts/export-source-review.mjs
+```
+
+Filen opprettes som `offline-data/source-review-checklist.csv` med alle 167 ID-er, titler, URL-er og kontrollfelter. **Alle** starter med `NOT_REVIEWED`, `document_acquired=NO` og `content_reviewed=NO`. Dette er en arbeidsliste for mennesker, ikke en maskinell godkjenning. CSV-filen må håndteres i godkjent dokumentarbeidsflyt; å skrive JA i regnearket aktiverer ikke kilder automatisk. Rettighetsbeslutninger må fortsatt dokumenteres særskilt før `sources:mirror` og senere faglig godkjenning.
+
+Resultat: `offline-data/source-mirror-manifest.json`. Alle kildene får eksplisitt status `not_mirrored` inntil det finnes en virkelig innhentet og dokumentert kopi. Dette er **ikke** dokumentasjon på nedlastede dokumenter.
 
 Innhenting må gjøres på en autorisert, nettilkoblet arbeidsstasjon **før** import til lukket nett. Dokumenter som ikke kan lagres eller distribueres lovlig, må få egen lisensavklaring/alternativ; ikke omgå tilgangskontroll eller robots-/tjenestevilkår.
 
