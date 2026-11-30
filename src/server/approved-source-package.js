@@ -45,8 +45,10 @@ export function loadApprovedSourcePackage(packageDir, allowedSourceIds) {
     const bytes=fs.readFileSync(location);
     const checksum=crypto.createHash("sha256").update(bytes).digest("hex");
     if(item.sha256!==checksum) throw new Error("OFFLINE_EVIDENCE_HASH_MISMATCH:"+id);
-    const text=bytes.toString("utf8").trim();
-    if(!text) throw new Error("OFFLINE_EVIDENCE_EMPTY:"+id);
+    // Preserve exact reviewed bytes in text so passage checksums and offsets
+    // remain consistent with the approved manifest (including trailing newlines).
+    const text=bytes.toString("utf8");
+    if(!text.trim()) throw new Error("OFFLINE_EVIDENCE_EMPTY:"+id);
     docs.set(id,{id,text,sha256:checksum,reviewedAt:item.reviewedAt,
       reviewer:item.reviewer,sourceVersion:String(item.sourceVersion||"unspecified")});
   }
