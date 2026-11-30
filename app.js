@@ -21,7 +21,7 @@ let simulationSource = "current";
 let simulationDirectSituation = "";
 let legalReturnView = "home";
 let infoReturnView = "home";
-let publicConfig = { appVersion: "20.11.16", buildCommit: "", contactEmail: "" };
+let publicConfig = { appVersion: "20.11.17", buildCommit: "", contactEmail: "" };
 let contentOverrides = {};
 let loadedHistoryItem = null;
 let surveySubmitting = false;
@@ -2455,7 +2455,7 @@ initSidebarTooltips();
 renderTopics();
 resetConversationState();
 try {
-  const defaultsVersion = '20.11.16';
+  const defaultsVersion = '20.11.17';
   if (localStorage.getItem('samtalestotte-ui-defaults-version') !== defaultsVersion) {
     localStorage.setItem('samtalestotte-theme', 'hybrid');
     localStorage.setItem('samtalestotte-sidebar', 'collapsed');
@@ -3617,7 +3617,7 @@ imagePreviewDialog?.addEventListener('click', event => {
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js?v=20.11.86', { updateViaCache: 'none' }).catch(error => {
+    navigator.serviceWorker.register('/sw.js?v=20.11.87', { updateViaCache: 'none' }).catch(error => {
       console.warn('[pwa] Service worker kunne ikke registreres:', error?.message || error);
     });
   });
@@ -3631,7 +3631,7 @@ async function loadPublicConfig(){
     const r=await fetch('/api/public-config');
     if(r.ok) publicConfig={...publicConfig,...await r.json()};
   }catch(_){}
-  const version=publicConfig.appVersion||'20.11.16';
+  const version=publicConfig.appVersion||'20.11.17';
   const commit=String(publicConfig.buildCommit||'');
   const versionLabel=commit ? `${version} · ${commit}` : version;
   const v1=document.querySelector('#about-app-version'), meta=document.querySelector('#report-meta');
