@@ -778,50 +778,44 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   }
 }
 
-/* v20.11.10: Desktop hero stays side by side, also in half-width windows.
-   The image remains the large right-hand panel; neither heading nor intro
-   can intrude into its column. Do not stack desktop text above the photo. */
+/* v20.11.15: One real paragraph flows around the right-hand image.
+   Native float replaces JS splitting, duplicated text and prior hero overrides.
+   The image keeps its original generous width and 220px crop on desktop. */
+#home-view { container-type: inline-size; }
 @media (min-width: 641px) {
   #home-view .hero-panel {
-    grid-template-columns: minmax(0, 40%) minmax(0, 60%);
-    align-items: stretch;
+    display: flow-root;
+    min-height: 220px;
+  }
+  #home-view .hero-visual {
+    float: right;
+    width: 55%;
+    height: 220px;
+    margin: 0 0 0 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  #home-view .hero-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
   }
   #home-view .hero-copy {
+    position: static;
+    max-width: none;
     min-width: 0;
-    max-width: 100%;
-    align-self: center;
+    padding: 22px 12px 22px 0;
   }
   #home-view .hero-copy > p[data-content-key="home.hero.intro"] {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
+    width: auto;
+    max-width: none;
     white-space: normal;
     overflow-wrap: break-word;
   }
-  #home-view .hero-visual {
-    min-width: 0;
-    margin-left: 0;
-    align-self: stretch;
-  }
-  #home-view .hero-visual img {
-    width: 100%;
-    height: 100%;
-    min-height: 220px;
-    object-fit: cover;
-  }
 }
-
-/* v20.11.11: Half-width desktop windows with the sidebar expanded leave a
-   much narrower hero than viewport media queries assume. Respond to the actual
-   home content width; preserve image on the RIGHT and readable text on the LEFT. */
-#home-view { container-type: inline-size; }
 @container (min-width: 641px) and (max-width: 850px) {
-  #home-view .hero-panel {
-    grid-template-columns: minmax(0, 48%) minmax(0, 52%);
-  }
-  #home-view .hero-copy {
-    padding: 18px 14px 18px 0;
-  }
   #home-view .hero-copy h1 {
     font-size: clamp(1.55rem, 3.4cqw, 2rem);
     line-height: 1.09;
@@ -836,45 +830,15 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
     letter-spacing: .12em;
   }
 }
-@media (min-width: 641px) {
-  #home-view .hero-visual {
-    position: relative;
+@media (max-width: 640px) {
+  /* DOM keeps the photo first for desktop float; visual mobile order stays
+     eyebrow/title/intro followed by the full-width 92px photo. */
+  #home-view .hero-panel {
+    display: flex;
+    flex-direction: column;
   }
-  #home-view .hero-visual img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-  }
-}
-
-/* v20.11.14: When the introduction exceeds three lines, its entire
-   sentence moves below the photo. Never leave a detached text fragment. */
-#home-view .hero-copy > p[hidden],
-#home-view .hero-panel > .hero-intro-rest[hidden] { display:none; }
-#home-view .hero-panel.hero-intro-split { grid-template-rows: auto auto; }
-#home-view .hero-panel > .hero-intro-rest {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  justify-self: stretch;
-  box-sizing: border-box;
-  min-width: 0;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 8px 24px 18px 0;
-  color: var(--muted);
-  font-size: .95rem;
-  line-height: 1.45;
-  white-space: normal;
-  overflow-wrap: normal;
-}
-@container (min-width:641px) and (max-width:850px) {
-  #home-view .hero-panel > .hero-intro-rest { font-size:.87rem; line-height:1.4; }
-}
-@media (max-width:640px) {
-  #home-view .hero-panel > .hero-intro-rest { display:none; }
+  #home-view .hero-copy { order: 0; }
+  #home-view .hero-visual { order: 1; float: none; }
 }
 
 /* v20.11.45 Valgfri yrkes-/sektorkontekst */

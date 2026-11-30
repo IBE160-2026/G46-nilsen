@@ -179,91 +179,62 @@ async function touch(cdp,selector) {
     await wait(cdp,"document.readyState==='complete' && document.querySelector('#home-view .hero-visual img')?.complete","desktop hero "+width);
     for(const collapsed of [false,true]){
       await js(cdp,`(()=>{
-        const sidebar=document.querySelector('.sidebar');
-        sidebar.classList.toggle('sidebar-collapsed',${collapsed});
+        document.querySelector('.sidebar').classList.toggle('sidebar-collapsed',${collapsed});
       })()`);
-      await js(cdp,"new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(ok))))");
+      await js(cdp,"new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))");
       const hero=await js(cdp,`(()=>{
-        const original=document.querySelector('#home-view .hero-copy > p[data-content-key="home.hero.intro"]');
-        const lead=document.querySelector('#home-view .hero-copy > .hero-intro-lead');
-        const rest=document.querySelector('#home-view .hero-panel > .hero-intro-rest');
-        if(!rest) return {flowMissing:true,flowStatus:window.__homeHeroFlowStatus || null,script:[...document.scripts].map(s=>s.src).filter(s=>s.includes("hero-flow"))};
-        const split=!rest.hidden;
-        const p=split?lead:original;
-        const image=document.querySelector('#home-view .hero-visual img');
-        const heading=document.querySelector('#home-view .hero-copy h1');
         const panel=document.querySelector('#home-view .hero-panel');
-        const copy=document.querySelector('#home-view .hero-copy');
-        const a=p.getBoundingClientRect(),b=image.getBoundingClientRect();
-        const range=document.createRange();
-        range.selectNodeContents(p);
-        const textLines=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0)
-          .map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom}));
-        const overlaps=(r,s)=>r.left<s.right-1&&r.right>s.left+1&&
-          r.top<s.bottom-1&&r.bottom>s.top+1;
-        const overlap=overlaps(a,b);
-        const paintOverlap=textLines.some(r=>overlaps(r,b));
-        const restRect=rest.getBoundingClientRect();
-        const restRange=document.createRange();
-        restRange.selectNodeContents(rest);
-        const restLines=[...restRange.getClientRects()].filter(r=>r.width>0&&r.height>0);
-        const restStyle=getComputedStyle(rest);
+        const p=panel.querySelector('.hero-copy p[data-content-key="home.hero.intro"]');
+        const visual=panel.querySelector('.hero-visual');
+        const image=visual.querySelector('img');
+        const original=p.textContent;
+        const imageRect=image.getBoundingClientRect();
         const panelRect=panel.getBoundingClientRect();
-        const copyRect=copy.getBoundingClientRect();
-        const titleRect=heading.getBoundingClientRect();
-        const containerWidth=document.querySelector('#home-view').getBoundingClientRect().width;
-        return {overlap,paintOverlap,textLines,whiteSpace:getComputedStyle(p).whiteSpace,
-          split,fullText:original.textContent,combinedText:split?rest.textContent:original.textContent,leadHidden:lead.hidden,
-          restWidth:restRect.width,restLines:restLines.length,
-          restColor:restStyle.color,leadColor:getComputedStyle(lead).color,
-          restFontSize:restStyle.fontSize,leadFontSize:getComputedStyle(lead).fontSize,
-          restBelowImage:!split||restRect.top>=b.bottom-2,
-          restSpansGrid:!split||restRect.width>=panelRect.width-28,
-          imageToPanelRatio:b.width/panelRect.width,
-          containerWidth,heroHeight:panelRect.height,headingFontSize:getComputedStyle(heading).fontSize,
-          imageBesideCopy:b.left>=copyRect.right-2,
-          sameRow:Math.abs(panelRect.top-b.top)<5,
-          imageFillsPanel:split ? (restRect.top >= b.bottom-2 && restRect.top <= b.bottom+16) : Math.abs(panelRect.bottom-b.bottom)<5,
-          titleLeftOfImage:titleRect.right<=b.left+1,
-          p:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
-          image:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},
-          screen:document.documentElement.clientWidth};
+        const overlaps=(a,b)=>a.left<b.right-1 && a.right>b.left+1 &&
+          a.top<b.bottom-1 && a.bottom>b.top+1;
+        const lines=()=>{
+          const range=document.createRange();
+          range.selectNodeContents(p);
+          return [...range.getClientRects()].filter(x=>x.width>0&&x.height>0)
+            .map(x=>({left:x.left,right:x.right,top:x.top,bottom:x.bottom}));
+        };
+        const normal=lines();
+        // Probe long translated/admin text: it must continue below the
+        // float in the SAME paragraph and recover the full usable width.
+        p.textContent=(original+" ").repeat(8).trim();
+        const extended=lines();
+        p.textContent=original;
+        const beneath=extended.filter(x=>x.top>=imageRect.bottom-1);
+        return {
+          textNodeCount:panel.querySelectorAll('p[data-content-key="home.hero.intro"]').length,
+          duplicateCount:panel.querySelectorAll('.hero-intro-rest,.hero-intro-lead').length,
+          visualBeforeCopy:visual.compareDocumentPosition(panel.querySelector('.hero-copy')) & Node.DOCUMENT_POSITION_FOLLOWING,
+          panelDisplay:getComputedStyle(panel).display,
+          floatSide:getComputedStyle(visual).float,
+          imageRatio:imageRect.width/panelRect.width,
+          imageAtRight:imageRect.right>=panelRect.right-3,
+          imageHeight:imageRect.height,
+          normalText:original,normalLines:normal,
+          extendedCount:extended.length,
+          normalCollision:normal.some(x=>overlaps(x,imageRect)),
+          extendedCollision:extended.some(x=>overlaps(x,imageRect)),
+          flowsBelowImage:beneath.some(x=>x.right>imageRect.left+10),
+          beneathCount:beneath.length,
+          screen:document.documentElement.clientWidth
+        };
       })()`);
-      assert.ok(!hero.flowMissing,"Hero flow module did not mount: "+JSON.stringify(hero));
-      assert.equal(hero.combinedText.replace(/\\s+/g," ").trim(),hero.fullText.replace(/\\s+/g," ").trim(),
-        "Intro content must survive three-line split at "+width);
-      if(hero.split) {
-        assert.ok(hero.leadHidden,"No fragment may remain beside image when intro is moved below: "+JSON.stringify(hero));
-        assert.equal(hero.combinedText,hero.fullText,"Full intro must move intact below image");
-        assert.ok(hero.restWidth >= hero.containerWidth*.74,
-          "Remainder must genuinely have full text width: "+JSON.stringify(hero));
-        assert.equal(hero.restColor,hero.leadColor,
-          "Remainder must have same typography color: "+JSON.stringify(hero));
-        if(hero.fullText.length<=130) assert.ok(hero.restLines<=2,
-          "Short remainder wraps unnecessarily: "+JSON.stringify(hero));
-      }
-      assert.ok(hero.restBelowImage && hero.restSpansGrid,
-        "Remaining intro must span full width under image: "+JSON.stringify(hero));
-      assert.ok(hero.textLines.length<=3,
-        "No more than three intro lines may appear alongside image: "+JSON.stringify(hero));
-      assert.ok(hero.sameRow && hero.imageFillsPanel && hero.imageBesideCopy &&
-        hero.titleLeftOfImage && hero.imageToPanelRatio >= 0.48,
-        "Original side-by-side hero image must remain broad beside the text at "+width+
-        " collapsed="+collapsed+": "+JSON.stringify(hero));
-      if(hero.containerWidth>=641 && hero.containerWidth<=850) {
-        assert.ok(hero.heroHeight<460,"Half-width home hero becomes unreasonably tall: "+JSON.stringify(hero));
-        assert.ok(hero.textLines.length<=7,"Half-width intro too narrow and tall: "+JSON.stringify(hero));
-      }
-      assert.ok(!hero.paintOverlap,"Homepage introduction glyphs overlap image at "+width+
-        " collapsed="+collapsed+": "+JSON.stringify(hero));
-      assert.equal(hero.whiteSpace,"normal","Homepage introduction must wrap at "+width);
-      if(width>=700 && !hero.split) assert.ok(hero.textLines.length>=1,
-        "Homepage intro should wrap into multiple lines at "+width+": "+JSON.stringify(hero));
-      assert.ok(!hero.overlap,"Homepage introduction overlaps image at "+width+
-        " collapsed="+collapsed+": "+JSON.stringify(hero));
-      assert.ok(hero.p.left>=-1 && hero.p.right<=width+1,
-        "Homepage introduction extends outside viewport at "+width+": "+JSON.stringify(hero));
-      console.log("Desktop hero "+width+" collapsed="+collapsed+": text and picture separate: PASS");
+      assert.equal(hero.textNodeCount,1,"Exactly one source introduction is allowed: "+JSON.stringify(hero));
+      assert.equal(hero.duplicateCount,0,"No split or duplicated text blocks: "+JSON.stringify(hero));
+      assert.ok(hero.visualBeforeCopy,"Photo must precede text in DOM for native floating");
+      assert.equal(hero.floatSide,"right","Photo must float right: "+JSON.stringify(hero));
+      assert.equal(hero.panelDisplay,"flow-root","Native wrap must own a float formatting context: "+JSON.stringify(hero));
+      assert.ok(hero.imageRatio>=.46 && hero.imageAtRight && hero.imageHeight>=215,
+        "Original large right-hand image must remain visible: "+JSON.stringify(hero));
+      assert.ok(!hero.normalCollision && !hero.extendedCollision,
+        "Rendered introduction overlaps photo: "+JSON.stringify(hero));
+      assert.ok(hero.flowsBelowImage && hero.beneathCount>=1,
+        "Long introduction must continue at FULL width below image: "+JSON.stringify(hero));
+      console.log("Desktop hero "+width+" collapsed="+collapsed+": native paragraph wraps around photo: PASS");
     }
   }
 
