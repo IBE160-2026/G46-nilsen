@@ -36,7 +36,7 @@ export function buildApprovedLocalIndex(approvedDocuments,{chunkSize=1100}={}){
   const passages=[];
   for(const [id,doc] of approvedDocuments){
     if(id!==doc?.id || typeof doc.text!=="string" || !doc.text.trim() ||
-      !/^[a-f0-9]{64}$/.test(doc.sha256||""))
+      (!/^[a-f0-9]{64}$/.test(doc.sha256||"") || digest(doc.text)!==doc.sha256))
       throw new Error("OFFLINE_INDEX_INVALID_DOCUMENT:"+id);
     const chunks=splitPassages(doc.text,chunkSize);
     chunks.forEach((part,index)=>passages.push({
@@ -51,7 +51,7 @@ export function buildApprovedLocalIndex(approvedDocuments,{chunkSize=1100}={}){
 export function searchApprovedLocalIndex(index,candidateIds,query,{limit=4}={}){
   if(!index||!Array.isArray(index.passages))throw new Error("OFFLINE_INDEX_INVALID");
   const allowed=new Set(candidateIds||[]);
-  const words=tokenize(query);
+  const words=tokenize(query).slice(0,48);
   if(!words.length||!allowed.size)return [];
   const cap=Math.max(0,Math.min(10,Number.isInteger(limit)?limit:4));
   return index.passages.filter(p=>allowed.has(p.id)).map(p=>{
