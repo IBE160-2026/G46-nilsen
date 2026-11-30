@@ -123,7 +123,7 @@ const index=buildApprovedLocalIndex(approved);
 const hits=searchApprovedLocalIndex(index,selectedSourceIds,"arbeidstid");
 ```
 
-**Avgrensning:** Dette er et testet søkebibliotek, ennå ikke koblet inn i all KI-ruting. Passasje-ID og tekstposisjoner er teknisk etterprøvbarhet, **ikke** juridiske paragrafreferanser, dokumentversjonspåstander eller en semantisk RAG-løsning. Tekstuttrekk og faglig vurdering gjenstår for de reelle kildene.
+**Status:** Passasjesøket er koblet til kildevalget for innledende veiledning og oppfølgingsspørsmål i `INTERNAL_NETWORK_MODE=1`. Det erstatter tidligere dokumentomfattende nøkkelordsøk med passasjetreff og sender kun lokale, godkjente utdrag inn i KI-konteksten. Passasje-ID og tekstposisjoner gir teknisk etterprøvbarhet, **ikke** juridiske paragrafreferanser eller en semantisk RAG-løsning. Uten ferdig godkjent kildepakke er resultatet fortsatt tomt. Tekstuttrekk og faglig vurdering gjenstår for de reelle kildene.
 
 ## 4. Gjenstående arbeid før reell bruk på lukket nett
 
