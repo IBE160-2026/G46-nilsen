@@ -68,3 +68,18 @@ export function draftMetadata(record,text){
     rightsBasis:record.rightsBasis||null,
     contentReviewed:false,legallyValidated:false,approvedForAI:false};
 }
+
+/** Atomic, link-safe output: no existing file is followed when replacing a draft. */
+export function writeReviewDraft(outputDir,filename,text){
+  if(!/^[A-Za-z0-9_-]{2,100}\.txt$/.test(filename))
+    throw new Error("DRAFT_INVALID_OUTPUT_FILENAME");
+  const canonical=fs.realpathSync(outputDir);
+  const temporary=path.join(canonical,"."+filename+"."+crypto.randomBytes(8).toString("hex")+".tmp");
+  const dest=path.join(canonical,filename);
+  try{
+    fs.writeFileSync(temporary,text,{flag:"wx",mode:0o600});
+    fs.renameSync(temporary,dest);
+  }finally{
+    try{fs.unlinkSync(temporary)}catch(error){if(error.code!=="ENOENT")throw error}
+  }
+}
