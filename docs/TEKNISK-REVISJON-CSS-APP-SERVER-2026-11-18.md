@@ -298,3 +298,11 @@ Ny separat kontrakttest verifiserer limiterens 429-/Retry-After-kontrakt og isol
 **Hvorfor ikke gjøre full omskriving nå?** Sikkerhetsgrenser, autentisering, frontend-hendelser, PWA og CSS-kaskade er tett koblet. Stor refaktorering tett på levering kan forverre stabilitet selv om kildefilene blir kortere. Neste naturlige forbedring etter innlevering er å dele klienten etter brukerflyt og serveren etter API-domene, hver med nettleser-/integrasjonsbevis. Kildekontroll og Quality Gate må fortsatt kjøres på faktisk merge-commit.
 
 **Git-struktur:** 14 gamle arbeidsgrener kan knyttes til allerede flettede PR-er. `scripts/prune-merged-branches.ps1` gir en SHA-kontrollert forhåndsvisning og en eksplisitt `-Apply`-modus for opprydding fra en autentisert lokal Git-klone. Grener slettes **ikke** ved å opprette skriptet; `main` og `pilot-ux-v20.11` er unntatt.
+
+### Oppfølging 30.11.2026 – avgrenset klient- og CSS-opprydding (PR #37)
+
+På arbeidsgrenen `refactor/css-client-server-cleanup-20261130` ble den rene formateringen av oppfølgingssvar trukket ut av `app.js` til `src/client/continuation-formatting.js`. Den eksisterende HTML-escapingen og teksten som vaskes før historikkvisning injiseres fortsatt fra appen; egne kontrakttester kontrollerer blant annet HTML-escaping, muntlige sitater, avsnitt, lister og tomme svar. Innlasting i ordinær app, sensordemo, serverens offentlige filer og PWA-cache er oppdatert. Eksisterende regresjonstester er oppdatert til å følge funksjonenes nye plassering uten å fjerne kravene deres.
+
+Ved denne kontrollen var `app.js` **4 433 linjer**, `server.js` **1 979 linjer**, og `styles-overrides.css` hadde **352** forekomster av `!important`. CSS totalt hadde **692** slike forekomster. To overflødige, identisk overstyrte CSS-deklarasjoner ble fjernet; typografi og avstand for hjelpekildekategorier ble samlet uten å endre verdiene. Tallene gjelder denne **arbeidsgrenen**, ikke tidligere dokumenterte versjoner eller en påstand om komplett sanering av teknisk gjeld.
+
+**Gjenværende risiko:** Både store hovedfiler og betydelig CSS-kaskadekompleksitet består. Videre oppdeling bør skje per avgrenset funksjon med integrasjonstest, og bare merges ved grønn CI på den faktiske PR-commiten. Ingen helhetlig arkitekturomskriving er forsøkt i denne runden.
