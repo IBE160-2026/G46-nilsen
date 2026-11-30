@@ -8,7 +8,7 @@ const { spawn, execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 
 // Baseline: latest pre-fix green main. Compare only changes introduced by this UI fix.
-const REF = process.env.CSS_BROWSER_BASELINE || "c9e70c117be60b04e47d76560441d1cc4150b3de";
+const REF = process.env.CSS_BROWSER_BASELINE || "5791bbfe82e3bb76f3e3498c785b606babd790ad";
 const PORT_A = 32970, PORT_B = 32971, DEBUG = 32972;
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 const root = process.cwd();

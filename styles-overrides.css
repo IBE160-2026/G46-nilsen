@@ -811,6 +811,44 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   }
 }
 
+/* v20.11.11: Half-width desktop windows with the sidebar expanded leave a
+   much narrower hero than viewport media queries assume. Respond to the actual
+   home content width; preserve image on the RIGHT and readable text on the LEFT. */
+#home-view { container-type: inline-size; }
+@container (min-width: 641px) and (max-width: 850px) {
+  #home-view .hero-panel {
+    grid-template-columns: minmax(0, 48%) minmax(0, 52%);
+  }
+  #home-view .hero-copy {
+    padding: 18px 14px 18px 0;
+  }
+  #home-view .hero-copy h1 {
+    font-size: clamp(1.55rem, 3.4cqw, 2rem);
+    line-height: 1.09;
+    letter-spacing: -.035em;
+  }
+  #home-view .hero-copy > p[data-content-key="home.hero.intro"] {
+    font-size: .87rem;
+    line-height: 1.4;
+  }
+  #home-view .eyebrow {
+    font-size: .62rem;
+    letter-spacing: .12em;
+  }
+}
+@media (min-width: 641px) {
+  #home-view .hero-visual {
+    position: relative;
+  }
+  #home-view .hero-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
 /* v20.11.45 Valgfri yrkes-/sektorkontekst */
 .occupation-context-panel{margin:10px 0 2px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);overflow:hidden}
 .occupation-context-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
