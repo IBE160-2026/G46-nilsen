@@ -83,6 +83,10 @@ Hver tillatt fil hentes fra den eksakte registrerte HTTPS-URL-en (bare same-host
 
 **Viktig:** HTML-snapshots er ikke renset juridisk tekst og skal ikke automatisk brukes som RAG-bevis. Det neste, særskilte arbeidet er tekstuttrekk, kapittel/paragraf-ID, kildehenvisninger, gyldighet, faglig kontroll, indeksering og søk. En kilde-URL er ikke en kilde med lokal etterprøvbar fulltekst.
 
+### Godkjente kildeutdrag til intern KI
+
+For å hindre at en ren URL omtales som verifisert innhold, leser lukket modus bare lokale tekstutdrag med dokumentert faglig/bruksmessig godkjenning og korrekt SHA-256. Se [importformatet](OFFLINE-KILDEPAKKE-FORMAT.md). Konfigurer `INTERNAL_SOURCE_PACKAGE_DIR`. Uten denne pakken vises ingen registerkilde som lokalt dokumentert kildegrunnlag. Lokal gjenfinning er leksikalsk – ikke full RAG.
+
 ## 4. Gjenstående arbeid før reell bruk på lukket nett
 
 1. **Samle og kvalitetssikre fagpakken**: 167/167 vurdert for opphavsrett, tilgjengelighet, rett versjon, gyldighet og teknisk import; nødvendige dokumenter kontrollert av fagansvarlig. Prioriter lov/forskrift, sentrale veiledninger og avtaler; bruk alternativer for materiale som ikke kan speiles.
