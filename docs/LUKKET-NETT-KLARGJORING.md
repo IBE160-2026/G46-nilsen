@@ -87,6 +87,16 @@ Hver tillatt fil hentes fra den eksakte registrerte HTTPS-URL-en (bare same-host
 
 For å hindre at en ren URL omtales som verifisert innhold, leser lukket modus bare lokale tekstutdrag med dokumentert faglig/bruksmessig godkjenning og korrekt SHA-256. Se [importformatet](OFFLINE-KILDEPAKKE-FORMAT.md). Konfigurer `INTERNAL_SOURCE_PACKAGE_DIR`. Uten denne pakken vises ingen registerkilde som lokalt dokumentert kildegrunnlag. Lokal gjenfinning er leksikalsk – ikke full RAG.
 
+### Gjør en lokal preflight-kontroll
+
+Etter at den interne `.env`-filen er konfigurert, kjøres følgende på testserveren:
+
+```bash
+npm run offline:preflight
+```
+
+Kontrollen leser nå `.env` ved oppstart (eksplisitte miljøvariabler overstyrer filen), tester at interne endepunkter og nødvendige konfigurasjonsverdier er oppgitt, og kontrollerer at **alle registrerte kilder** finnes i den godkjente tekstpakken med riktig SHA-256. Den forventes å feile inntil alle kilder er kontrollert. Den skriver ikke ut hemmelige nøkler, og en bestått test dokumenterer verken kontakt med KI/database, nettisolasjon eller juridisk gyldighet. Bruk aldri ekte hemmeligheter i feilsøkingslogger.
+
 ## 4. Gjenstående arbeid før reell bruk på lukket nett
 
 1. **Samle og kvalitetssikre fagpakken**: 167/167 vurdert for opphavsrett, tilgjengelighet, rett versjon, gyldighet og teknisk import; nødvendige dokumenter kontrollert av fagansvarlig. Prioriter lov/forskrift, sentrale veiledninger og avtaler; bruk alternativer for materiale som ikke kan speiles.
