@@ -279,11 +279,15 @@ assert(html.includes('Yrke er valgfritt. Fyll det bare inn hvis du tror yrket el
 assert(app.includes("['Forslag til åpning','Spørsmål som passer denne saken'].includes(title)"), 'Mulige reaksjoner skal være kollapset som standard');
 assert(app.includes("if(!inferOccupationSuggestion(situation)) return;"), 'Yrkesfeltet skal ikke autoscrolles til uten faktisk yrkesforslag');
 assert(overrideCss.includes('width:min(100%,620px) !important;'), 'Kildekortene er ikke redusert minst omtrent en tredel i bredde');
-assert(overrideCss.includes('.compact-source-row>summary') && overrideCss.includes('font-size:.84rem !important;') && overrideCss.includes('font-weight:400 !important;'), 'Konkrete kilder skal være litt større, men uten bold');
+const compactSourceSummaryRules = [...overrideCss.matchAll(/#help-view #complete-source-library \\.compact-source-row>summary\\s*\\{([^{}]*)\\}/g)];
+const finalCompactSourceRule = compactSourceSummaryRules.at(-1)?.[1] || '';
+assert(/font-size:\\s*\\.84rem\\s*(?:!important)?\\s*;/.test(finalCompactSourceRule) &&
+  /font-weight:\\s*400\\s*(?:!important)?\\s*;/.test(finalCompactSourceRule),
+  'Konkrete kilder skal ha .84rem og normal skriftvekt i den siste regelen');
 assert(app.includes('class="source-bank-top-title"') && app.includes('class="source-bank-sector-title"') && app.includes('class="compact-source-title"'), 'Kildehierarkiet mangler forventede overskriftselementer');
-assert(overrideCss.includes('.source-bank-top-title::after') && overrideCss.includes('font-size:1.08em !important;'), 'Hovedkategoriene bruker ikke piltypen som tidligere sto på yrkes-/sektoroverskriftene');
+assert(overrideCss.includes('.source-bank-top-title::after') && /font-size:\\s*1\\.08em\\s*(?:!important)?\\s*;/.test(overrideCss), 'Hovedkategoriene bruker ikke piltypen som tidligere sto på yrkes-/sektoroverskriftene');
 assert(overrideCss.includes('.source-bank-sector-title::after') && overrideCss.includes('content:none !important;'), 'Yrkes-/sektoroverskriftene har fortsatt kategoripilen');
-assert(overrideCss.includes('.compact-source-row>summary::before') && overrideCss.includes('content:"•" !important;'), 'Kildene er ikke listet punktvis');
+assert(overrideCss.includes('.compact-source-row>summary::before') && /content:\\s*"•"\\s*(?:!important)?\\s*;/.test(overrideCss), 'Kildene er ikke listet punktvis');
 assert(overrideCss.includes('.compact-source-row[open]>summary .compact-source-title::after'), 'Liten inline-pil mangler på konkrete kilder');
 console.log('Valgfritt yrke, kollapsede reaksjoner og kompakt kildebank: OK');
 
