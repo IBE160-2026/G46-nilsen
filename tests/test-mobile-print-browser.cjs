@@ -186,6 +186,8 @@ async function touch(cdp,selector) {
       const hero=await js(cdp,`(()=>{
         const p=document.querySelector('#home-view .hero-copy > p[data-content-key="home.hero.intro"]');
         const image=document.querySelector('#home-view .hero-visual img');
+        const panel=document.querySelector('#home-view .hero-panel');
+        const copy=document.querySelector('#home-view .hero-copy');
         const a=p.getBoundingClientRect(),b=image.getBoundingClientRect();
         const range=document.createRange();
         range.selectNodeContents(p);
@@ -195,11 +197,18 @@ async function touch(cdp,selector) {
           r.top<s.bottom-1&&r.bottom>s.top+1;
         const overlap=overlaps(a,b);
         const paintOverlap=textLines.some(r=>overlaps(r,b));
+        const panelRect=panel.getBoundingClientRect();
+        const copyRect=copy.getBoundingClientRect();
         return {overlap,paintOverlap,textLines,whiteSpace:getComputedStyle(p).whiteSpace,
+          imageToPanelRatio:b.width/panelRect.width, imageBesideCopy:b.left<copyRect.right+1,
+          sameRow:Math.abs(copyRect.top-b.top)<5,
           p:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
           image:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},
           screen:document.documentElement.clientWidth};
       })()`);
+      assert.ok(hero.sameRow && hero.imageBesideCopy && hero.imageToPanelRatio >= 0.45,
+        "Original side-by-side hero image must remain broad beside the text at "+width+
+        " collapsed="+collapsed+": "+JSON.stringify(hero));
       assert.ok(!hero.paintOverlap,"Homepage introduction glyphs overlap image at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
       assert.equal(hero.whiteSpace,"normal","Homepage introduction must wrap at "+width);
