@@ -849,16 +849,8 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   }
 }
 
-/* v20.11.12: only the overflow of the real three-line introduction spans
-   both columns. Keep the picture exactly in the first grid row at the right. */
-#home-view .hero-copy > .hero-intro-lead {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: .95rem;
-  line-height: 1.45;
-  white-space: normal;
-  overflow-wrap: break-word;
-}
+/* v20.11.14: When the introduction exceeds three lines, its entire
+   sentence moves below the photo. Never leave a detached text fragment. */
 #home-view .hero-copy > p[hidden],
 #home-view .hero-panel > .hero-intro-rest[hidden] { display:none; }
 #home-view .hero-panel.hero-intro-split { grid-template-rows: auto auto; }
@@ -879,7 +871,6 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   overflow-wrap: normal;
 }
 @container (min-width:641px) and (max-width:850px) {
-  #home-view .hero-copy > .hero-intro-lead,
   #home-view .hero-panel > .hero-intro-rest { font-size:.87rem; line-height:1.4; }
 }
 @media (max-width:640px) {
