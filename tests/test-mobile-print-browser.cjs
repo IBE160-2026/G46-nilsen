@@ -170,7 +170,7 @@ async function touch(cdp,selector) {
 
   }
   // Desktop browser at roughly half-width: text and image must not overlap.
-  for(const width of [700, 768, 850, 900, 1100, 1280, 1440, 1705, 1920]){
+  for(const width of [700, 768, 850, 900, 1100, 1120, 1280, 1440, 1705, 1920]){
     await cdp.send("Emulation.setDeviceMetricsOverride",{
       width,height:900,screenWidth:width,screenHeight:900,deviceScaleFactor:1,mobile:false
     });
@@ -201,8 +201,10 @@ async function touch(cdp,selector) {
         const panelRect=panel.getBoundingClientRect();
         const copyRect=copy.getBoundingClientRect();
         const titleRect=heading.getBoundingClientRect();
+        const containerWidth=document.querySelector('#home-view').getBoundingClientRect().width;
         return {overlap,paintOverlap,textLines,whiteSpace:getComputedStyle(p).whiteSpace,
           imageToPanelRatio:b.width/panelRect.width,
+          containerWidth,heroHeight:panelRect.height,headingFontSize:getComputedStyle(heading).fontSize,
           imageBesideCopy:b.left>=copyRect.right-2,
           sameRow:Math.abs(panelRect.top-b.top)<5,
           imageFillsPanel:Math.abs(panelRect.bottom-b.bottom)<5,
@@ -212,9 +214,13 @@ async function touch(cdp,selector) {
           screen:document.documentElement.clientWidth};
       })()`);
       assert.ok(hero.sameRow && hero.imageFillsPanel && hero.imageBesideCopy &&
-        hero.titleLeftOfImage && hero.imageToPanelRatio >= 0.55,
+        hero.titleLeftOfImage && hero.imageToPanelRatio >= (hero.containerWidth <= 850 && hero.containerWidth >= 641 ? 0.50 : 0.55),
         "Original side-by-side hero image must remain broad beside the text at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
+      if(hero.containerWidth>=641 && hero.containerWidth<=850) {
+        assert.ok(hero.heroHeight<460,"Half-width home hero becomes unreasonably tall: "+JSON.stringify(hero));
+        assert.ok(hero.textLines.length<=7,"Half-width intro too narrow and tall: "+JSON.stringify(hero));
+      }
       assert.ok(!hero.paintOverlap,"Homepage introduction glyphs overlap image at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
       assert.equal(hero.whiteSpace,"normal","Homepage introduction must wrap at "+width);
