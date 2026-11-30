@@ -357,8 +357,7 @@ jobs:
           console.log("Staged application runs without npm install or external API credentials");
           NODE
 
-      - name: Archive verified bundle with symlinks preserved (main only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - name: Reverify and archive executable offline bundle with symlinks preserved
         run: |
           set -euo pipefail
           (cd "$RUNNER_TEMP/samtalestotte-release" && node scripts/verify-offline-bundle.mjs)
