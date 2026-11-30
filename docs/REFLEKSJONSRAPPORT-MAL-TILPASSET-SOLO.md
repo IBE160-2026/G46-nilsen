@@ -76,7 +76,11 @@ Denne erfaringen har endret synet mitt på KI-assistert utvikling. KI gjør det 
 
 ### 3.2 Samarbeidsutfordringer
 
-Dette punktet i malen er skrevet for flere gruppemedlemmer. Jeg har ikke hatt konflikter med andre studenter, problemer med oppgavefordeling eller teammøter, fordi jeg har vært alene. Utfordringen har i stedet vært å organisere arbeidet uten en medstudent som utfordrer kravene eller finner feil i koden. Jeg forsøkte å redusere denne svakheten gjennom dokumentert testarbeid og tilbakemeldinger fra pilotbrukere. Dette kan likevel ikke erstatte fullstendig uavhengig kodegjennomgang. Som solostudent opplevde jeg både frihet til raske produktvalg og risikoen for å bli for tett på min egen løsning.
+Som solostudent manglet jeg en medstudent som kunne utfordre krav og kode. Tester hjalp, men erstattet ikke uavhengig gjennomgang.
+
+Med KI oppdaget jeg en samarbeidsfordel: Jeg kan være mer utålmodig og rett fram enn med mennesker. «Dette liker jeg ikke. Gjør det slik. Fjern. HØR ETTER!» Jeg har ikke ment å være ufin, men KI har påpekt at jeg kan være krass. Med mennesker ville jeg formulert meg mer forsiktig. Her kunne jeg få ut frustrasjon og korrigere kursen. Skulle KI en dag få kropp, frykter jeg at jeg blir den første den kvitter seg med! :)
+
+Humoren til side: Direkte tilbakemeldinger er nyttige når de følges av tydelige krav og kontroll av resultatet.
 
 ### 3.3 KI-spesifikke utfordringer
 
