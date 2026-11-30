@@ -9,6 +9,9 @@ const root=path.join(temp,"source"),bundle=path.join(temp,"release");
 try{
   fs.mkdirSync(path.join(root,"node_modules","express"),{recursive:true});
   fs.writeFileSync(path.join(root,"node_modules","express","package.json"),'{"name":"express"}');
+  // npm .bin entries are typically relative symlinks; do not rewrite to build paths.
+  fs.mkdirSync(path.join(root,"node_modules",".bin"),{recursive:true});
+  fs.symlinkSync("../express/package.json",path.join(root,"node_modules",".bin","synthetic-bin"));
   fs.writeFileSync(path.join(root,"package.json"),'{"name":"synthetic-test"}');
   fs.writeFileSync(path.join(root,"package-lock.json"),'{"lockfileVersion":3}');
   fs.writeFileSync(path.join(root,"server.js"),"console.log('synthetic')\n");
@@ -26,6 +29,8 @@ try{
   assert.equal(fs.existsSync(path.join(bundle,".env")),false);
   assert.equal(fs.existsSync(path.join(bundle,"offline-data")),false);
   assert.equal(verifyOfflineBundle(bundle).sourceCommit,revision);
+  assert.equal(fs.readlinkSync(path.join(bundle,"node_modules",".bin","synthetic-bin")),"../express/package.json");
+  assert.ok(fs.realpathSync(path.join(bundle,"node_modules",".bin","synthetic-bin")).startsWith(bundle));
   assert.throws(()=>buildOfflineBundle(root,bundle,{trackedFiles,revision}),/ALREADY_EXISTS/);
   fs.appendFileSync(path.join(bundle,"server.js"),"tampered");
   assert.throws(()=>verifyOfflineBundle(bundle),/INTEGRITY_MISMATCH/);
