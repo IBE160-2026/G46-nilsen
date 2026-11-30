@@ -213,7 +213,7 @@ async function touch(cdp,selector) {
         const titleRect=heading.getBoundingClientRect();
         const containerWidth=document.querySelector('#home-view').getBoundingClientRect().width;
         return {overlap,paintOverlap,textLines,whiteSpace:getComputedStyle(p).whiteSpace,
-          split,fullText:original.textContent,combinedText:split?(lead.textContent+" "+rest.textContent):original.textContent,
+          split,fullText:original.textContent,combinedText:split?rest.textContent:original.textContent,leadHidden:lead.hidden,
           restWidth:restRect.width,restLines:restLines.length,
           restColor:restStyle.color,leadColor:getComputedStyle(lead).color,
           restFontSize:restStyle.fontSize,leadFontSize:getComputedStyle(lead).fontSize,
@@ -233,6 +233,8 @@ async function touch(cdp,selector) {
       assert.equal(hero.combinedText.replace(/\\s+/g," ").trim(),hero.fullText.replace(/\\s+/g," ").trim(),
         "Intro content must survive three-line split at "+width);
       if(hero.split) {
+        assert.ok(hero.leadHidden,"No fragment may remain beside image when intro is moved below: "+JSON.stringify(hero));
+        assert.equal(hero.combinedText,hero.fullText,"Full intro must move intact below image");
         assert.ok(hero.restWidth >= hero.containerWidth*.74,
           "Remainder must genuinely have full text width: "+JSON.stringify(hero));
         assert.equal(hero.restColor,hero.leadColor,

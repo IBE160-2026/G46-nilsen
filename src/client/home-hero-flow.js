@@ -1,7 +1,7 @@
-/* Homepage hero: keep at most three rendered intro lines beside the image.
- * The untouched source paragraph retains data-content-key for admin editing,
- * translations and assistive technology; visible fragments are aria-hidden.
- * Recompute on content changes, text scaling and sidebar/container resizing. */
+/* Homepage hero: if intro would exceed three lines beside the photo,
+ * move the ENTIRE readable paragraph below it, never split a sentence.
+ * Keep original data-content-key text in place for admin editing.
+ * Recompute on content changes, font loading and viewport/container resize. */
 (() => {
   const start = () => {
     const home = document.querySelector('#home-view');
@@ -83,9 +83,9 @@
         rest.hidden = true;
         panel.classList.remove('hero-intro-split');
       } else {
-        lead.textContent = full.slice(0, cut).trimEnd();
-        rest.textContent = full.slice(cut).trimStart();
-        lead.hidden = false;
+        lead.textContent = '';
+        rest.textContent = full;
+        lead.hidden = true;
         rest.hidden = false;
         original.hidden = true;
         panel.classList.add('hero-intro-split');
