@@ -306,3 +306,21 @@ På arbeidsgrenen `refactor/css-client-server-cleanup-20261130` ble den rene for
 Ved denne kontrollen var `app.js` **4 433 linjer**, `server.js` **1 979 linjer**, og `styles-overrides.css` hadde **352** forekomster av `!important`. CSS totalt hadde **692** slike forekomster. To overflødige, identisk overstyrte CSS-deklarasjoner ble fjernet; typografi og avstand for hjelpekildekategorier ble samlet uten å endre verdiene. Tallene gjelder denne **arbeidsgrenen**, ikke tidligere dokumenterte versjoner eller en påstand om komplett sanering av teknisk gjeld.
 
 **Gjenværende risiko:** Både store hovedfiler og betydelig CSS-kaskadekompleksitet består. Videre oppdeling bør skje per avgrenset funksjon med integrasjonstest, og bare merges ved grønn CI på den faktiske PR-commiten. Ingen helhetlig arkitekturomskriving er forsøkt i denne runden.
+
+
+### CSS-kaskade: målrettet reduksjon 30.11.2026 (PR #38)
+
+Utgangspunkt etter PR #37 var **692** fysiske `!important`-deklarasjoner. I den nye revisjonsgrenen er **189** fjernet, slik at det gjenstår **503**. Endringene er begrenset til selektorer innen tre identifiserbare komponentområder i `styles-overrides.css`:
+
+| Komponentområde | Fjernede `!important` |
+| --- | ---: |
+| Kildebiblioteket under `#help-view #complete-source-library` | 94 |
+| Rådskort under `#structured-guidance` | 57 |
+| Samtaleøvelsen under `#simulation-view` | 38 |
+| **Sum** | **189** |
+
+Stilverdier, selektorer og kaskaderekkefølge ble beholdt, men fjerning av `!important` kan i prinsippet påvirke hvilke regler som vinner. **Derfor** ble hver gruppe verifisert med den eksisterende sammenligningen av beregnede Chrome-stiler, inkludert ulike bredder, lys/mørk/hybrid, kollapset og utvidet sidefelt, hjelp/kildebank med åpne detaljer og utskriftsmedia. Testene avdekker ikke alle tenkelige tilstander eller fysiske enheter.
+
+Noen eldre statiske tester var koblet til teksten `!important` snarere enn til komponent og stilverdi. Disse er presisert til å kontrollere konkrete deklarasjoner i riktige regler; visuell regresjonstest er **ikke** fjernet eller lempet på. `scripts/audit-css.cjs` har nå budsjett **503**, slik at senere endringer ikke kan øke antallet umerket.
+
+Dette er fortsatt **ikke fullstendig CSS-sanering**: `styles-responsive.css` og øvrige deler av kaskaden inneholder overstyringer, og resten må vurderes opp mot spesifisitet, tema og komponentstruktur før de kan fjernes. Den beviste forbedringen er 189 færre `!important`, ikke at gjenværende 503 er overflødige.

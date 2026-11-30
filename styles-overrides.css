@@ -2,58 +2,58 @@
    Mobile mode starts at 640px. Keep Samtaleøvelse visually stable above that. */
 @media (min-width:641px) {
   #simulation-view .simulation-hub-hero {
-    display: grid !important;
-    grid-template-columns: minmax(0,1fr) clamp(150px,14vw,200px) !important;
-    align-items: center !important;
-    gap: clamp(16px,2vw,28px) !important;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) clamp(150px,14vw,200px);
+    align-items: center;
+    gap: clamp(16px,2vw,28px);
   }
 
   #simulation-view .simulation-hub-copy {
-    display: block !important;
+    display: block;
     min-width: 0;
   }
 
   #simulation-view .simulation-logo-crop {
-    display: flex !important;
-    width: clamp(150px,14vw,200px) !important;
-    max-width: 200px !important;
-    height: clamp(126px,12vw,164px) !important;
-    min-height: 126px !important;
-    margin: 0 !important;
-    transform: none !important;
-    justify-self: end !important;
-    align-items: center !important;
-    justify-content: center !important;
+    display: flex;
+    width: clamp(150px,14vw,200px);
+    max-width: 200px;
+    height: clamp(126px,12vw,164px);
+    min-height: 126px;
+    margin: 0;
+    transform: none;
+    justify-self: end;
+    align-items: center;
+    justify-content: center;
   }
 
   #simulation-view .simulation-logo-crop img,
   html[data-theme="light"] #simulation-view .simulation-logo-crop img,
   html[data-theme="hybrid"] #simulation-view .simulation-logo-crop img,
   html[data-theme="dark"] #simulation-view .simulation-logo-crop img {
-    display: block !important;
-    width: 100% !important;
-    max-width: none !important;
-    height: 100% !important;
-    object-position: center !important;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-position: center;
   }
 }
 
 @media (min-width:641px) and (max-width:900px) {
   #simulation-view .simulation-hub-hero {
-    grid-template-columns: minmax(0,1fr) 150px !important;
+    grid-template-columns: minmax(0,1fr) 150px;
   }
 
   #simulation-view .simulation-logo-crop {
-    width: 150px !important;
-    height: 126px !important;
+    width: 150px;
+    height: 126px;
   }
 
   #simulation-view .simulation-launch-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
   #simulation-view .simulation-launch-card {
-    min-height: 150px !important;
+    min-height: 150px;
   }
 }
 
@@ -183,12 +183,12 @@
    Keep the KI illustration free of card/frame styling. */
 #simulation-view .simulation-logo-crop,
 #simulation-view .simulation-hub-hero > .simulation-logo-crop {
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  overflow: visible !important;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
 }
 
 #simulation-view .simulation-logo-crop img,
@@ -196,13 +196,13 @@
 html[data-theme="light"] #simulation-view .simulation-logo-crop img,
 html[data-theme="hybrid"] #simulation-view .simulation-logo-crop img,
 html[data-theme="dark"] #simulation-view .simulation-logo-crop img {
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  filter: none !important;
-  object-fit: contain !important;
-  content: normal !important;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  object-fit: contain;
+  content: normal;
 }
 
 /* v20.11.5 DARK SIDEBAR HOVER CONTRAST
@@ -616,21 +616,21 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 
 /* GJENOPPRETT HISTORISK RÅDSKORT-UTSEENDE (fasit fra b5e3acb) */
 #structured-guidance .guidance-card {
-  position: relative !important;
-  display: grid !important;
-  grid-template-columns: 30px minmax(0,1fr) !important;
-  gap: 10px !important;
-  align-items: start !important;
-  padding: 14px 15px !important;
-  border: 1px solid var(--border) !important;
-  border-left: 3px solid color-mix(in srgb,var(--accent) 72%,var(--border)) !important;
-  border-radius: 14px !important;
-  background: color-mix(in srgb,var(--surface) 96%,var(--accent-soft)) !important;
-  box-shadow: 0 3px 12px rgba(18,55,53,.035) !important;
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0,1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  border-left: 3px solid color-mix(in srgb,var(--accent) 72%,var(--border));
+  border-radius: 14px;
+  background: color-mix(in srgb,var(--surface) 96%,var(--accent-soft));
+  box-shadow: 0 3px 12px rgba(18,55,53,.035);
 }
 
 #structured-guidance .guidance-card > div {
-  display: block !important;
+  display: block;
   min-width: 0;
 }
 
@@ -652,17 +652,17 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 }
 
 #structured-guidance .guidance-card .guidance-copy {
-  margin: 0 !important;
-  width: 100% !important;
-  max-width: none !important;
+  margin: 0;
+  width: 100%;
+  max-width: none;
 }
 
 @media (max-width:640px) {
   #structured-guidance .guidance-card {
-    grid-template-columns: 25px minmax(0,1fr) !important;
-    gap: 8px !important;
-    padding: 11px 11px 12px !important;
-    border-radius: 13px !important;
+    grid-template-columns: 25px minmax(0,1fr);
+    gap: 8px;
+    padding: 11px 11px 12px;
+    border-radius: 13px;
   }
 
   #structured-guidance .guidance-card .evidence-details > summary {
@@ -1009,9 +1009,9 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   max-width:620px !important;
 }
 #help-view #complete-source-library .source-bank-top-category{
-  width:100% !important;
-  box-sizing:border-box !important;
-  margin-bottom:8px !important;
+  width:100%;
+  box-sizing:border-box;
+  margin-bottom:8px;
 }
 
 /* Kildepilen skal høre til selve overskriftsteksten, ikke flyte ytterst i kortet. */
@@ -1027,12 +1027,12 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 #help-view #complete-source-library .source-bank-top-category>summary::-webkit-details-marker,
 #help-view #complete-source-library .source-bank-sector>summary::-webkit-details-marker,
 #help-view #complete-source-library .compact-source-row>summary::-webkit-details-marker{
-  display:none !important;
+  display:none;
 }
 #help-view #complete-source-library .source-bank-top-category>summary::marker,
 #help-view #complete-source-library .source-bank-sector>summary::marker,
 #help-view #complete-source-library .compact-source-row>summary::marker{
-  content:"" !important;
+  content:"";
 }
 
 #help-view #complete-source-library .source-bank-top-title,
@@ -1065,26 +1065,26 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 
 /* Tydelig hierarki: kategori > yrke/sektor > kilde. */
 #help-view #complete-source-library .source-bank-top-category>summary{
-  font-size:.96rem !important;
-  font-weight:700 !important;
-  padding:8px 0 !important;
+  font-size:.96rem;
+  font-weight:700;
+  padding:8px 0;
 }
 #help-view #complete-source-library .source-bank-sector>summary{
-  font-size:.88rem !important;
-  font-weight:650 !important;
-  padding:6px 0 !important;
+  font-size:.88rem;
+  font-weight:650;
+  padding:6px 0;
 }
 #help-view #complete-source-library .source-bank-sector>summary small{
-  font-size:.76rem !important;
-  font-weight:500 !important;
+  font-size:.76rem;
+  font-weight:500;
 }
 #help-view #complete-source-library .source-bank-sector-body{
-  padding:3px 0 5px 14px !important;
+  padding:3px 0 5px 14px;
 }
 #help-view #complete-source-library .source-bank-occupations{
-  margin:3px 0 7px !important;
-  font-size:.79rem !important;
-  line-height:1.35 !important;
+  margin:3px 0 7px;
+  font-size:.79rem;
+  line-height:1.35;
 }
 
 /* Selve kildene under yrke skal være diskrete, ikke se ut som nye hovedoverskrifter. */
@@ -1092,25 +1092,25 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   color:var(--text) !important;
 }
 #help-view #complete-source-library .source-bank-sector-body .compact-source-title::after{
-  font-size:.96em !important;
-  font-weight:650 !important;
+  font-size:.96em;
+  font-weight:650;
 }
 #help-view #complete-source-library .source-bank-sector-body .compact-source-detail{
-  padding:0 0 8px 11px !important;
+  padding:0 0 8px 11px;
 }
 #help-view #complete-source-library .source-bank-sector-body .compact-source-detail p{
-  font-size:.80rem !important;
-  line-height:1.38 !important;
+  font-size:.80rem;
+  line-height:1.38;
 }
 #help-view #complete-source-library .source-bank-sector-body .compact-source-detail a{
-  font-size:.80rem !important;
-  font-weight:650 !important;
+  font-size:.80rem;
+  font-weight:650;
 }
 
 @media(max-width:680px){
   #help-view #complete-source-library{
-    width:100% !important;
-    max-width:none !important;
+    width:100%;
+    max-width:none;
   }
 }
 
@@ -1130,7 +1130,7 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   transition:transform .18s ease !important;
 }
 #help-view #complete-source-library .source-bank-top-category[open]>summary::before{
-  transform:rotate(90deg) !important;
+  transform:rotate(90deg);
 }
 
 /* Sektornivået skal ikke ha samme pil som kildene. */
@@ -1138,19 +1138,19 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 /* Konkrete kilder skal være små og IKKE bold. Gjelder alle kategorier. */
 #help-view #complete-source-library .compact-source-row>summary,
 #help-view #complete-source-library .source-bank-sector-body .compact-source-row>summary{
-  padding:5px 0 !important;
-  color:var(--text) !important;
-  font-size:.76rem !important;
-  font-weight:400 !important;
-  line-height:1.28 !important;
+  padding:5px 0;
+  color:var(--text);
+  font-size:.76rem;
+  font-weight:400;
+  line-height:1.28;
 }
 
 #help-view #complete-source-library .compact-source-detail{
-  padding:0 0 7px 11px !important;
+  padding:0 0 7px 11px;
 }
 
 #help-view #complete-source-library .compact-source-detail a{
-  font-weight:500 !important;
+  font-weight:500;
 }
 
 /* v20.11.63 KOMPAKTE SAMMENTRUKNE RÅDSKORT */
@@ -1159,23 +1159,23 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 
   /* Når kortet åpnes får innholdet full tilgjengelig bredde igjen. */
   #structured-guidance .guidance-card:has(.evidence-details[open]){
-    width:100% !important;
-    max-width:none !important;
-    justify-self:stretch !important;
-    padding:14px 15px !important;
-    grid-template-columns:30px minmax(0,1fr) !important;
-    gap:10px !important;
+    width:100%;
+    max-width:none;
+    justify-self:stretch;
+    padding:14px 15px;
+    grid-template-columns:30px minmax(0,1fr);
+    gap:10px;
   }
 
   #structured-guidance .guidance-card:has(.evidence-details:not([open])) .guidance-number{
-    font-size:.88rem !important;
+    font-size:.88rem;
   }
 }
 
 @media (max-width:640px){
   #structured-guidance .guidance-card{
-    width:100% !important;
-    max-width:none !important;
+    width:100%;
+    max-width:none;
   }
 }
 
@@ -1185,98 +1185,98 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
    Bruk samme inline-pil som tidligere ble brukt på yrkes-/sektoroverskriftene. */
 
 #help-view #complete-source-library .source-bank-top-title{
-  display:inline-flex !important;
-  align-items:center !important;
-  gap:6px !important;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
 }
 #help-view #complete-source-library .source-bank-top-title::after{
-  flex:0 0 auto !important;
-  color:var(--muted) !important;
-  font-size:1.08em !important;
-  line-height:1 !important;
-  font-weight:750 !important;
-  transform:rotate(0deg) !important;
-  transition:transform .18s ease !important;
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:1.08em;
+  line-height:1;
+  font-weight:750;
+  transform:rotate(0deg);
+  transition:transform .18s ease;
 }
 #help-view #complete-source-library .source-bank-top-category[open]>summary .source-bank-top-title::after{
-  transform:rotate(90deg) !important;
+  transform:rotate(90deg);
 }
 
 /* Yrkes-/sektoroverskriftene skal ikke beholde denne pilen når den er flyttet opp. */
 #help-view #complete-source-library .source-bank-sector-title::after{
-  content:none !important;
-  display:none !important;
+  content:none;
+  display:none;
 }
 
 /* KONKRETE KILDER:
    Punktvis liste + liten inline-pil etter kildenavnet. */
 #help-view #complete-source-library .compact-source-row>summary{
-  padding:6px 0 !important;
-  color:var(--text) !important;
-  line-height:1.32 !important;
+  padding:6px 0;
+  color:var(--text);
+  line-height:1.32;
 }
 #help-view #complete-source-library .compact-source-row>summary::before{
-  transform:none !important;
+  transform:none;
 }
 #help-view #complete-source-library .compact-source-title{
-  display:inline-flex !important;
-  align-items:center !important;
-  gap:5px !important;
-  font-size:inherit !important;
-  font-weight:400 !important;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:inherit;
+  font-weight:400;
 }
 #help-view #complete-source-library .compact-source-title::after{
-  flex:0 0 auto !important;
-  color:var(--muted) !important;
-  font-size:.90em !important;
-  line-height:1 !important;
-  font-weight:600 !important;
-  transform:rotate(0deg) !important;
-  transition:transform .18s ease !important;
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:.90em;
+  line-height:1;
+  font-weight:600;
+  transform:rotate(0deg);
+  transition:transform .18s ease;
 }
 #help-view #complete-source-library .compact-source-row[open]>summary .compact-source-title::after{
-  transform:rotate(90deg) !important;
+  transform:rotate(90deg);
 }
 #help-view #complete-source-library .compact-source-detail p,
 #help-view #complete-source-library .compact-source-detail a{
-  font-size:.84rem !important;
-  line-height:1.38 !important;
+  font-size:.84rem;
+  line-height:1.38;
 }
 
 /* SAMMENTRUKNE RÅDSKORT:
    Smalere og med innholdet vertikalt midtstilt. */
 @media (min-width:641px){
   #structured-guidance .guidance-card:has(.evidence-details:not([open])){
-    width:min(100%,460px) !important;
-    max-width:460px !important;
-    min-height:46px !important;
-    justify-self:start !important;
-    align-items:center !important;
-    padding:8px 10px !important;
-    grid-template-columns:24px minmax(0,1fr) !important;
-    gap:7px !important;
+    width:min(100%,460px);
+    max-width:460px;
+    min-height:46px;
+    justify-self:start;
+    align-items:center;
+    padding:8px 10px;
+    grid-template-columns:24px minmax(0,1fr);
+    gap:7px;
   }
   #structured-guidance .guidance-card:has(.evidence-details:not([open]))>div{
-    align-self:center !important;
+    align-self:center;
   }
   #structured-guidance .guidance-card:has(.evidence-details:not([open])) .evidence-details{
-    display:flex !important;
-    align-items:center !important;
-    min-height:30px !important;
+    display:flex;
+    align-items:center;
+    min-height:30px;
   }
   #structured-guidance .guidance-card:has(.evidence-details:not([open])) .evidence-details>summary{
-    display:flex !important;
-    align-items:center !important;
-    min-height:30px !important;
-    margin:0 !important;
-    padding:0 !important;
-    font-size:.92rem !important;
-    line-height:1.2 !important;
+    display:flex;
+    align-items:center;
+    min-height:30px;
+    margin:0;
+    padding:0;
+    font-size:.92rem;
+    line-height:1.2;
   }
   #structured-guidance .guidance-card:has(.evidence-details:not([open])) .guidance-number{
-    align-self:center !important;
-    margin:0 !important;
-    line-height:1 !important;
+    align-self:center;
+    margin:0;
+    line-height:1;
   }
 }
 
@@ -1287,23 +1287,23 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 #help-view #complete-source-library .compact-source-row>summary::after,
 #help-view #complete-source-library .source-bank-top-title::after,
 #help-view #complete-source-library .compact-source-title::after{
-  content:none !important;
-  display:none !important;
+  content:none;
+  display:none;
 }
 
 /* Hovedkategori: samme enkle ›-pil som tidligere ble brukt ved yrkesnivået. */
 #help-view #complete-source-library .source-bank-top-category>summary{
-  display:flex !important;
-  align-items:center !important;
-  gap:7px !important;
+  display:flex;
+  align-items:center;
+  gap:7px;
 }
 #help-view #complete-source-library .source-bank-category-chevron{
-  display:inline-block !important;
-  flex:0 0 auto !important;
-  color:var(--muted) !important;
-  font-size:1.08em !important;
-  line-height:1 !important;
-  font-weight:750 !important;
+  display:inline-block;
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:1.08em;
+  line-height:1;
+  font-weight:750;
   transform:rotate(0deg);
   transition:transform .18s ease;
 }
@@ -1313,27 +1313,27 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 
 /* Konkrete kilder: punkt + mindre eksplisitt åpnepil. */
 #help-view #complete-source-library .compact-source-row>summary{
-  display:flex !important;
-  align-items:center !important;
-  gap:7px !important;
-  font-size:.84rem !important;
-  font-weight:400 !important;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:.84rem;
+  font-weight:400;
 }
 #help-view #complete-source-library .compact-source-row>summary::before{
-  content:"•" !important;
-  display:inline-block !important;
-  flex:0 0 auto !important;
-  color:var(--muted) !important;
-  font-size:.92rem !important;
-  line-height:1 !important;
+  content:"•";
+  display:inline-block;
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1;
 }
 #help-view #complete-source-library .compact-source-chevron{
-  display:inline-block !important;
-  flex:0 0 auto !important;
-  color:var(--muted) !important;
-  font-size:.90em !important;
-  line-height:1 !important;
-  font-weight:600 !important;
+  display:inline-block;
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:.90em;
+  line-height:1;
+  font-weight:600;
   transform:rotate(0deg);
   transition:transform .18s ease;
 }
@@ -1353,13 +1353,13 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   flex:1 1 auto;
 }
 #structured-guidance .guidance-card-chevron{
-  display:inline-block !important;
-  flex:0 0 auto !important;
-  margin-left:auto !important;
-  color:var(--muted) !important;
-  font-size:1.05rem !important;
-  line-height:1 !important;
-  font-weight:700 !important;
+  display:inline-block;
+  flex:0 0 auto;
+  margin-left:auto;
+  color:var(--muted);
+  font-size:1.05rem;
+  line-height:1;
+  font-weight:700;
   transform:rotate(0deg);
   transition:transform .18s ease;
 }
