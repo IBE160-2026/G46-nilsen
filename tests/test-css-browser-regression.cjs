@@ -111,7 +111,7 @@ async function capture(cdp,baseUrl,width,theme,state,view,media="screen",openDet
     "const sidebar=document.querySelector('.sidebar');"+
     "sidebar?.classList.toggle('sidebar-collapsed',"+(state==="collapsed")+");"+
     "document.querySelector('.app-shell')?.classList.toggle('sidebar-collapsed-layout',"+(state==="collapsed")+");"+
-    "for(const v of document.querySelectorAll('.view'))v.classList.toggle('active',v.id==="+JSON.stringify(view)+");"+
+    "for(const v of document.querySelectorAll('.view')){const selected=v.id==="+JSON.stringify(view)+";v.classList.toggle('active-view',selected);v.classList.toggle('active',selected);}"+
     "if("+JSON.stringify(openDetails)+"){document.querySelectorAll('#help-view details').forEach(d=>d.open=true);}"+
     "document.querySelector('#auth-dialog')?.setAttribute('hidden','');"+
     "document.querySelector('#auth-dialog')?.classList.remove('is-open');"+
