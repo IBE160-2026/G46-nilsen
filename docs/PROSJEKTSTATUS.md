@@ -18,6 +18,14 @@
 - **Produksjon: NO-GO** inntil alle krav i [akseptansesjekklisten](LUKKET-NETT-AKSEPTANSE.md) er oppfylt. Se [klargjøringsveiledningen](LUKKET-NETT-KLARGJORING.md), [offline-kildeformat](OFFLINE-KILDEPAKKE-FORMAT.md) og `npm run offline:preflight`.
 - **Merk:** CI på PR før merge dokumenterer PR-commit, ikke automatisk resultatet for squash-commit på `main`. Sjekk [Quality Gate for main](https://github.com/IBE160-2026/G46-nilsen/actions/workflows/quality-gate.yml) separat.
 
+### Offline-programvarepakke og overføring
+
+- [PR #54](https://github.com/IBE160-2026/G46-nilsen/pull/54) ble slått sammen til `main` i commit `a19db039df8474df801fd137b4d57772a9f43634`. Den siste PR-testkjøringen [Quality Gate #46495829860](https://github.com/IBE160-2026/G46-nilsen/actions/runs/46495829860) besto **5/5 jobber**, inkludert bygging av faktisk offline-programkatalog med lokale avhengigheter, integritetskontroll og oppstart av sensordemo uten ny npm-installasjon.
+- Kommandoer på godkjent byggemaskin: `npm ci --omit=dev`, `npm run offline:bundle -- --out ../samtalestotte-offline-release`. På mottakermaskin kontrolleres pakken med `node scripts/verify-offline-bundle.mjs`.
+- Når komplett `main` Quality Gate kjører grønt, kan workflowen publisere en **14 dagers Linux x64-tarball** med SHA-256 som nedlastbar GitHub Actions-artefakt. Kontroller faktisk kjøring og artefakt før bruk; ingen pakke er kryptografisk signert av dette verktøyet.
+- Dette er **programkode og avhengigheter**, ikke en installert intern KI, database, godkjente fagtekster eller sikkerhetssertifisert løsning. Drift er fremdeles **NO-GO** til akseptansepunktene er attestert.
+- Se [installasjonsprosedyren](OFFLINE-INSTALLASJONSPAKKE.md) og [akseptansesjekklisten](LUKKET-NETT-AKSEPTANSE.md).
+
 ## Publisering og pilot
 
 - **Siste særskilt dokumenterte Render-deploy i tidligere prosjektstatus:** `61d282dc`, bekreftet live 25.11.2026. **Verifisert via Render-tilkoblingen 29.11.2026: nyeste deploy er fortsatt `61d282dc`, med status `live`.** Render-tjenesten står med `autoDeploy: yes`, men deployhistorikken viser ingen nyere deploy etter GitHub-endringene. Dette må ikke beskrives som oppdatert produksjon. Se [tidligere detaljer](archive/PROSJEKTSTATUS-UTVIDET-2026-11-25.md).
