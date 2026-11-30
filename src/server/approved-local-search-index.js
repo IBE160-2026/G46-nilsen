@@ -11,7 +11,7 @@ function splitPassages(text,maxChars=1100){
     throw new Error("OFFLINE_INDEX_INVALID_CHUNK_SIZE");
   const chunks=[];
   // Preserve exact byte-for-byte text and offsets: never fabricate a paragraph.
-  // Adjacent chunks can overlap only at a paragraph boundary, not mid-sentence.
+  // Chunks do not overlap; prefer a nearby paragraph or sentence boundary.
   let cursor=0;
   while(cursor<text.length){
     const boundary=Math.min(cursor+maxChars,text.length);
