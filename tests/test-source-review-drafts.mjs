@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import {extractReviewDraft,verifyMirroredRecord,draftMetadata} from "../src/server/source-review-drafts.js";
+import {extractReviewDraft,verifyMirroredRecord,draftMetadata,writeReviewDraft} from "../src/server/source-review-drafts.js";
 
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),"source-draft-test-"));
 try{
@@ -35,5 +35,28 @@ try{
     fs.symlinkSync(path.join(temp,name),link);
     assert.throws(()=>verifyMirroredRecord({...record,filename:path.basename(link)},temp),/UNSAFE_FILE/);
   }catch(error){if(!["EPERM","EACCES","ENOSYS"].includes(error.code))throw error;}
+  writeReviewDraft(temp,"NEW_TEST.txt","Godkjent som utkast, ikke KI-kilde");
+  assert.equal(fs.readFileSync(path.join(temp,"NEW_TEST.txt"),"utf8"),"Godkjent som utkast, ikke KI-kilde");
+  assert.throws(()=>writeReviewDraft(temp,"../escape.txt","x"),/INVALID_OUTPUT_FILENAME/);
+  // Existing symlink must be replaced, never followed, even when dangling.
+  const outsideDir=fs.mkdtempSync(path.join(os.tmpdir(),"source-draft-outside-"));
+  try{
+    const outside=path.join(outsideDir,"target.txt");
+    let linked=false;
+    try{fs.symlinkSync(outside,path.join(temp,"NEW_TEST.txt"));linked=true;}
+    catch(error){
+      if(!["EPERM","EACCES","ENOSYS","EEXIST"].includes(error.code))throw error;
+      if(error.code==="EEXIST"){
+        fs.unlinkSync(path.join(temp,"NEW_TEST.txt"));
+        try{fs.symlinkSync(outside,path.join(temp,"NEW_TEST.txt"));linked=true;}
+        catch(e){if(!["EPERM","EACCES","ENOSYS"].includes(e.code))throw e;}
+      }
+    }
+    if(linked){
+      writeReviewDraft(temp,"NEW_TEST.txt","Sikkert nytt utkast");
+      assert.equal(fs.readFileSync(path.join(temp,"NEW_TEST.txt"),"utf8"),"Sikkert nytt utkast");
+      assert.equal(fs.existsSync(outside),false,"Must not write through dangling link");
+    }
+  }finally{fs.rmSync(outsideDir,{recursive:true,force:true});}
   console.log("Offline review drafts: hash, content, symlink and unapproved-by-default checks OK");
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

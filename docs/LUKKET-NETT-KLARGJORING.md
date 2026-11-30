@@ -109,6 +109,22 @@ npm run offline:preflight
 
 Kontrollen leser nå `.env` ved oppstart (eksplisitte miljøvariabler overstyrer filen), tester at interne endepunkter og nødvendige konfigurasjonsverdier er oppgitt, og kontrollerer at **alle registrerte kilder** finnes i den godkjente tekstpakken med riktig SHA-256. Den forventes å feile inntil alle kilder er kontrollert. Den skriver ikke ut hemmelige nøkler, og en bestått test dokumenterer verken kontakt med KI/database, nettisolasjon eller juridisk gyldighet. Bruk aldri ekte hemmeligheter i feilsøkingslogger.
 
+### Lokal tekstindeks med etterprøvbare utdrag
+
+Modulen `src/server/approved-local-search-index.js` kan nå bygge en **minnebasert leksikalsk indeks** utelukkende av `Map`-dokumentene som er returnert av `loadApprovedSourcePackage`. Den verifiserer igjen dokumentets SHA-256, deler godkjent tekst i avgrensede tekstpassasjer og beholder nøyaktige tekstposisjoner, passasje-ID, passasjesjekksum, dokumentkontrollsum, versjon og godkjenningsdato. Søk begrenses til de kilde-ID-ene som samtalekonteksten faktisk har valgt, og resultatene kan kontrolleres direkte mot den godkjente teksten.
+
+Eksempel for en intern utvikler (ikke en ny offentlig API-rute):
+
+```js
+import {loadApprovedSourcePackage} from "./src/server/approved-source-package.js";
+import {buildApprovedLocalIndex,searchApprovedLocalIndex} from "./src/server/approved-local-search-index.js";
+const approved=loadApprovedSourcePackage(process.env.INTERNAL_SOURCE_PACKAGE_DIR,knownSourceIds);
+const index=buildApprovedLocalIndex(approved);
+const hits=searchApprovedLocalIndex(index,selectedSourceIds,"arbeidstid");
+```
+
+**Status:** Passasjesøket er koblet til kildevalget for innledende veiledning og oppfølgingsspørsmål i `INTERNAL_NETWORK_MODE=1`. Det erstatter tidligere dokumentomfattende nøkkelordsøk med passasjetreff og sender kun lokale, godkjente utdrag inn i KI-konteksten. Passasje-ID og tekstposisjoner gir teknisk etterprøvbarhet, **ikke** juridiske paragrafreferanser eller en semantisk RAG-løsning. Uten ferdig godkjent kildepakke er resultatet fortsatt tomt. Tekstuttrekk og faglig vurdering gjenstår for de reelle kildene.
+
 ## 4. Gjenstående arbeid før reell bruk på lukket nett
 
 1. **Samle og kvalitetssikre fagpakken**: 167/167 vurdert for opphavsrett, tilgjengelighet, rett versjon, gyldighet og teknisk import; nødvendige dokumenter kontrollert av fagansvarlig. Prioriter lov/forskrift, sentrale veiledninger og avtaler; bruk alternativer for materiale som ikke kan speiles.

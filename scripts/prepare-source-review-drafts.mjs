@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {collectSourceInventory} from "../src/server/source-mirror-inventory.js";
-import {extractReviewDraft,verifyMirroredRecord,draftMetadata} from "../src/server/source-review-drafts.js";
+import {extractReviewDraft,verifyMirroredRecord,draftMetadata,writeReviewDraft} from "../src/server/source-review-drafts.js";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const offline=path.join(root,"offline-data");
@@ -31,10 +31,7 @@ for(const record of manifest.sources){
       const draft=extractReviewDraft(bytes,record.contentType);
       const filename=record.id+".txt";
       if(!/^[A-Za-z0-9_-]{2,100}\.txt$/.test(filename)) throw new Error("DRAFT_INVALID_ID");
-      const dest=path.join(outputDir,filename);
-      if(fs.existsSync(dest)&&!fs.lstatSync(dest).isFile())
-        throw new Error("DRAFT_UNSAFE_OUTPUT_FILE");
-      fs.writeFileSync(dest,draft,{flag:"w",mode:0o600});
+      writeReviewDraft(outputDir,filename,draft);
       Object.assign(result,draftMetadata(record,draft),{status:"needs_human_review",file:filename});
     }catch(error){
       result.status="failed";

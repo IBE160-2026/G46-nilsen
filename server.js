@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import { createRateLimiter } from "./src/server/rate-limit.js";
 import { validateInternalEndpoint } from "./src/server/internal-endpoints.js";
-import { loadApprovedSourcePackage, selectApprovedEvidence } from "./src/server/approved-source-package.js";
+import { loadApprovedSourcePackage } from "./src/server/approved-source-package.js";
+import { buildApprovedLocalIndex, searchApprovedLocalIndex } from "./src/server/approved-local-search-index.js";
 import { createInternalChatAdapter } from "./src/server/internal-chat-adapter.js";
 import { topicCatalog, topicClassificationSchema } from "./src/server/topic-contracts.js";
 import { simulationStyleInstructions, simulationFidelityInstructions, sanitizeSimulationTurns, simulationContextText } from "./src/server/simulation-contracts.js";
@@ -1362,6 +1363,9 @@ const sourceIds = [...new Set(allCuratedSources.map(source => source.id).filter(
 const approvedOfflineDocs = internalNetworkMode
   ? loadApprovedSourcePackage(process.env.INTERNAL_SOURCE_PACKAGE_DIR || "",sourceIds)
   : new Map();
+// Create the deterministic passage index once at startup. No external service.
+const approvedOfflineIndex = internalNetworkMode
+  ? buildApprovedLocalIndex(approvedOfflineDocs) : null;
 const guidanceSchema = createGuidanceSchema(sourceIds);
 
 app.get("/api/occupation-options", requireUser, (_req, res) => {
@@ -1429,11 +1433,19 @@ function scopedGuidanceSources({ analysis, situation, topicId, resolvedTopic, re
     : [];
   if(internalNetworkMode) {
     // Never present a mere URL or metadata entry as available offline evidence.
-    const excerpts=selectApprovedEvidence(approvedOfflineDocs,
-      candidates.map(source=>source.id),situation+" "+JSON.stringify(analysis||{}));
+    const excerpts=searchApprovedLocalIndex(approvedOfflineIndex,
+      candidates.map(source=>source.id),situation+" "+JSON.stringify(analysis||{}),{limit:10});
     const byId=new Map(candidates.map(source=>[source.id,source]));
-    const relevantSources=excerpts.map(excerpt=>({
+    const seen=new Set();
+    const relevantSources=excerpts.filter(excerpt=>{
+      if(seen.has(excerpt.id))return false;
+      seen.add(excerpt.id);
+      return true;
+    }).slice(0,4).map(excerpt=>({
       ...byId.get(excerpt.id),url:"",offlineEvidenceExcerpt:excerpt.excerpt,
+      offlinePassageId:excerpt.passageId,offlineExcerptStart:excerpt.start,
+      offlineExcerptEnd:excerpt.end,offlinePassageSha256:excerpt.passageSha256,
+      offlineSourceSha256:excerpt.sourceSha256,
       offlineSourceVersion:excerpt.sourceVersion,offlineReviewedAt:excerpt.reviewedAt
     }));
     return { retainCuratedSources:relevantSources.length>0, relevantSources };
