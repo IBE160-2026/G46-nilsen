@@ -208,7 +208,10 @@ const assert = require("node:assert/strict");
     },
     mergeGuidanceSourceCandidates: (general) => general,
     shouldRetainCuratedSources,
-    isHistoricalAgreementCandidate: source => source.id !== "EXPIRED"
+    isHistoricalAgreementCandidate: source => source.id !== "EXPIRED",
+    internalNetworkMode: false,
+    approvedOfflineDocs: new Map(),
+    selectApprovedEvidence: () => []
   };
   vm.runInNewContext(helperCode + "\nthis.run = scopedGuidanceSources;", sandbox);
   const asOf = new Date("2026-11-25T12:00:00Z");
@@ -227,6 +230,17 @@ const assert = require("node:assert/strict");
   assert.equal(safety.retainCuratedSources, true, "Safety case must retain curated sources");
   assert.deepEqual(Array.from(safety.relevantSources).map(x=>x.id), ["CURRENT"],
     "Historical/validity filter must still apply after shared merge");
+  sandbox.internalNetworkMode=true;
+  const noLocalText=sandbox.run({ ...params, situation:"Sikkerhetshendelse med maskin" });
+  assert.equal(noLocalText.retainCuratedSources,false,"No offline metadata-only citation");
+  assert.deepEqual(Array.from(noLocalText.relevantSources),[],"Unavailable local text must not be cited");
+  sandbox.selectApprovedEvidence=()=>[{id:"CURRENT",excerpt:"Godkjent lokalt utdrag",
+    sourceVersion:"2026",reviewedAt:"2026-11-30"}];
+  const approved=sandbox.run({ ...params, situation:"Sikkerhetshendelse med maskin" });
+  assert.equal(approved.relevantSources.length,1);
+  assert.equal(approved.relevantSources[0].offlineEvidenceExcerpt,"Godkjent lokalt utdrag");
+  assert.equal(approved.relevantSources[0].url,"","No dead external URL in closed mode");
+  sandbox.internalNetworkMode=false;
   assert(sourceCalls.every(call=>call.asOf===asOf && call.topic===params.resolvedTopic),
     "Both routes must pass the request's fixed source timestamp and topic");
   assert.equal(serverSource.split("= scopedGuidanceSources({").length - 1, 2,
