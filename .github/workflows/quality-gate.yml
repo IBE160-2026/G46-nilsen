@@ -305,3 +305,54 @@ jobs:
           if [ -d .local-supabase-ci/supabase ]; then
             (cd .local-supabase-ci && supabase stop --no-backup) || true
           fi
+
+
+  offline-distribution-proof:
+    name: Offline bundle real staging and executable demo (no download at runtime)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout immutable source
+        uses: actions/checkout@v4
+      - name: Setup supported Node 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install dependencies only on CI build machine
+        run: npm ci --omit=dev
+      - name: Stage and verify release without secrets
+        run: |
+          set -euo pipefail
+          npm run offline:bundle -- --out "$RUNNER_TEMP/samtalestotte-release"
+          test ! -e "$RUNNER_TEMP/samtalestotte-release/.env"
+          test ! -e "$RUNNER_TEMP/samtalestotte-release/offline-data"
+          cd "$RUNNER_TEMP/samtalestotte-release"
+          node scripts/verify-offline-bundle.mjs
+      - name: Start demo directly from transferred program directory without npm install
+        env:
+          PORT: "32992"
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/samtalestotte-release"
+          npm run demo > "$RUNNER_TEMP/samtalestotte-offline-demo.log" 2>&1 &
+          CHILD=$!
+          trap 'kill "$CHILD" 2>/dev/null || true' EXIT
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          let valid=false;
+          for(let n=0;n<60;n++){
+            try{
+              const response=await fetch("http://127.0.0.1:32992/api/public-config",{
+                signal:AbortSignal.timeout(1000)});
+              if(response.ok){
+                const config=await response.json();
+                assert.equal(config.demoMode,true);
+                valid=true;break;
+              }
+            }catch{}
+            await new Promise(resolve=>setTimeout(resolve,200));
+          }
+          assert.ok(valid,"Offline staged demo did not start");
+          console.log("Staged application runs without npm install or external API credentials");
+          NODE
