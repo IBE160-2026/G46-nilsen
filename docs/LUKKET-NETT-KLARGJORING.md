@@ -125,6 +125,17 @@ const hits=searchApprovedLocalIndex(index,selectedSourceIds,"arbeidstid");
 
 **Status:** Passasjesøket er koblet til kildevalget for innledende veiledning og oppfølgingsspørsmål i `INTERNAL_NETWORK_MODE=1`. Det erstatter tidligere dokumentomfattende nøkkelordsøk med passasjetreff og sender kun lokale, godkjente utdrag inn i KI-konteksten. Passasje-ID og tekstposisjoner gir teknisk etterprøvbarhet, **ikke** juridiske paragrafreferanser eller en semantisk RAG-løsning. Uten ferdig godkjent kildepakke er resultatet fortsatt tomt. Tekstuttrekk og faglig vurdering gjenstår for de reelle kildene.
 
+### Reproduserbar programoverføring uten npm-nettverkskall
+
+Det finnes nå et staging- og kontrollverktøy for programkode og forhåndsinstallerte Node-avhengigheter:
+
+```bash
+npm ci --omit=dev
+npm run offline:bundle -- --out ../samtalestotte-offline-release
+```
+
+På målserveren kjøres `node scripts/verify-offline-bundle.mjs` før intern konfigurasjon opprettes. Programmet sammenligner alle filers kontrollsummer og avviser feil plattform, arkitektur og Node-hovedversjon. Bruk separat signert distribusjonskontrollsum for å sikre **autentisitet**, og følg virksomhetens godkjente medieoverføringsprosess. Dette er **ikke** en komplett installasjon av KI/database, og pakken inneholder ikke godkjente kilder. Se [full prosedyre](OFFLINE-INSTALLASJONSPAKKE.md).
+
 ## 4. Gjenstående arbeid før reell bruk på lukket nett
 
 1. **Samle og kvalitetssikre fagpakken**: 167/167 vurdert for opphavsrett, tilgjengelighet, rett versjon, gyldighet og teknisk import; nødvendige dokumenter kontrollert av fagansvarlig. Prioriter lov/forskrift, sentrale veiledninger og avtaler; bruk alternativer for materiale som ikke kan speiles.
