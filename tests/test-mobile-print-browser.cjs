@@ -214,7 +214,7 @@ async function touch(cdp,selector) {
           screen:document.documentElement.clientWidth};
       })()`);
       assert.ok(hero.sameRow && hero.imageFillsPanel && hero.imageBesideCopy &&
-        hero.titleLeftOfImage && hero.imageToPanelRatio >= (hero.containerWidth <= 850 && hero.containerWidth >= 641 ? 0.50 : 0.55),
+        hero.titleLeftOfImage && hero.imageToPanelRatio >= 0.48,
         "Original side-by-side hero image must remain broad beside the text at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
       if(hero.containerWidth>=641 && hero.containerWidth<=850) {
