@@ -32,6 +32,18 @@ assert.equal(inventory.filter(x=>x.registry==="occupation-legal").length,99);
 assert.equal(inventory.filter(x=>x.registry==="agreement").length,7);
 assert.match(safeSourceFilename("EXAMPLE","application/pdf"),/^[0-9a-f]{16}\.pdf$/);
 
+const checklistRun=spawnSync(process.execPath,[path.join(root,"scripts","export-source-review.mjs")],{
+  cwd:root,env:{...process.env},encoding:"utf8",timeout:15000});
+assert.equal(checklistRun.status,0,checklistRun.stderr);
+const checklistPath=path.join(root,"offline-data","source-review-checklist.csv");
+const checklist=fs.readFileSync(checklistPath,"utf8");
+assert.match(checklist,/source_id/);
+assert.equal((checklist.match(/"NOT_REVIEWED"/g)||[]).length,167);
+assert.equal((checklist.match(/"NO","NO"/g)||[]).length,167);
+for(const entry of inventory) {
+  assert.ok(checklist.includes('"'+entry.id+'"'),"Missing review row for "+entry.id);
+}
+
 const result=spawnSync(process.execPath,[path.join(root,"scripts","mirror-sources.mjs")],{
   cwd:root,env:{...process.env},encoding:"utf8",timeout:15000});
 assert.equal(result.status,0,result.stderr);
