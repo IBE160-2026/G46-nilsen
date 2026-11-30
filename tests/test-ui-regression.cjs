@@ -285,9 +285,9 @@ assert(/font-size:\s*\.84rem\s*(?:!important)?\s*;/.test(finalCompactSourceRule)
   /font-weight:\s*400\s*(?:!important)?\s*;/.test(finalCompactSourceRule),
   'Konkrete kilder skal ha .84rem og normal skriftvekt i den siste regelen');
 assert(app.includes('class="source-bank-top-title"') && app.includes('class="source-bank-sector-title"') && app.includes('class="compact-source-title"'), 'Kildehierarkiet mangler forventede overskriftselementer');
-assert(overrideCss.includes('.source-bank-top-title::after') && /font-size:\\s*1\\.08em\\s*(?:!important)?\\s*;/.test(overrideCss), 'Hovedkategoriene bruker ikke piltypen som tidligere sto på yrkes-/sektoroverskriftene');
+assert(overrideCss.includes('.source-bank-top-title::after') && /font-size:\s*1\.08em\s*(?:!important)?\s*;/.test(overrideCss), 'Hovedkategoriene bruker ikke piltypen som tidligere sto på yrkes-/sektoroverskriftene');
 assert(overrideCss.includes('.source-bank-sector-title::after') && overrideCss.includes('content:none !important;'), 'Yrkes-/sektoroverskriftene har fortsatt kategoripilen');
-assert(overrideCss.includes('.compact-source-row>summary::before') && /content:\\s*"•"\\s*(?:!important)?\\s*;/.test(overrideCss), 'Kildene er ikke listet punktvis');
+assert(overrideCss.includes('.compact-source-row>summary::before') && /content:\s*"•"\s*(?:!important)?\s*;/.test(overrideCss), 'Kildene er ikke listet punktvis');
 assert(overrideCss.includes('.compact-source-row[open]>summary .compact-source-title::after'), 'Liten inline-pil mangler på konkrete kilder');
 console.log('Valgfritt yrke, kollapsede reaksjoner og kompakt kildebank: OK');
 
