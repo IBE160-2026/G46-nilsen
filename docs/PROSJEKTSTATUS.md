@@ -1,13 +1,22 @@
 # Samtalestøtte – prosjektstatus
 
-**Statuskontroll 29.11.2026.** Denne siden viser kontrollgrunnlag og uavklarte punkter, ikke en løpende liste over tidligere commits. Se [README](../README.md) for oppstart og [dokumentasjonsguiden](OVERSIKT.md) for øvrige dokumenter.
+**Statuskontroll 30.11.2026 (GitHub-kode, ikke produksjonsgodkjenning).** Denne siden viser kontrollgrunnlag og uavklarte punkter, ikke en løpende liste over tidligere commits. Se [README](../README.md) for oppstart og [dokumentasjonsguiden](OVERSIKT.md) for øvrige dokumenter.
 
 ## Kode og test
 
 - **GitHub:** [IBE160-2026/G46-nilsen](https://github.com/IBE160-2026/G46-nilsen), innleveringsgren `main`.
-- **Sist verifiserte PR før sluttkontrollen:** [PR #33](https://github.com/IBE160-2026/G46-nilsen/pull/33) hadde grønn [Quality Gate #45928595052](https://github.com/IBE160-2026/G46-nilsen/actions/runs/45928595052) og ble flettet til `main` i commit `fa1cb929cbe85e5d375709459d1d1fc075ae64a7`. **Grønn CI på PR-en er ikke i seg selv en kontroll på en senere sluttcommit.** [Alle kjøringer for `main`](https://github.com/IBE160-2026/G46-nilsen/actions/workflows/quality-gate.yml) må vurderes for faktisk innleverings-SHA.
+- **Tidligere historisk kontrollbevis:** [PR #33](https://github.com/IBE160-2026/G46-nilsen/pull/33) hadde grønn [Quality Gate #45928595052](https://github.com/IBE160-2026/G46-nilsen/actions/runs/45928595052) og ble flettet til `main` i commit `fa1cb929cbe85e5d375709459d1d1fc075ae64a7`. **Grønn CI på PR-en er ikke i seg selv en kontroll på en senere sluttcommit.** [Alle kjøringer for `main`](https://github.com/IBE160-2026/G46-nilsen/actions/workflows/quality-gate.yml) må vurderes for faktisk innleverings-SHA.
 - **Kjørbarhet for sensor:** `npm ci`, `npm run demo`, `npm test` og `npm run audit:submission` er dokumentert i [README](../README.md). Sensordemoen har fiktive svar og krever ikke tilgangsnøkler.
 - **Omfang:** Studentprototype med KI-støtte til forberedelse, samtaleøvelse og oppfølging. Testresultater og avgrensninger er beskrevet i [testbevis](ai/TESTBEVIS-OG-DEKNING-2026-11-18.md). Bestått CI er ikke en uavhengig faglig validering av live KI-råd.
+
+## Lukket nett – teknisk status 30.11.2026
+
+- **Sist bekreftede integrasjon på `main`:** [PR #51](https://github.com/IBE160-2026/G46-nilsen/pull/51), [PR #52](https://github.com/IBE160-2026/G46-nilsen/pull/52) og [PR #53](https://github.com/IBE160-2026/G46-nilsen/pull/53) er slått sammen. PR #53 hadde grønn [Quality Gate #46492690717](https://github.com/IBE160-2026/G46-nilsen/actions/runs/46492690717), før squash-merge til `main`-commit `3b07925e89a086e2fe8af29efe8afb4d9740f197`.
+- **Implementert:** Intern KI-ruting til godkjente private API-verter, støtte for intern Supabase-kompatibel database, innhentingsinventar for 167 kilder, rettighetsstyrt kildearkiv, utkastproduksjon for tekst/PDF/HTML, validering av godkjent lokal tekstpakke og deterministisk passasjesøk i KI-rutingen.
+- **Teknisk testet:** Regresjons-, sikkerhets-, PostgreSQL- og lokal Supabase-test med syntetiske data. Ingen av disse er en godkjenning av reelle rettskilder eller virksomhetens nett.
+- **Ikke ferdig:** Reell kildeinnhenting og fag-/rettighetsgodkjenning av alle 167 lokale dokumenter, installasjon og validering av faktisk intern KI og database i driftsmiljø, nettisolasjon med egress-test og virksomhetens formelle sikkerhets-/personverngodkjenning.
+- **Produksjon: NO-GO** inntil alle krav i [akseptansesjekklisten](LUKKET-NETT-AKSEPTANSE.md) er oppfylt. Se [klargjøringsveiledningen](LUKKET-NETT-KLARGJORING.md), [offline-kildeformat](OFFLINE-KILDEPAKKE-FORMAT.md) og `npm run offline:preflight`.
+- **Merk:** CI på PR før merge dokumenterer PR-commit, ikke automatisk resultatet for squash-commit på `main`. Sjekk [Quality Gate for main](https://github.com/IBE160-2026/G46-nilsen/actions/workflows/quality-gate.yml) separat.
 
 ## Publisering og pilot
 
