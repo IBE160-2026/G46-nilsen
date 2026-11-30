@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import { createRateLimiter } from "./src/server/rate-limit.js";
 import { validateInternalEndpoint } from "./src/server/internal-endpoints.js";
+import { createInternalChatAdapter } from "./src/server/internal-chat-adapter.js";
 import { topicCatalog, topicClassificationSchema } from "./src/server/topic-contracts.js";
 import { simulationStyleInstructions, simulationFidelityInstructions, sanitizeSimulationTurns, simulationContextText } from "./src/server/simulation-contracts.js";
 import { historyPayload, rowToHistory } from "./src/server/history-contracts.js";
@@ -157,10 +158,16 @@ const openRouterClient = !internalNetworkMode && openRouterApiKey ? new OpenAI({
     "X-Title": "Samtalestøtte"
   }
 }) : null;
-const internalAiClient = internalNetworkMode ? new OpenAI({
-  apiKey: process.env.INTERNAL_AI_API_KEY || "local-no-auth-key",
-  baseURL: internalAiBaseUrl, timeout: 90000, maxRetries: 0
-}) : null;
+const internalApiStyle = String(process.env.INTERNAL_AI_API_STYLE || "responses").trim();
+if (internalNetworkMode && !["responses","chat_completions"].includes(internalApiStyle)) {
+  throw new Error("INTERNAL_AI_API_STYLE_INVALID");
+}
+const internalAiClient = !internalNetworkMode ? null :
+  internalApiStyle === "chat_completions" ?
+    createInternalChatAdapter({baseURL:internalAiBaseUrl,model:internalAiModel,
+      apiKey:process.env.INTERNAL_AI_API_KEY || ""}) :
+    new OpenAI({apiKey:process.env.INTERNAL_AI_API_KEY || "local-no-auth-key",
+      baseURL:internalAiBaseUrl,timeout:90000,maxRetries:0});
 function hasAnyAiClient(){ return Boolean(client || openRouterClient || internalAiClient); }
 function modelClient(modelId) {
   const provider = AI_MODELS[modelId]?.provider;
