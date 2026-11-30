@@ -8,7 +8,7 @@ const { spawn, execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 
 // Baseline: latest pre-fix green main. Compare only changes introduced by this UI fix.
-const REF = process.env.CSS_BROWSER_BASELINE || "cb7cf31962e55b2cc7dce614c4d213024f6bad8d";
+const REF = process.env.CSS_BROWSER_BASELINE || "c9e70c117be60b04e47d76560441d1cc4150b3de";
 const PORT_A = 32970, PORT_B = 32971, DEBUG = 32972;
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 const root = process.cwd();
@@ -107,7 +107,7 @@ async function capture(cdp,baseUrl,width,theme,state,view,media="screen",openDet
   }
   await evaluate(cdp,"document.fonts.ready.then(() => true)");
   await sleep(220);
-  const expression="(()=>{"+
+  const expression="(async()=>{"+
     "document.documentElement.dataset.theme="+JSON.stringify(theme)+";"+
     "const sidebar=document.querySelector('.sidebar');"+
     "sidebar?.classList.toggle('sidebar-collapsed',"+(state==="collapsed")+");"+
@@ -122,6 +122,12 @@ async function capture(cdp,baseUrl,width,theme,state,view,media="screen",openDet
     // Intentional homepage-hero and image-dialog layout changes are verified by the
     // dedicated real-Chrome geometry tests in test-mobile-print-browser.cjs.
     // Exclude precisely those two subtrees from the historical pixel-parity baseline.
+    // CSS content:url() for the theme-dependent logo loads after the theme switch.
+    // Wait for image decode before sampling geometry, instead of comparing an
+    // intermittently loaded logo in one worktree with an unloaded one in the other.
+    "await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));"+
+    "await Promise.all([...document.images].map(img=>img.decode?.().catch(()=>{})||Promise.resolve()));"+
+    "await new Promise(resolve=>setTimeout(resolve,180));"+
     "const all=[...document.querySelectorAll('body *:not(.skip-link):not(.main-skip-target)')].filter(e=>!e.closest('.leader-reference,.leader-reference-section,.help-contact-entry,#home-view .hero-panel,#image-preview-dialog'));"+
     "const result={};"+
     "all.forEach((e,i)=>{const rect=e.getBoundingClientRect();if(rect.width<0.5||rect.height<0.5)return;"+

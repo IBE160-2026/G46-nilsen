@@ -170,7 +170,7 @@ async function touch(cdp,selector) {
 
   }
   // Desktop browser at roughly half-width: text and image must not overlap.
-  for(const width of [900, 1100, 1280, 1440, 1705, 1920]){
+  for(const width of [700, 768, 850, 900, 1100, 1280, 1440, 1705, 1920]){
     await cdp.send("Emulation.setDeviceMetricsOverride",{
       width,height:900,screenWidth:width,screenHeight:900,deviceScaleFactor:1,mobile:false
     });
@@ -186,6 +186,7 @@ async function touch(cdp,selector) {
       const hero=await js(cdp,`(()=>{
         const p=document.querySelector('#home-view .hero-copy > p[data-content-key="home.hero.intro"]');
         const image=document.querySelector('#home-view .hero-visual img');
+        const heading=document.querySelector('#home-view .hero-copy h1');
         const panel=document.querySelector('#home-view .hero-panel');
         const copy=document.querySelector('#home-view .hero-copy');
         const a=p.getBoundingClientRect(),b=image.getBoundingClientRect();
@@ -199,20 +200,25 @@ async function touch(cdp,selector) {
         const paintOverlap=textLines.some(r=>overlaps(r,b));
         const panelRect=panel.getBoundingClientRect();
         const copyRect=copy.getBoundingClientRect();
+        const titleRect=heading.getBoundingClientRect();
         return {overlap,paintOverlap,textLines,whiteSpace:getComputedStyle(p).whiteSpace,
-          imageToPanelRatio:b.width/panelRect.width, imageBesideCopy:b.left<copyRect.right+1,
-          sameRow:Math.abs(copyRect.top-b.top)<5,
+          imageToPanelRatio:b.width/panelRect.width,
+          imageBesideCopy:b.left>=copyRect.right-2,
+          sameRow:Math.abs(panelRect.top-b.top)<5,
+          imageFillsPanel:Math.abs(panelRect.bottom-b.bottom)<5,
+          titleLeftOfImage:titleRect.right<=b.left+1,
           p:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
           image:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},
           screen:document.documentElement.clientWidth};
       })()`);
-      assert.ok(hero.sameRow && hero.imageBesideCopy && hero.imageToPanelRatio >= 0.45,
+      assert.ok(hero.sameRow && hero.imageFillsPanel && hero.imageBesideCopy &&
+        hero.titleLeftOfImage && hero.imageToPanelRatio >= 0.55,
         "Original side-by-side hero image must remain broad beside the text at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
       assert.ok(!hero.paintOverlap,"Homepage introduction glyphs overlap image at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
       assert.equal(hero.whiteSpace,"normal","Homepage introduction must wrap at "+width);
-      if(width>=1440) assert.ok(hero.textLines.length>=2,
+      if(width>=700) assert.ok(hero.textLines.length>=2,
         "Homepage intro should wrap into multiple lines at "+width+": "+JSON.stringify(hero));
       assert.ok(!hero.overlap,"Homepage introduction overlaps image at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
