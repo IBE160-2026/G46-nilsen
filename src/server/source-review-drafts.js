@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import crypto from "node:crypto";
 import {spawnSync} from "node:child_process";
 
@@ -28,7 +29,7 @@ export function extractReviewDraft(bytes,contentType,{pdfToText="pdftotext"}={})
   else if(contentType==="text/html") raw=htmlToText(bytes.toString("utf8"));
   else if(contentType==="application/pdf"){
     // Only execute the administrator-installed pdftotext binary; no shell.
-    const tmp=fs.mkdtempSync(path.join((awaitTmpDir()),"samtalestotte-pdf-"));
+    const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"samtalestotte-pdf-"));
     try {
       const input=path.join(tmp,"input.pdf");
       fs.writeFileSync(input,bytes,{flag:"wx",mode:0o600});
@@ -44,8 +45,6 @@ export function extractReviewDraft(bytes,contentType,{pdfToText="pdftotext"}={})
     throw new Error("DRAFT_EMPTY_OR_OVERSIZE");
   return normalized+"\n";
 }
-import os from "node:os";
-function awaitTmpDir(){return os.tmpdir();}
 export function verifyMirroredRecord(record,dir) {
   if(record?.status!=="downloaded_unreviewed") throw new Error("DRAFT_SOURCE_NOT_DOWNLOADED");
   if(!/^[a-f0-9]{16}\.(pdf|html|txt)$/.test(record.filename||""))
