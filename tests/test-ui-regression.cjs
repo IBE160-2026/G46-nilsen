@@ -26,6 +26,7 @@ const css = [
   fs.readFileSync('styles-overrides.css', 'utf8')
 ].join('\n');
 const app = fs.readFileSync('app.js', 'utf8');
+const continuationFormatter = fs.readFileSync('src/client/continuation-formatting.js', 'utf8');
 const server = fs.readFileSync('server.js', 'utf8');
 
 const topicSuggestionUi = app.slice(
@@ -75,9 +76,11 @@ assert(
   'Muntlige eksempler i spørsmål, punkter og reaksjoner skal fremheves'
 );
 assert(
-  app.includes('formatInlineReplyMarkdown(headingText)') &&
-  app.includes('formatInlineReplyMarkdown(line)'),
-  'Oppfølgingssvar må beholde særskilt sitatformatering'
+  continuationFormatter.includes('formatInlineReplyMarkdown(headingText)') &&
+  continuationFormatter.includes('formatInlineReplyMarkdown(line)') &&
+  app.includes('continuationFormattingModule.createFormatting({ escapeHtml, cleanStoredConversationText })') &&
+  html.includes('src/client/continuation-formatting.js'),
+  'Oppfølgingssvar må beholde sitatformatering og appen må laste modulen med tekstvask'
 );
 assert(
   app.includes('.spoken-example { color:#1d7184; font-style:italic;') &&
