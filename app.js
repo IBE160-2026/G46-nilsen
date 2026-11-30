@@ -21,7 +21,7 @@ let simulationSource = "current";
 let simulationDirectSituation = "";
 let legalReturnView = "home";
 let infoReturnView = "home";
-let publicConfig = { appVersion: "20.11.6", contactEmail: "" };
+let publicConfig = { appVersion: "20.11.7", buildCommit: "", contactEmail: "" };
 let contentOverrides = {};
 let loadedHistoryItem = null;
 let surveySubmitting = false;
@@ -3631,9 +3631,11 @@ async function loadPublicConfig(){
     const r=await fetch('/api/public-config');
     if(r.ok) publicConfig={...publicConfig,...await r.json()};
   }catch(_){}
-  const version=publicConfig.appVersion||'19.1.0';
+  const version=publicConfig.appVersion||'20.11.7';
+  const commit=String(publicConfig.buildCommit||'');
+  const versionLabel=commit ? `${version} · ${commit}` : version;
   const v1=document.querySelector('#about-app-version'), meta=document.querySelector('#report-meta');
-  if(v1) v1.textContent=version; if(meta) meta.textContent=`Versjon ${version}`;
+  if(v1) v1.textContent=versionLabel; if(meta) meta.textContent=`Versjon ${versionLabel}`;
   const status=document.querySelector('#contact-email-status'), link=document.querySelector('#contact-email-link');
   if(publicConfig.contactEmail){
     status.innerHTML=`E-post: <strong>${escapeHtml(publicConfig.contactEmail)}</strong>`;
