@@ -72,6 +72,7 @@ async function waitForServer() {
       "/src/client/topic-search.js",
       "/src/client/situation-analysis.js",
       "/src/client/source-presentation.js",
+      "/src/client/continuation-formatting.js",
       "/src/privacy-name-data.js",
       "/src/privacy-detector.js",
       "/assets/images/logo.png",
