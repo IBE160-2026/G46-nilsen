@@ -783,7 +783,7 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
    can intrude into its column. Do not stack desktop text above the photo. */
 @media (min-width: 641px) {
   #home-view .hero-panel {
-    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+    grid-template-columns: minmax(0, 40%) minmax(0, 60%);
     align-items: stretch;
   }
   #home-view .hero-copy {
