@@ -161,6 +161,8 @@ app.get("/src/client/source-presentation.js", (_req, res) =>
   res.sendFile(path.join(root, "src", "client", "source-presentation.js")));
 app.get("/src/client/continuation-formatting.js", (_req, res) =>
   res.sendFile(path.join(root, "src", "client", "continuation-formatting.js")));
+app.get("/src/client/home-hero-flow.js", (_req, res) =>
+  res.sendFile(path.join(root, "src", "client", "home-hero-flow.js")));
 app.use("/assets", express.static(path.join(root, "assets"), { index: false }));
 
 app.get("/api/public-config", (_req, res) => res.json({

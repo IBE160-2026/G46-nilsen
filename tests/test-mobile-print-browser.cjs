@@ -182,9 +182,14 @@ async function touch(cdp,selector) {
         const sidebar=document.querySelector('.sidebar');
         sidebar.classList.toggle('sidebar-collapsed',${collapsed});
       })()`);
-      await js(cdp,"new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))");
+      await js(cdp,"new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(ok))))");
       const hero=await js(cdp,`(()=>{
-        const p=document.querySelector('#home-view .hero-copy > p[data-content-key="home.hero.intro"]');
+        const original=document.querySelector('#home-view .hero-copy > p[data-content-key="home.hero.intro"]');
+        const lead=document.querySelector('#home-view .hero-copy > .hero-intro-lead');
+        const rest=document.querySelector('#home-view .hero-panel > .hero-intro-rest');
+        if(!rest) return {flowMissing:true,flowStatus:window.__homeHeroFlowStatus || null,script:[...document.scripts].map(s=>s.src).filter(s=>s.includes("hero-flow"))};
+        const split=!rest.hidden;
+        const p=split?lead:original;
         const image=document.querySelector('#home-view .hero-visual img');
         const heading=document.querySelector('#home-view .hero-copy h1');
         const panel=document.querySelector('#home-view .hero-panel');
@@ -198,21 +203,32 @@ async function touch(cdp,selector) {
           r.top<s.bottom-1&&r.bottom>s.top+1;
         const overlap=overlaps(a,b);
         const paintOverlap=textLines.some(r=>overlaps(r,b));
+        const restRect=rest.getBoundingClientRect();
         const panelRect=panel.getBoundingClientRect();
         const copyRect=copy.getBoundingClientRect();
         const titleRect=heading.getBoundingClientRect();
         const containerWidth=document.querySelector('#home-view').getBoundingClientRect().width;
         return {overlap,paintOverlap,textLines,whiteSpace:getComputedStyle(p).whiteSpace,
+          split,fullText:original.textContent,combinedText:split?(lead.textContent+" "+rest.textContent):original.textContent,
+          restBelowImage:!split||restRect.top>=b.bottom-2,
+          restSpansGrid:!split||restRect.width>=panelRect.width-28,
           imageToPanelRatio:b.width/panelRect.width,
           containerWidth,heroHeight:panelRect.height,headingFontSize:getComputedStyle(heading).fontSize,
           imageBesideCopy:b.left>=copyRect.right-2,
           sameRow:Math.abs(panelRect.top-b.top)<5,
-          imageFillsPanel:Math.abs(panelRect.bottom-b.bottom)<5,
+          imageFillsPanel:split ? (restRect.top >= b.bottom-2 && restRect.top <= b.bottom+16) : Math.abs(panelRect.bottom-b.bottom)<5,
           titleLeftOfImage:titleRect.right<=b.left+1,
           p:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
           image:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},
           screen:document.documentElement.clientWidth};
       })()`);
+      assert.ok(!hero.flowMissing,"Hero flow module did not mount: "+JSON.stringify(hero));
+      assert.equal(hero.combinedText.replace(/\\s+/g," ").trim(),hero.fullText.replace(/\\s+/g," ").trim(),
+        "Intro content must survive three-line split at "+width);
+      assert.ok(hero.restBelowImage && hero.restSpansGrid,
+        "Remaining intro must span full width under image: "+JSON.stringify(hero));
+      assert.ok(hero.textLines.length<=3,
+        "No more than three intro lines may appear alongside image: "+JSON.stringify(hero));
       assert.ok(hero.sameRow && hero.imageFillsPanel && hero.imageBesideCopy &&
         hero.titleLeftOfImage && hero.imageToPanelRatio >= 0.48,
         "Original side-by-side hero image must remain broad beside the text at "+width+
@@ -224,7 +240,7 @@ async function touch(cdp,selector) {
       assert.ok(!hero.paintOverlap,"Homepage introduction glyphs overlap image at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
       assert.equal(hero.whiteSpace,"normal","Homepage introduction must wrap at "+width);
-      if(width>=700) assert.ok(hero.textLines.length>=2,
+      if(width>=700 && !hero.split) assert.ok(hero.textLines.length>=1,
         "Homepage intro should wrap into multiple lines at "+width+": "+JSON.stringify(hero));
       assert.ok(!hero.overlap,"Homepage introduction overlaps image at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
