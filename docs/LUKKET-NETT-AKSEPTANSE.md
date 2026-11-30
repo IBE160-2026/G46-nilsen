@@ -34,13 +34,14 @@
 ## Kontrollkommandoer
 
 ```bash
-npm ci --offline
-npm test
-npm run test-internal-network
+# Kjøres i allerede overført, verifisert programkatalog, før .env opprettes:
+node scripts/verify-offline-bundle.mjs
+
+# Etter virksomhetsgodkjent intern konfigurasjon og kildepakke:
 npm run offline:preflight
 ```
 
-`npm ci --offline` virker bare dersom alle nødvendige, verifiserte npm-pakker allerede finnes i en lokal cache. Dette er **ikke** en ferdig leveransepakke. Kjør aldri `npm install` mot offentlige registre i det lukkede nettet.
+**Viktig:** De vanlige regresjonstestene (`npm test` og `npm run test-internal-network`) kjøres på autorisert, isolert testmiljø med nødvendige testavhengigheter – de følger ikke nødvendigvis med en distribusjon med kun produksjonsavhengigheter. Det er **ikke** nødvendig eller ønskelig å kjøre `npm ci --offline` på målserveren når verifisert `node_modules/` allerede inngår i leveransepakken. Offline-installasjonsverktøyet er beskrevet i [installasjonsprosedyren](OFFLINE-INSTALLASJONSPAKKE.md). Kjør aldri pakkeinstallasjon mot offentlige registre fra lukket nett.
 
 ## Dokumentasjon og ansvar
 
