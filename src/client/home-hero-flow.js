@@ -13,12 +13,12 @@
 
     const lead = document.createElement('p');
     lead.className = 'hero-intro-lead';
-    lead.setAttribute('aria-hidden', 'true');
+    
     lead.hidden = true;
-    original.before(lead);
+    original.after(lead);
     const rest = document.createElement('p');
     rest.className = 'hero-intro-rest';
-    rest.setAttribute('aria-hidden', 'true');
+    
     rest.hidden = true;
     visual.after(rest);
 
