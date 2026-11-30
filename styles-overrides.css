@@ -778,23 +778,38 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   }
 }
 
-/* v20.11.44 INTRO BELOW IMAGE IN COLLAPSED VIEW
-   Kun den lille introteksten får egne regler.
-   I minimert desktop dyttes den ned til under bildets bunn og får deretter full bredde.
-   Overskrift, eyebrow, bilde og hero-grid er urørt. */
-@media (min-width:641px) {
-  .app-shell:has(.sidebar.sidebar-collapsed) #home-view
-  .hero-copy > p[data-content-key="home.hero.intro"] {
-    width: 217.4% !important;
-    max-width: none !important;
-    margin-top: max(10px, calc(205px - 100%)) !important;
+/* v20.11.7: The introduction belongs to the text column; never stretch it
+   over the picture. At intermediate desktop widths the hero stacks naturally. */
+#home-view .hero-copy {
+  min-width: 0;
+}
+#home-view .hero-copy > p[data-content-key="home.hero.intro"] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 10px;
+}
+@media (min-width: 641px) and (max-width: 1280px) {
+  #home-view .hero-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 18px 0;
   }
-
-  .app-shell:not(:has(.sidebar.sidebar-collapsed)) #home-view
-  .hero-copy > p[data-content-key="home.hero.intro"] {
-    width: auto !important;
-    max-width: 560px !important;
-    margin-top: 10px !important;
+  #home-view .hero-copy {
+    padding: 0 0 14px;
+  }
+  #home-view .hero-copy > p[data-content-key="home.hero.intro"] {
+    max-width: 100%;
+  }
+  #home-view .hero-visual {
+    min-width: 0;
+    margin-left: 0;
+  }
+  #home-view .hero-visual img {
+    width: 100%;
+    height: clamp(150px, 22vw, 220px);
+    object-fit: cover;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
