@@ -21,7 +21,7 @@ let simulationSource = "current";
 let simulationDirectSituation = "";
 let legalReturnView = "home";
 let infoReturnView = "home";
-let publicConfig = { appVersion: "20.11.7", buildCommit: "", contactEmail: "" };
+let publicConfig = { appVersion: "20.11.8", buildCommit: "", contactEmail: "" };
 let contentOverrides = {};
 let loadedHistoryItem = null;
 let surveySubmitting = false;
@@ -3617,7 +3617,7 @@ imagePreviewDialog?.addEventListener('click', event => {
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js?v=20.11.77', { updateViaCache: 'none' }).catch(error => {
+    navigator.serviceWorker.register('/sw.js?v=20.11.87', { updateViaCache: 'none' }).catch(error => {
       console.warn('[pwa] Service worker kunne ikke registreres:', error?.message || error);
     });
   });
@@ -3631,7 +3631,7 @@ async function loadPublicConfig(){
     const r=await fetch('/api/public-config');
     if(r.ok) publicConfig={...publicConfig,...await r.json()};
   }catch(_){}
-  const version=publicConfig.appVersion||'20.11.7';
+  const version=publicConfig.appVersion||'20.11.8';
   const commit=String(publicConfig.buildCommit||'');
   const versionLabel=commit ? `${version} · ${commit}` : version;
   const v1=document.querySelector('#about-app-version'), meta=document.querySelector('#report-meta');
