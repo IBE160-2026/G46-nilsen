@@ -291,10 +291,20 @@ assert(overrideCss.includes('.compact-source-row>summary::before') && /content:\
 assert(overrideCss.includes('.compact-source-row[open]>summary .compact-source-title::after'), 'Liten inline-pil mangler på konkrete kilder');
 console.log('Valgfritt yrke, kollapsede reaksjoner og kompakt kildebank: OK');
 
-assert(overrideCss.includes('#structured-guidance .guidance-card:has(.evidence-details:not([open]))') && overrideCss.includes('max-width:460px !important;'), 'Sammentrukne rådskort er ikke gjort smale nok');
-assert(overrideCss.includes('#structured-guidance .guidance-card:has(.evidence-details[open])') && overrideCss.includes('width:100% !important;'), 'Åpne rådskort skal fortsatt bruke full bredde');
-
-assert(overrideCss.includes('min-height:46px !important;') && overrideCss.includes('align-items:center !important;'), 'Sammentrukne rådskort sentrerer ikke innholdet vertikalt');
+// Kontroller konkrete verdier i riktig regel; !important er et implementasjonsvalg.
+// Den separate Chrome-paritetstesten kontrollerer beregnede verdier mot fasit.
+function normalizedGuidanceRule(selector) {
+  const marker = selector + '{';
+  const index = overrideCss.lastIndexOf(marker);
+  assert(index !== -1, 'Mangler CSS-regel: ' + selector);
+  return overrideCss.slice(index + marker.length, overrideCss.indexOf('}', index))
+    .replace(/\\s*!important\\b/g, '');
+}
+const collapsedGuidanceStyle = normalizedGuidanceRule('#structured-guidance .guidance-card:has(.evidence-details:not([open]))');
+const expandedGuidanceStyle = normalizedGuidanceRule('#structured-guidance .guidance-card:has(.evidence-details[open])');
+assert(collapsedGuidanceStyle.includes('max-width:460px;') && collapsedGuidanceStyle.includes('min-height:46px;') &&
+  collapsedGuidanceStyle.includes('align-items:center;'), 'Sammentrukne rådskort skal være smale og vertikalt sentrerte');
+assert(expandedGuidanceStyle.includes('width:100%;'), 'Åpne rådskort skal fortsatt bruke full bredde');
 
 assert(app.includes('guidance-card-chevron'), 'Rådskortene mangler eksplisitt åpnepil i markup');
 assert(app.includes('source-bank-category-chevron'), 'Hovedkategoriene mangler eksplisitt kategori-pil i markup');
