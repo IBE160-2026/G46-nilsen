@@ -2,11 +2,10 @@
 // Runs only on a trusted acquisition/review workstation, never fetches network.
 // Produces human-review drafts; output cannot be loaded as approved KI evidence.
 import fs from "node:fs";
-import crypto from "node:crypto";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {collectSourceInventory} from "../src/server/source-mirror-inventory.js";
-import {extractReviewDraft,verifyMirroredRecord,draftMetadata} from "../src/server/source-review-drafts.js";
+import {extractReviewDraft,verifyMirroredRecord,draftMetadata,writeReviewDraft} from "../src/server/source-review-drafts.js";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const offline=path.join(root,"offline-data");
@@ -32,18 +31,7 @@ for(const record of manifest.sources){
       const draft=extractReviewDraft(bytes,record.contentType);
       const filename=record.id+".txt";
       if(!/^[A-Za-z0-9_-]{2,100}\.txt$/.test(filename)) throw new Error("DRAFT_INVALID_ID");
-      const dest=path.join(outputDir,filename);
-      // Write to a new, exclusive temporary file in the verified directory
-      // before renaming. Never follow an existing (including dangling) link.
-      const temporary=path.join(outputDir,"."+filename+"."+crypto.randomBytes(8).toString("hex")+".tmp");
-      try {
-        fs.writeFileSync(temporary,draft,{flag:"wx",mode:0o600});
-        fs.renameSync(temporary,dest);
-      } finally {
-        try { fs.unlinkSync(temporary); } catch(error) {
-          if(error.code!=="ENOENT") throw error;
-        }
-      }
+      writeReviewDraft(outputDir,filename,draft);
       Object.assign(result,draftMetadata(record,draft),{status:"needs_human_review",file:filename});
     }catch(error){
       result.status="failed";
