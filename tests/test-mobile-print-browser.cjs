@@ -170,7 +170,7 @@ async function touch(cdp,selector) {
 
   }
   // Desktop browser at roughly half-width: text and image must not overlap.
-  for(const width of [900, 1100, 1280, 1440]){
+  for(const width of [900, 1100, 1280, 1440, 1705, 1920]){
     await cdp.send("Emulation.setDeviceMetricsOverride",{
       width,height:900,screenWidth:width,screenHeight:900,deviceScaleFactor:1,mobile:false
     });
@@ -187,12 +187,24 @@ async function touch(cdp,selector) {
         const p=document.querySelector('#home-view .hero-copy > p[data-content-key="home.hero.intro"]');
         const image=document.querySelector('#home-view .hero-visual img');
         const a=p.getBoundingClientRect(),b=image.getBoundingClientRect();
-        const overlap=a.left<b.right-1 && a.right>b.left+1 &&
-          a.top<b.bottom-1 && a.bottom>b.top+1;
-        return {overlap,p:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
+        const range=document.createRange();
+        range.selectNodeContents(p);
+        const textLines=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0)
+          .map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom}));
+        const overlaps=(r,s)=>r.left<s.right-1&&r.right>s.left+1&&
+          r.top<s.bottom-1&&r.bottom>s.top+1;
+        const overlap=overlaps(a,b);
+        const paintOverlap=textLines.some(r=>overlaps(r,b));
+        return {overlap,paintOverlap,textLines,whiteSpace:getComputedStyle(p).whiteSpace,
+          p:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
           image:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},
           screen:document.documentElement.clientWidth};
       })()`);
+      assert.ok(!hero.paintOverlap,"Homepage introduction glyphs overlap image at "+width+
+        " collapsed="+collapsed+": "+JSON.stringify(hero));
+      assert.equal(hero.whiteSpace,"normal","Homepage introduction must wrap at "+width);
+      if(width>=1440) assert.ok(hero.textLines.length>=2,
+        "Homepage intro should wrap into multiple lines at "+width+": "+JSON.stringify(hero));
       assert.ok(!hero.overlap,"Homepage introduction overlaps image at "+width+
         " collapsed="+collapsed+": "+JSON.stringify(hero));
       assert.ok(hero.p.left>=-1 && hero.p.right<=width+1,
