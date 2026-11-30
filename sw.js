@@ -26,7 +26,6 @@ const APP_SHELL = [
   '/styles-responsive.css',
   '/styles-overrides.css',
   '/app.js',
-  '/src/client/home-hero-flow.js',
   '/manifest.webmanifest',
   '/src/client-data.js',
   '/src/client/guidance-fallback.js',
