@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Exactly 27 merged PR branches. Keep main and pilot-ux-v20.11.
+          # Exactly 28 merged PR branches, including this cleanup PR. Keep main and pilot-ux-v20.11.
           entries=(
             '21|docs/sensor-navigation-quality-20261125'
             '22|test/document-navigation-links-20261125'
@@ -55,6 +55,7 @@ jobs:
             '45|fix/hero-remainder-natural-width-20261130'
             '46|fix/hero-whole-intro-below-20261130'
             '47|fix/hero-native-float-wrap-20261130'
+            '48|chore/archive-merged-pr21-47-20261130'
           )
           declare -a names=()
           declare -a shas=()
