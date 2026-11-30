@@ -107,7 +107,7 @@ async function capture(cdp,baseUrl,width,theme,state,view,media="screen",openDet
   }
   await evaluate(cdp,"document.fonts.ready.then(() => true)");
   await sleep(220);
-  const expression="(()=>{"+
+  const expression="(async()=>{"+
     "document.documentElement.dataset.theme="+JSON.stringify(theme)+";"+
     "const sidebar=document.querySelector('.sidebar');"+
     "sidebar?.classList.toggle('sidebar-collapsed',"+(state==="collapsed")+");"+
@@ -122,6 +122,12 @@ async function capture(cdp,baseUrl,width,theme,state,view,media="screen",openDet
     // Intentional homepage-hero and image-dialog layout changes are verified by the
     // dedicated real-Chrome geometry tests in test-mobile-print-browser.cjs.
     // Exclude precisely those two subtrees from the historical pixel-parity baseline.
+    // CSS content:url() for the theme-dependent logo loads after the theme switch.
+    // Wait for image decode before sampling geometry, instead of comparing an
+    // intermittently loaded logo in one worktree with an unloaded one in the other.
+    "await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));"+
+    "await Promise.all([...document.images].map(img=>img.decode?.().catch(()=>{})||Promise.resolve()));"+
+    "await new Promise(resolve=>setTimeout(resolve,180));"+
     "const all=[...document.querySelectorAll('body *:not(.skip-link):not(.main-skip-target)')].filter(e=>!e.closest('.leader-reference,.leader-reference-section,.help-contact-entry,#home-view .hero-panel,#image-preview-dialog'));"+
     "const result={};"+
     "all.forEach((e,i)=>{const rect=e.getBoundingClientRect();if(rect.width<0.5||rect.height<0.5)return;"+
