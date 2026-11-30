@@ -1133,11 +1133,6 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 
 /* Sektornivået skal ikke ha samme pil som kildene. */
 
-/* Den lille inline-pilen beholdes kun på konkrete kilder. */
-#help-view #complete-source-library .compact-source-title::after{
-  color:var(--muted) !important;
-}
-
 /* Konkrete kilder skal være små og IKKE bold. Gjelder alle kategorier. */
 #help-view #complete-source-library .compact-source-row>summary,
 #help-view #complete-source-library .source-bank-sector-body .compact-source-row>summary{
@@ -1219,7 +1214,6 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   line-height:1.32 !important;
 }
 #help-view #complete-source-library .compact-source-row>summary::before{
-  color:var(--muted) !important;
   transform:none !important;
 }
 #help-view #complete-source-library .compact-source-title{
