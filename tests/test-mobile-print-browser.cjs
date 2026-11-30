@@ -142,6 +142,7 @@ async function touch(cdp,selector) {
     // must stay visible; the close control must never cover the image.
     await js(cdp, "document.querySelector('#home-view .hero-visual img').click()");
     await wait(cdp,"document.querySelector('#image-preview-dialog')?.open","image preview at "+width);
+    await wait(cdp,"document.querySelector('#image-preview-dialog-image')?.complete && document.querySelector('#image-preview-dialog-image')?.naturalWidth>0","image pixels loaded at "+width);
     const preview=await js(cdp,`(()=>{
       const dialog=document.querySelector('#image-preview-dialog');
       const image=document.querySelector('#image-preview-dialog-image');
