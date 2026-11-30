@@ -6,6 +6,7 @@
 
 - En egen, **valgfri** `INTERNAL_NETWORK_MODE=1` i ordinær Express-server.
 - Internt KI-endepunkt og intern Supabase-API-URL valideres før serverstart. Offentlige API-verter avvises. `http` er bare tillatt over loopback, eller eksplisitt godkjent for andre private adresser.
+- Begge vanlige lokale API-varianter støttes: OpenAI Responses eller Chat Completions via egen lokal adapter. Chat-adapteren sender JSON-schema-kontrakt og normaliserer \`output_text\`.
 - KI-ruting settes til `internal/local` uavhengig av eksterne nøkler og av eventuelle gamle modellvalg i databasen. Modellen sendt til internt API styres av `INTERNAL_AI_MODEL`.
 - Ingen `web_search`-verktøy eller provider-`include`-felt sendes til interne KI-kall.
 - `npm run test-internal-network` tester adressekontroll, faktisk lokal serverstatus og at offentlig KI-endepunkt avvises.
@@ -22,6 +23,7 @@ Kopier `.env.example` til `.env` på en godkjent intern testserver. Eksempel med
 INTERNAL_NETWORK_MODE=1
 INTERNAL_AI_BASE_URL=https://ai.internal/v1
 INTERNAL_AI_MODEL=local-validated-model-id
+INTERNAL_AI_API_STYLE=chat_completions
 INTERNAL_AI_API_KEY=SETT_HEMMELIGHET_LOKALT
 INTERNAL_ALLOWED_HOSTS=
 INTERNAL_ALLOW_HTTP=0
