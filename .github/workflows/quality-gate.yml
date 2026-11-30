@@ -361,6 +361,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
+          (cd "$RUNNER_TEMP/samtalestotte-release" && node scripts/verify-offline-bundle.mjs)
           tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/samtalestotte-offline-linux-x64.tar.gz" samtalestotte-release
           cd "$RUNNER_TEMP"
           sha256sum samtalestotte-offline-linux-x64.tar.gz > samtalestotte-offline-linux-x64.tar.gz.sha256
