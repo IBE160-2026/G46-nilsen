@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Offline readiness audit is intentionally read-only and never calls a network.
+import "dotenv/config";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {collectSourceInventory} from "../src/server/source-mirror-inventory.js";

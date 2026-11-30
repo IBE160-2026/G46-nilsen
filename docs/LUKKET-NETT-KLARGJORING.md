@@ -53,7 +53,7 @@ Hovedregistrene:
 npm run sources:inventory
 ```
 
-Resultat: `offline-data/source-mirror-manifest.json`. Alle kildene får eksplisitt status `not_mirrored` inntil det finnes en virkelig innhentet og dokumentert kopi. Dette er **ikke** dokumentasjon på nedlastede dokumenter.
+Før rettighetsgjennomgang kan man lage en CSV-sjekkliste med én rad per registrerte kilde:\n\n```bash\nnode scripts/export-source-review.mjs\n```\n\nFilen opprettes som `offline-data/source-review-checklist.csv` med alle 167 ID-er, titler, URL-er og kontrollfelter. **Alle** starter med `NOT_REVIEWED`, `document_acquired=NO` og `content_reviewed=NO`. Dette er en arbeidsliste for mennesker, ikke en maskinell godkjenning. CSV-filen må håndteres i godkjent dokumentarbeidsflyt; å skrive JA i regnearket aktiverer ikke kilder automatisk. Rettighetsbeslutninger må fortsatt dokumenteres særskilt før `sources:mirror` og senere faglig godkjenning.\n\nResultat: `offline-data/source-mirror-manifest.json`. Alle kildene får eksplisitt status `not_mirrored` inntil det finnes en virkelig innhentet og dokumentert kopi. Dette er **ikke** dokumentasjon på nedlastede dokumenter.
 
 Innhenting må gjøres på en autorisert, nettilkoblet arbeidsstasjon **før** import til lukket nett. Dokumenter som ikke kan lagres eller distribueres lovlig, må få egen lisensavklaring/alternativ; ikke omgå tilgangskontroll eller robots-/tjenestevilkår.
 
@@ -86,6 +86,16 @@ Hver tillatt fil hentes fra den eksakte registrerte HTTPS-URL-en (bare same-host
 ### Godkjente kildeutdrag til intern KI
 
 For å hindre at en ren URL omtales som verifisert innhold, leser lukket modus bare lokale tekstutdrag med dokumentert faglig/bruksmessig godkjenning og korrekt SHA-256. Se [importformatet](OFFLINE-KILDEPAKKE-FORMAT.md). Konfigurer `INTERNAL_SOURCE_PACKAGE_DIR`. Uten denne pakken vises ingen registerkilde som lokalt dokumentert kildegrunnlag. Lokal gjenfinning er leksikalsk – ikke full RAG.
+
+### Gjør en lokal preflight-kontroll
+
+Etter at den interne `.env`-filen er konfigurert, kjøres følgende på testserveren:
+
+```bash
+npm run offline:preflight
+```
+
+Kontrollen leser nå `.env` ved oppstart (eksplisitte miljøvariabler overstyrer filen), tester at interne endepunkter og nødvendige konfigurasjonsverdier er oppgitt, og kontrollerer at **alle registrerte kilder** finnes i den godkjente tekstpakken med riktig SHA-256. Den forventes å feile inntil alle kilder er kontrollert. Den skriver ikke ut hemmelige nøkler, og en bestått test dokumenterer verken kontakt med KI/database, nettisolasjon eller juridisk gyldighet. Bruk aldri ekte hemmeligheter i feilsøkingslogger.
 
 ## 4. Gjenstående arbeid før reell bruk på lukket nett
 

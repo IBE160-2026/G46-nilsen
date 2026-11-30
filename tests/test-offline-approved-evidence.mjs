@@ -36,5 +36,25 @@ try{
   assert.throws(()=>loadApprovedSourcePackage(temp,[id]),/UNSAFE_FILENAME/);
   doc.file="source1.txt";save();
   assert.throws(()=>loadApprovedSourcePackage(temp,["SOME_OTHER_SOURCE"]),/INVALID_SOURCE_ID/);
+  // A swapped documents directory must not allow reading vetted-looking text
+  // from elsewhere on the filesystem, even when the SHA-256 happens to match.
+  const external=fs.mkdtempSync(path.join(os.tmpdir(),"samtalestotte-outside-"));
+  try {
+    fs.copyFileSync(path.join(temp,"documents","source1.txt"),path.join(external,"source1.txt"));
+    fs.renameSync(path.join(temp,"documents"),path.join(temp,"original-documents"));
+    let linked=false;
+    try {
+      fs.symlinkSync(external,path.join(temp,"documents"),process.platform==="win32"?"junction":"dir");
+      linked=true;
+    } catch(error) {
+      if(!["EPERM","ENOSYS","EACCES"].includes(error.code))throw error;
+    }
+    if(linked) {
+      doc.file="source1.txt";save();
+      assert.throws(()=>loadApprovedSourcePackage(temp,[id]),/UNSAFE_DOCUMENT_DIRECTORY/);
+      fs.rmSync(path.join(temp,"documents"),{recursive:true,force:true});
+    }
+    fs.renameSync(path.join(temp,"original-documents"),path.join(temp,"documents"));
+  } finally {fs.rmSync(external,{recursive:true,force:true});}
   console.log("Offline evidence: rights gate, SHA-256, source allowlist and lexical retrieval OK");
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

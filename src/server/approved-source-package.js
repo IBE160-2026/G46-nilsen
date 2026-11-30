@@ -20,6 +20,13 @@ export function loadApprovedSourcePackage(packageDir, allowedSourceIds) {
   const manifest=JSON.parse(fs.readFileSync(manifestPath,"utf8"));
   if(manifest.schemaVersion!==1 || !Array.isArray(manifest.documents))
     throw new Error("OFFLINE_EVIDENCE_MANIFEST_INVALID");
+  const approvedDocumentsDir=path.join(root,"documents");
+  // Resolve symlinks before reading: a documents/ symlink or symlinked file
+  // must never cause approved evidence to be read from outside the package.
+  const canonicalRoot=fs.realpathSync(root);
+  const canonicalDocs=fs.realpathSync(approvedDocumentsDir);
+  if(path.dirname(canonicalDocs)!==canonicalRoot)
+    throw new Error("OFFLINE_EVIDENCE_UNSAFE_DOCUMENT_DIRECTORY");
   const allowed=new Set(allowedSourceIds);
   const docs=new Map();
   for(const item of manifest.documents) {
@@ -33,6 +40,8 @@ export function loadApprovedSourcePackage(packageDir, allowedSourceIds) {
     const location=path.join(root,"documents",filename);
     const stat=fs.lstatSync(location);
     if(!stat.isFile()||stat.size<1||stat.size>MAX_TEXT_BYTES)throw new Error("OFFLINE_EVIDENCE_INVALID_FILE:"+id);
+    if(path.dirname(fs.realpathSync(location))!==canonicalDocs)
+      throw new Error("OFFLINE_EVIDENCE_UNSAFE_DOCUMENT_PATH:"+id);
     const bytes=fs.readFileSync(location);
     const checksum=crypto.createHash("sha256").update(bytes).digest("hex");
     if(item.sha256!==checksum) throw new Error("OFFLINE_EVIDENCE_HASH_MISMATCH:"+id);
