@@ -298,7 +298,7 @@ function normalizedGuidanceRule(selector) {
   const index = overrideCss.lastIndexOf(marker);
   assert(index !== -1, 'Mangler CSS-regel: ' + selector);
   return overrideCss.slice(index + marker.length, overrideCss.indexOf('}', index))
-    .replace(/\\s*!important\\b/g, '');
+    .replace(/\s*!important\b/g, '');
 }
 const collapsedGuidanceStyle = normalizedGuidanceRule('#structured-guidance .guidance-card:has(.evidence-details:not([open]))');
 const expandedGuidanceStyle = normalizedGuidanceRule('#structured-guidance .guidance-card:has(.evidence-details[open])');
