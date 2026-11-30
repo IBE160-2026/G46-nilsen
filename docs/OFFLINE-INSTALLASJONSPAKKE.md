@@ -27,6 +27,12 @@ Byggeverktøyet kopierer filer sporet av Git og \`node_modules/\` fra byggemaski
 
 Kontroller at alle prosjektfiler og avhengigheter er lisens-/sikkerhetsvurdert. \`npm ci\` på en nett-tilkoblet maskin er **ikke** en supply-chain-godkjenning. Gjennomfør SBOM, skanning og signering i virksomhetens godkjente prosess. Den genererte manifestfilen har checksums, men er **ikke signert** og gir ikke autentisitet alene.
 
+## Alternativ: hent verifisert CI-arkiv fra `main`
+
+Etter en **fullstendig grønn** Quality Gate-kjøring på `main` lager GitHub en kortvarig nedlastbar artefakt kalt `samtalestotte-offline-linux-x64`. Den inneholder en `.tar.gz`-fil og tilhørende `.sha256`. Den bygges på GitHub sin Linux x64-runner, ikke til Windows, og er tilgjengelig i 14 dager. Kontroller at workflow-commit stemmer med den versjonen som er godkjent av virksomheten. Pakk ut arkivet med bevart filstruktur og symbolske lenker på autorisert Linux-maskin; kjør alltid `node scripts/verify-offline-bundle.mjs` etter uttrekk.
+
+GitHub-artefakten er **ikke digitalt signert**, og kontrollsummen som leveres sammen med den er ikke i seg selv et uavhengig autentisitetsbevis. Virksomheten må godkjenne forsyningskjede og overføring før arkivet tas med inn i et lukket nett.
+
 ## 2. Overfør etter godkjent kontroll
 
 Overfør den ferdige mappen til lukket nett via virksomhetens godkjente medier og inspeksjonsprosess. Oppbevar signerte kontrollsummer og godkjenninger i godkjent dokumentlager. Kontroller at all overføring er autorisert.
