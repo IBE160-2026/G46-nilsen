@@ -204,12 +204,19 @@ async function touch(cdp,selector) {
         const overlap=overlaps(a,b);
         const paintOverlap=textLines.some(r=>overlaps(r,b));
         const restRect=rest.getBoundingClientRect();
+        const restRange=document.createRange();
+        restRange.selectNodeContents(rest);
+        const restLines=[...restRange.getClientRects()].filter(r=>r.width>0&&r.height>0);
+        const restStyle=getComputedStyle(rest);
         const panelRect=panel.getBoundingClientRect();
         const copyRect=copy.getBoundingClientRect();
         const titleRect=heading.getBoundingClientRect();
         const containerWidth=document.querySelector('#home-view').getBoundingClientRect().width;
         return {overlap,paintOverlap,textLines,whiteSpace:getComputedStyle(p).whiteSpace,
           split,fullText:original.textContent,combinedText:split?(lead.textContent+" "+rest.textContent):original.textContent,
+          restWidth:restRect.width,restLines:restLines.length,
+          restColor:restStyle.color,leadColor:getComputedStyle(lead).color,
+          restFontSize:restStyle.fontSize,leadFontSize:getComputedStyle(lead).fontSize,
           restBelowImage:!split||restRect.top>=b.bottom-2,
           restSpansGrid:!split||restRect.width>=panelRect.width-28,
           imageToPanelRatio:b.width/panelRect.width,
@@ -225,6 +232,14 @@ async function touch(cdp,selector) {
       assert.ok(!hero.flowMissing,"Hero flow module did not mount: "+JSON.stringify(hero));
       assert.equal(hero.combinedText.replace(/\\s+/g," ").trim(),hero.fullText.replace(/\\s+/g," ").trim(),
         "Intro content must survive three-line split at "+width);
+      if(hero.split) {
+        assert.ok(hero.restWidth >= hero.containerWidth*.74,
+          "Remainder must genuinely have full text width: "+JSON.stringify(hero));
+        assert.equal(hero.restColor,hero.leadColor,
+          "Remainder must have same typography color: "+JSON.stringify(hero));
+        if(hero.fullText.length<=130) assert.ok(hero.restLines<=2,
+          "Short remainder wraps unnecessarily: "+JSON.stringify(hero));
+      }
       assert.ok(hero.restBelowImage && hero.restSpansGrid,
         "Remaining intro must span full width under image: "+JSON.stringify(hero));
       assert.ok(hero.textLines.length<=3,
