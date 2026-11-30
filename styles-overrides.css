@@ -2,58 +2,58 @@
    Mobile mode starts at 640px. Keep Samtaleøvelse visually stable above that. */
 @media (min-width:641px) {
   #simulation-view .simulation-hub-hero {
-    display: grid !important;
-    grid-template-columns: minmax(0,1fr) clamp(150px,14vw,200px) !important;
-    align-items: center !important;
-    gap: clamp(16px,2vw,28px) !important;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) clamp(150px,14vw,200px);
+    align-items: center;
+    gap: clamp(16px,2vw,28px);
   }
 
   #simulation-view .simulation-hub-copy {
-    display: block !important;
+    display: block;
     min-width: 0;
   }
 
   #simulation-view .simulation-logo-crop {
-    display: flex !important;
-    width: clamp(150px,14vw,200px) !important;
-    max-width: 200px !important;
-    height: clamp(126px,12vw,164px) !important;
-    min-height: 126px !important;
-    margin: 0 !important;
-    transform: none !important;
-    justify-self: end !important;
-    align-items: center !important;
-    justify-content: center !important;
+    display: flex;
+    width: clamp(150px,14vw,200px);
+    max-width: 200px;
+    height: clamp(126px,12vw,164px);
+    min-height: 126px;
+    margin: 0;
+    transform: none;
+    justify-self: end;
+    align-items: center;
+    justify-content: center;
   }
 
   #simulation-view .simulation-logo-crop img,
   html[data-theme="light"] #simulation-view .simulation-logo-crop img,
   html[data-theme="hybrid"] #simulation-view .simulation-logo-crop img,
   html[data-theme="dark"] #simulation-view .simulation-logo-crop img {
-    display: block !important;
-    width: 100% !important;
-    max-width: none !important;
-    height: 100% !important;
-    object-position: center !important;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-position: center;
   }
 }
 
 @media (min-width:641px) and (max-width:900px) {
   #simulation-view .simulation-hub-hero {
-    grid-template-columns: minmax(0,1fr) 150px !important;
+    grid-template-columns: minmax(0,1fr) 150px;
   }
 
   #simulation-view .simulation-logo-crop {
-    width: 150px !important;
-    height: 126px !important;
+    width: 150px;
+    height: 126px;
   }
 
   #simulation-view .simulation-launch-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
   #simulation-view .simulation-launch-card {
-    min-height: 150px !important;
+    min-height: 150px;
   }
 }
 
@@ -183,12 +183,12 @@
    Keep the KI illustration free of card/frame styling. */
 #simulation-view .simulation-logo-crop,
 #simulation-view .simulation-hub-hero > .simulation-logo-crop {
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  overflow: visible !important;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
 }
 
 #simulation-view .simulation-logo-crop img,
@@ -196,13 +196,13 @@
 html[data-theme="light"] #simulation-view .simulation-logo-crop img,
 html[data-theme="hybrid"] #simulation-view .simulation-logo-crop img,
 html[data-theme="dark"] #simulation-view .simulation-logo-crop img {
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  filter: none !important;
-  object-fit: contain !important;
-  content: normal !important;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  object-fit: contain;
+  content: normal;
 }
 
 /* v20.11.5 DARK SIDEBAR HOVER CONTRAST
