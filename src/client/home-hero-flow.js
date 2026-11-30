@@ -9,7 +9,8 @@
     const copy = panel?.querySelector('.hero-copy');
     const original = copy?.querySelector('p[data-content-key="home.hero.intro"]');
     const visual = panel?.querySelector('.hero-visual');
-    if (!home || !panel || !copy || !original || !visual) return;
+    if (!home || !panel || !copy || !original || !visual) { window.__homeHeroFlowStatus = 'missing-dom'; return; }
+    window.__homeHeroFlowStatus = 'mounting';
 
     const lead = document.createElement('p');
     lead.className = 'hero-intro-lead';
@@ -106,6 +107,7 @@
     resizer.observe(copy);
     window.addEventListener('resize', schedule, {passive:true});
     document.fonts?.ready.then(schedule).catch(() => {});
+    window.__homeHeroFlowStatus = 'mounted';
     schedule();
   };
   if (document.readyState === 'loading') {
