@@ -187,6 +187,7 @@ async function touch(cdp,selector) {
         const original=document.querySelector('#home-view .hero-copy > p[data-content-key="home.hero.intro"]');
         const lead=document.querySelector('#home-view .hero-copy > .hero-intro-lead');
         const rest=document.querySelector('#home-view .hero-panel > .hero-intro-rest');
+        if(!rest) return {flowMissing:true,flowStatus:window.__homeHeroFlowStatus || null,script:[...document.scripts].map(s=>s.src).filter(s=>s.includes("hero-flow"))};
         const split=!rest.hidden;
         const p=split?lead:original;
         const image=document.querySelector('#home-view .hero-visual img');
@@ -221,6 +222,7 @@ async function touch(cdp,selector) {
           image:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},
           screen:document.documentElement.clientWidth};
       })()`);
+      assert.ok(!hero.flowMissing,"Hero flow module did not mount: "+JSON.stringify(hero));
       assert.equal(hero.combinedText.replace(/\\s+/g," ").trim(),hero.fullText.replace(/\\s+/g," ").trim(),
         "Intro content must survive three-line split at "+width);
       assert.ok(hero.restBelowImage && hero.restSpansGrid,
