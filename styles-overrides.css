@@ -784,12 +784,14 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
 #home-view .hero-copy {
   min-width: 0;
 }
-#home-view .hero-copy > p[data-content-key="home.hero.intro"] {
-  box-sizing: border-box;
-  width: auto;
-  max-width: min(560px, calc(100% - 66px));
-  white-space: normal;
-  overflow-wrap: break-word;
+@media (min-width: 641px) {
+  #home-view .hero-copy > p[data-content-key="home.hero.intro"] {
+    box-sizing: border-box;
+    width: auto;
+    max-width: min(560px, calc(100% - 66px));
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
 }
 
 /* v20.11.45 Valgfri yrkes-/sektorkontekst */
