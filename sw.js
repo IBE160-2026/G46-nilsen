@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samtalestotte-shell-v20-11-82';
+const CACHE_NAME = 'samtalestotte-shell-v20-11-83';
 
 const APP_SHELL = [
   '/',
