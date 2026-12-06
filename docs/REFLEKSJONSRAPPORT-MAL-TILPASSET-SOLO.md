@@ -2,9 +2,9 @@
 
 **Emne:** IBE160 Programmering med KI, høst 2026  
 **Gruppe/prosjekt:** G46 – Samtalestøtte  
-**Student:** Cecilie C. Nilsen · **Studentnummer:** [fyll inn før innlevering]  
+**Student:** [Fyll inn navn/studentnummer for endelig levering]  
 **Dato:** 06.12.2026 (revidert utkast, opprinnelig utarbeidet 20.11.2026)  
-**Status:** Revidert utkast etter skolens originalmal, basert på dokumenterte utviklings- og testspor. Ikke innlevert; studentnummer, ordantall og egne formuleringer må personlig godkjennes. Se [prosjektstatus](PROSJEKTSTATUS.md) for teknisk status.
+**Status:** Arbeidsutkast revidert etter skolens originalmal, basert på dokumenterte utviklings- og testspor. Rapporten er ikke innlevert; studentopplysninger, ordantall og egne formuleringer må godkjennes personlig. Se [prosjektstatus](PROSJEKTSTATUS.md) for teknisk status.
 
 **Om soloprosjektet:** Jeg er eneste student i gruppen. Spørsmål som gjelder arbeidsfordeling mellom gruppemedlemmer og samarbeid med andre studenter besvares derfor med reell erfaring fra egen organisering og KI-assistert utvikling. Ingen fiktive gruppemedlemmer, møter eller samarbeidskonflikter beskrives.
 
