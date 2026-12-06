@@ -26,7 +26,7 @@ Løsningen lar brukeren beskrive en situasjon, velge eller få foreslått tema, 
 
 ### 2.2 Arbeidsmetodikk
 
-Jeg startet med svært begrenset kunnskap om programmering og kan fremdeles omtrent ikke skrive kode på egen hånd. Jeg hadde aldri arbeidet i Git, og begreper som Node.js, API og backend var helt nye for meg. Læringskurven ble derfor svært bratt. Som eneste student har jeg styrt produktmålene, beskrevet ønsket funksjonalitet, prøvd løsningen og tatt beslutningene, mens KI har vært avgjørende for å skrive og endre koden. Uten et utviklingsteam eller uavhengig kodegjennomgang er det vanskelig å vite om et tilsynelatende godt forslag faktisk er riktig.
+Jeg startet med svært begrenset programmeringskunnskap. Git, Node.js, API-er og backend var nye begreper, og jeg kan fortsatt ikke skrive mye kode selv. Som eneste student styrte jeg produktmål, krav og beslutninger, mens KI skrev og endret store deler av koden. Den største utfordringen var derfor å kontrollere forslag jeg ikke fullt ut kunne etterprøve uten tester eller uavhengig gjennomgang.
 
 Prosjektet begynte utforskende. Jeg beskrev ønsket funksjon, KI foreslo kode, jeg testet og ga nye instruksjoner. Dette var effektivt i en enkel prototype, men etter hvert ble konsekvensene av små endringer større. Et CSS-tiltak kunne påvirke mobilvisningen, og en justering av KI-råd kunne påvirke responskontrakter og tester. Jeg oppdaget at en generell beskjed om å «fikse» noe ofte ga KI for mye tolkningsrom.
 
@@ -62,9 +62,9 @@ Mobilutviklingen lærte meg å kontrollere den faktiske visningen, ikke bare kil
 
 **Utfordring 2 – serverstatus og tilgangskontroll.** En negativ HTTP-test viste at OpenRouter ikke ble riktig gjenkjent når OpenAI manglet. En annen test viste feil statuskode ved forsøk på å oppdatere en annens historikk.
 
-Negative tester avdekket også konkrete kodefeil. Statusendepunktet for KI sjekket først bare om OpenAI var konfigurert, selv om løsningen også støttet OpenRouter. Testen med bare en dummy OpenRouter-nøkkel feilet i GitHub Actions. Serverens statuslogikk ble rettet til å bruke den felles providerkontrollen, og den påfølgende kjøringen var grønn. Testen beviste korrekt statuskontrakt, men ikke at en virkelig ekstern KI-provider ville akseptert nøkkelen.
+En negativ HTTP-test avslørte at statusendepunktet bare sjekket OpenAI, selv om appen også støttet OpenRouter. Med en fiktiv OpenRouter-nøkkel feilet testen i GitHub Actions. Serveren ble rettet til å bruke felles providerkontroll; ny test besto. Dette beviste statuskontrakten, ikke at en faktisk API-nøkkel ville fungere.
 
-To-brukertesten avdekket en annen feil: En bruker som forsøkte å oppdatere en annen brukers samtale, fikk HTTP 500 i stedet for 404. Eierskapsfilteret i den lokale etterligningen avviste endringen, men serveren tolket tomt resultat som en generell feil. En minimal rettelse gir nå samme nøytrale «ikke funnet»-svar for en ukjent og en annen brukers ID. Det er viktig både for forståelige feilmeldinger og for ikke å avsløre informasjon om hvem som eier en samtale.
+En annen test viste at forsøk på å oppdatere en annen brukers samtale ga HTTP 500 i stedet for 404. Eierskapsfilteret avviste endringen, men serveren tolket et tomt resultat som feil. Etter rettelsen gis samme nøytrale «ikke funnet» for en ukjent ID og en ID eid av en annen bruker. Det reduserer risikoen for å avsløre eierskap.
 
 **Utfordring 3 – kompleks arkitektur.** Hver ny funksjon ga flere avhengigheter mellom frontend, server, database og stiler. Refaktorering måtte derfor være kontrollert og ledsaget av regresjonstester. KI kunne foreslå omfattende endringer, men jeg måtte vurdere om gevinsten faktisk forsvarte risikoen.
 
@@ -98,7 +98,7 @@ Det avgjørende var å skille mellom feil i KI-svaret, feil i systemets kildeval
 
 Den største fordelen har vært utviklingshastighet og læringstilgang. KI kunne foreslå kode, forklare feilmeldinger, generere testcaser, bidra til dokumentasjon og belyse alternativer jeg selv ikke kjente. Uten KI ville jeg trolig laget en betydelig enklere applikasjon innenfor semesteret. Jeg mener likevel ikke at KI dermed automatisk ga en bedre løsning.
 
-**Effektivitet:** KI ga rask tilgang på kodeutkast, feilforklaringer, testtilfeller og dokumentasjonsforslag. Det gjorde det mulig å bygge mer i løpet av semesteret. Gevinsten avtok når mange små endringer førte til teknisk gjeld og mer regresjonsarbeid.
+**Effektivitet:** KI ga rask tilgang på kodeutkast, feilforklaringer og tester. Gevinsten avtok når raske endringer skapte teknisk gjeld og mer regresjonsarbeid.
 
 **Læring:** Jeg fikk bedre forståelse for testing, API-er, autentisering, modulgrenser og kildekritikk når jeg ba KI forklare årsaker og alternativer. Den største læringen kom når jeg måtte undersøke hvorfor en tilsynelatende god løsning feilet.
 
@@ -172,9 +172,9 @@ Oppryddingen forbedret strukturen, men fjernet ikke all teknisk gjeld. Langsikti
 
 En språkmodell kan gi overbevisende formuleringer selv når premissene er feil. Jeg har derfor forsøkt å skille mellom faktiske opplysninger, antakelser og avklaringsbehov. KI-en skal gi konkrete forslag som lederen faktisk kan bruke, men ikke konkludere om diagnose, skyld eller juridisk rett uten tilstrekkelig grunnlag. SOURCEBANK er en kuratert kildebank; kontrollert nettsøk kan supplere den ved behov. Særlig juridiske påstander må støtte seg på riktig lov, myndighetskilde eller relevant tariffområde, ikke bare en generelt troverdig lenke.
 
-I sluttfasen gikk jeg fra å kontrollere om funksjonene finnes til å spørre hvordan de feiler. Vi laget blant annet tester som starter den faktiske Express-serveren med lokale testverdier, sender uinnloggede API-kall og kontrollerer at interne repo-filer ikke publiseres. En separat test kjøres mot to syntetiske brukere i en isolert lokal database-etterligning. Disse testene er mer representative for HTTP-flyten enn bare å lete etter en bestemt kodestreng.
+I sluttfasen testet vi også feiltilfeller: En faktisk Express-server avviste uinnloggede API-kall og hindret eksponering av interne repo-filer. En separat test brukte to syntetiske brukere i en isolert database-etterligning. Dette gir sterkere HTTP-bevis enn rene kodestrengsøk.
 
-Vi simulerte deretter 503-feil, rate limiting (429), ugyldig KI-output og brudd i forbindelsen til en lokal OpenAI-etterligning. Appens API skal da gi kontrollerte, generiske feilkoder uten å videreformidle leverandørens interne detaljer. Det var i denne testserien vi også fant den feilaktige blokkeringen av «Hvordan». Etter rettelsene besto Quality Gate 18. november med **35 automatiske deltester og 0 funn i npm audit** på revisjonsgrenen. Dette er et historisk testbevis. Senere ble også lokal Supabase-/PostgreSQL-testing og offline-distribusjon innlemmet i kontrollkjeden. **Siste kontrollerte `main` før rapportrevisjonen**, [Quality Gate 6. desember](https://github.com/IBE160-2026/G46-nilsen/actions/runs/47665476783) på commit `681d91e`, besto alle fem jobber. Det viser at de definerte tekniske kontrollene besto, ikke at alle KI-råd er faglig korrekte.
+Vi simulerte 503, rate limiting (429), ugyldig KI-output og forbindelsesbrudd mot en lokal KI-etterligning. API-et skulle gi kontrollerte feilkoder uten interne detaljer. Her fant vi også den feilaktige blokkeringen av «Hvordan». Etter rettelsene besto Quality Gate 18. november med **35 automatiske deltester og 0 funn i npm audit** på revisjonsgrenen. Dette er et historisk testbevis. Senere ble også lokal Supabase-/PostgreSQL-testing og offline-distribusjon innlemmet i kontrollkjeden. **Siste kontrollerte `main` før rapportrevisjonen**, [Quality Gate 6. desember](https://github.com/IBE160-2026/G46-nilsen/actions/runs/47665476783) på commit `681d91e`, besto alle fem jobber. Det viser at de definerte tekniske kontrollene besto, ikke at alle KI-råd er faglig korrekte.
 
 KI følger ikke nødvendigvis beste praksis for sikkerhet, feilkontrakter eller universell utforming. Derfor har jeg prøvd å stille eksplisitte krav til blant annet tilganger, validering, kilder og bruk av tastatur. Også testene må valideres: En dårlig test kan gi feil beslutningsgrunnlag selv når den kjører uten tekniske feil.
 
@@ -202,7 +202,7 @@ Jeg ville etablert Git og strukturert kravarbeid tidligere, modularisert gradvis
 
 ### 7.3 Anbefalinger
 
-Start med ett tydelig behov og en liten fungerende versjon. Bruk Git fra første dag. Be KI forklare løsninger og alternative veier, ikke bare skrive mest mulig kode. Gjennomfør negativ testing og test i faktisk nettleser. Skille mellom mock-svar, ekte KI-svar og faktiske databasetester, og vær åpen om hva hvert testnivå beviser. Ta vare på sentrale prompts, beslutninger og feilsituasjoner fortløpende; rekonstruer ikke en perfekt prosess i ettertid.
+Start med ett tydelig behov og en liten fungerende versjon. Bruk Git fra første dag. Be KI forklare løsninger og alternative veier, ikke bare skrive mest mulig kode. Gjennomfør negativ testing og test i faktisk nettleser. Skill mellom mock-svar, ekte KI-svar og databasetester, og vær åpen om bevisverdien. Ta vare på sentrale prompts, beslutninger og feilsituasjoner fortløpende; rekonstruer ikke en perfekt prosess i ettertid.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
@@ -220,4 +220,4 @@ Jeg er særlig opptatt av at teknologien skal gjøre vanskelige menneskelige sam
 
 **Før innlevering:** Kontroller at studentopplysninger, eget språk, kildehenvisninger, personlig vurdering og alle faktiske forhold stemmer. Valg av endelig Git-commit og Canvas-frist må bekreftes. Status for repo og tester er samlet i [prosjektstatus](PROSJEKTSTATUS.md); ingen ny utviklingsrunde er nødvendig bare for å fullføre rapporten.
 
-**Ordantall:** Regnes ved siste eksport etter skolens definisjon. Rapportmalen angir forventet 3000–5000 ord avhengig av gruppestørrelse og kompleksitet. Teksten er fortsatt et utkast inntil personlig godkjenning.
+**Ordantall:** ca. 4 775 ord i Markdown-utkastet, inklusive overskrifter og lenker (enkel ordtelling; kontroller tallet i endelig dokument). Skolens mal angir 3000–5000 ord avhengig av gruppestørrelse og kompleksitet.
