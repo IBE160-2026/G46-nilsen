@@ -44,7 +44,7 @@ For å skille hoveddokumenter fra tidligere utkast og daterte revisjoner, se [do
 - **Drift og verktøy:** `scripts/`, `.github/workflows/`, `manifest.webmanifest`, `sw.js`.
 - **Produkt- og prosessdokumentasjon:** `docs/bmad/`, `docs/ai/`, `docs/faggrunnlag/` og øvrige `docs/`-dokumenter.
 - **Historiske notater:** `docs/archive/`, daterte revisjoner og `CHANGELOG.md`. Disse kan ha statuser som ikke lenger gjelder.
-- **Eksperimenter:** `pilot-ux-v20.11` er en separat gren; tale/live skal ikke presenteres som ferdig produksjonsfunksjon.
+- **Eksperimenter:** Tidligere pilotarbeid (blant annet `pilot-ux-v20.11`) er historisk utviklingsspor, ikke en aktiv produksjonsgren. Tale/live skal ikke presenteres som ferdig produksjonsfunksjon. Gjeldende kode vurderes fra `main`.
 
 ## 3. Kildehierarki – hvilken versjon er fasit?
 
