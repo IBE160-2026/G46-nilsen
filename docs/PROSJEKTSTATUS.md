@@ -2,6 +2,13 @@
 
 **Statuskontroll 30.11.2026 (GitHub-kode, ikke produksjonsgodkjenning).** Denne siden viser kontrollgrunnlag og uavklarte punkter, ikke en løpende liste over tidligere commits. Se [README](../README.md) for oppstart og [dokumentasjonsguiden](OVERSIKT.md) for øvrige dokumenter.
 
+## Sluttkontroll 06.12.2026
+
+- Siste verifiserte `main` før denne dokumentasjonsoppdateringen: `b3673a6dd15bc6348b3004e7dfb078956432ace9`, [Quality Gate #46503227450](https://github.com/IBE160-2026/G46-nilsen/actions/runs/46503227450), alle fem jobber bestått.
+- Teknisk kode, offline-distribusjon og IT-overleveringsgrunnlag er klargjort. [Fullstendig sluttrapport med GO/NO-GO](SLUTTKONTROLL-LUKKET-NETT-2026-12-06.md).
+- Reell lukket-nett-drift er fremdeles **NO-GO**: ingen godkjente lokale kopier av alle 167 kilder er dokumentert, intern modell/database er ikke testet i målmiljøet, og virksomhetens sikkerhetsaksept foreligger ikke.
+- Den offentlige Render-piloten og akademiske innleveringsformalia har separate verifiseringskrav og er ikke automatisk bekreftet av GitHub-testene.
+
 ## Kode og test
 
 - **GitHub:** [IBE160-2026/G46-nilsen](https://github.com/IBE160-2026/G46-nilsen), innleveringsgren `main`.
