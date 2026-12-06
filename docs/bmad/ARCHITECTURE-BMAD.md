@@ -1,6 +1,6 @@
 # Architecture – Samtalestøtte
 
-> **Lukket nett – sluttavklaring 06.12.2026:** Det implementerte offline-/intern-KI-grunnlaget og den gjenværende driftsakseptansen er sporet i [BMAD-beslutningen](LUKKET-NETT-OVERLEVERING-2026-12-06.md). Installasjonsinstruksjoner ligger i [egen IT-README](../lukket-nett/README.md), ikke i sensorens hoved-README.
+> **Arkitekturstatus 06.12.2026:** `INTERNAL_NETWORK_MODE=1`, intern KI-adapter (Responses/Chat Completions), tilkobling til intern Supabase-kompatibel Auth/PostgREST/PostgreSQL, SHA-256-verifisert kildepakke, lokal passasjeindeks og Linux x64/Node 26-distribusjon er implementert. **Ikke levert:** faktisk intern modellserver, databaseinstallasjon, kildedokumenter, nettisolasjon, drift/backup og formell sikkerhetsaksept. Installasjonstrinn står i [egen IT-README](../lukket-nett/README.md); sensorens hoved-README endres ikke.
 
 > **Dokumentrolle:** Arkitekturvalg og utviklingshistorikk, ikke sanntidsstatus for publisering. Daterte revisjoner og versjonsopplysninger nedenfor gjelder opprinnelige kontrolltidspunkt. LIVE/tale er separat pilot, ikke bekreftet produksjonsfunksjon. Se [prosjektstatus](../PROSJEKTSTATUS.md) og [testbevisoversikten](../TESTBEVIS-OVERSIKT.md).
 
