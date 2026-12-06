@@ -1,5 +1,7 @@
 # Dokumentkart – hva er gjeldende, og hva er historikk?
 
+> **Egen installasjonsveiledning for lukket nett:** [IT-README](lukket-nett/README.md), med [BMAD-sporbarhet](bmad/LUKKET-NETT-OVERLEVERING-2026-12-06.md). Denne er separat fra sensorens [hoved-README](../README.md).
+
 Dette er et orienteringskart for Samtalestøttes dokumentasjon, ikke en alternativ prosjektstatus. [README](../README.md) er sensorens korte oppstartsguide. [PROSJEKTSTATUS](PROSJEKTSTATUS.md) angir sist dokumentert status, og [innleveringssjekklisten](DOKUMENTASJON-SJEKKLISTE.md) viser formelle sluttpunkter.
 
 ## Hoveddokumenter – bruk disse først
