@@ -138,7 +138,7 @@ Bygg en **ny** versjon med ny commit og nytt manifest. Gjør sårbarhets-/lisens
 
 ## 11. Dokumentasjon og BMAD-sporbarhet
 
-- [Arkitekturbeslutning og BMAD-sporing](../bmad/LUKKET-NETT-OVERLEVERING-2026-12-06.md)
+- BMAD-sporbarhet: [PRD](../bmad/PRD.md), [arkitektur](../bmad/ARCHITECTURE-BMAD.md), [epics/stories](../bmad/EPICS-AND-STORIES-BMAD.md) og [implementeringsplan](../bmad/IMPLEMENTATION-PLAN-BMAD.md).
 - [Teknisk IT-overlevering](../IT-OVERLEVERING-LUKKET-NETT.md)
 - [Detaljert distribusjonsprosedyre](../OFFLINE-INSTALLASJONSPAKKE.md)
 - [Kildeformat](../OFFLINE-KILDEPAKKE-FORMAT.md)
