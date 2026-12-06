@@ -5,6 +5,13 @@
 **Verifisert test:** [GitHub Quality Gate #46503227450](https://github.com/IBE160-2026/G46-nilsen/actions/runs/46503227450) – completed / success, alle fem jobber  
 **Konklusjon:** Programvareutvikling og IT-overleveringsgrunnlag er teknisk klargjort; **produksjon på lukket nett er NO-GO**.
 
+## Endelig dokumentasjonsbeslutning 06.12.2026
+
+- **Egen inngang for IT:** [`docs/lukket-nett/README.md`](lukket-nett/README.md) inneholder den trinnvise installasjons-, kilde- og akseptanseprosedyren.
+- **Sensorens `README.md` i rot** forblir helt uendret av sluttføringen av lukket-nett-dokumentasjonen.
+- **BMAD:** [beslutning og kravsporing](bmad/LUKKET-NETT-OVERLEVERING-2026-12-06.md) er knyttet til PRD, Architecture, Epics og Implementation Plan. Daterte formuleringer i eldre dokumenter er historisk kontekst.
+- **Avslutningsgrense:** Teknisk klargjøring og overleveringsdokumentasjon ferdigstilles; produksjonsinstallasjon, godkjente kilder og faktisk air-gap-akseptanse er uttrykkelig utenfor den dokumenterte utviklingsleveransen.
+
 ## 1. Ferdig i denne leveransen
 
 | Område | Leveranse | Kontroll |
