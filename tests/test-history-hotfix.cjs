@@ -96,6 +96,62 @@ function historyHarness(reply, currentUser = { id:'synthetic-user' }) {
   assert.equal(signedOut.loggedOut.hidden,false);
   assert.equal(signedOut.loggedIn.hidden,true);
   assert.equal(signedOut.requests.length,0,'Signed-out user must not fetch history');
+  // Execute actual save function: server errors must be visible and must not clear dirty state.
+  const saveStart = app.indexOf('function showConversationSaveError(');
+  const saveEnd = app.indexOf('\nasync function openHistory()', saveStart);
+  assert(saveStart > 0 && saveEnd > saveStart, 'Cannot isolate save feedback implementation');
+  const saveSource = app.slice(saveStart, saveEnd);
+  function saveHarness(reply) {
+    const nodes = {};
+    const body = {appendChild:element=>{nodes['#conversation-save-error']=element;}};
+    const makeElement = tag => ({
+      tag, hidden:false, children:[], style:{}, attributes:{},
+      setAttribute(k,v){this.attributes[k]=v;},
+      addEventListener(name,callback){this[name]=callback;},
+      append(...children){this.children.push(...children);},
+      querySelector(selector){return this.children.find(child => selector === 'button' ? child.tag === 'button' : child.className === selector.slice(1));}
+    });
+    const document = {
+      body, createElement:makeElement,
+      querySelector:selector => selector === '#situation' ? {value:'Test situation',parentElement:body} : nodes[selector] || null
+    };
+    let requests=0;
+    const ctx={
+      document, currentUser:{id:'test'}, simulationSource:null, simulationDirectSituation:null,
+      simulationTurns:[], lastAiGuidance:{text:'Test advice'},lastAiAnalysis:null,
+      currentConversationId:null, conversationDirty:true,
+      currentSubtopic:'',currentTopic:null,simulationFidelity:null,simulationMode:null,
+      simulationStyle:null,simulationTurns:[],simulationFeedback:null,
+      getConversationTurns:()=>[], fetch:async()=>{requests++;return typeof reply === 'function' ? reply() : reply;}
+    };
+    vm.runInNewContext(saveSource+'\nthis.saveCurrentConversation=saveCurrentConversation;this.readState=()=>({dirty:conversationDirty,id:currentConversationId});',ctx);
+    return {ctx,nodes,run:()=>ctx.saveCurrentConversation(),count:()=>requests};
+  }
+  const failedSave = saveHarness({ok:false,status:500});
+  await failedSave.run();
+  assert.equal(failedSave.ctx.readState().dirty,true);
+  assert.equal(failedSave.ctx.readState().id,null);
+  assert.equal(failedSave.nodes['#conversation-save-error'].attributes.role,'alert');
+  assert.match(failedSave.nodes['#conversation-save-error'].querySelector('.conversation-save-error-message').textContent,/ikke lagret/);
+  assert.equal(failedSave.nodes['#conversation-save-error'].querySelector('button').hidden,false);
+  const expiredSave = saveHarness({ok:false,status:401});
+  await expiredSave.run();
+  assert.match(expiredSave.nodes['#conversation-save-error'].querySelector('.conversation-save-error-message').textContent,/Logg inn på nytt/);
+  assert.equal(expiredSave.nodes['#conversation-save-error'].querySelector('button').hidden,true);
+  const malformedSave = saveHarness({ok:true,status:200,json:async()=>({item:{}})});
+  await malformedSave.run();
+  assert.equal(malformedSave.ctx.readState().dirty,true);
+  assert.ok(malformedSave.nodes['#conversation-save-error']);
+  const networkSave = saveHarness(()=>Promise.reject(new Error('network failure')));
+  await networkSave.run();
+  assert.equal(networkSave.ctx.readState().dirty,true);
+  assert.ok(networkSave.nodes['#conversation-save-error']);
+  const okSave = saveHarness({ok:true,status:200,json:async()=>({item:{id:'saved-123'}})});
+  await okSave.run();
+  assert.equal(okSave.ctx.readState().dirty,false);
+  assert.equal(okSave.ctx.readState().id,'saved-123');
+  assert.equal(okSave.nodes['#conversation-save-error'],undefined);
+  console.log('Lagring-regresjon: HTTP 500, 401, ugyldig svar, nettfeil og bekreftet lagring OK');
   console.log('Historikk-HTTP-regresjon: tom liste, 1 element, 401/403, 503, ugyldig svar, nettfeil, avlogget OK');
 })().catch(error => { console.error(error); process.exitCode=1; });
 
