@@ -2,9 +2,9 @@
 
 **Emne:** IBE160 Programmering med KI, høst 2026  
 **Gruppe/prosjekt:** G46 – Samtalestøtte  
-**Student:** [Fyll inn navn/studentnummer for endelig levering]  
-**Dato:** 25.11.2026 (revidert utkast, opprinnelig utarbeidet 20.11.2026)  
-**Status:** Arbeidsutkast etter skolens `reflection-report-template.md`. Teksten beskriver mine egne erfaringer slik de er dokumentert i prosjektet; den er ikke innlevert eller personlig sluttgodkjent. Gjeldende teknisk status finnes i [prosjektstatus](PROSJEKTSTATUS.md).
+**Student:** Cecilie C. Nilsen · **Studentnummer:** [fyll inn før innlevering]  
+**Dato:** 06.12.2026 (revidert utkast, opprinnelig utarbeidet 20.11.2026)  
+**Status:** Revidert utkast etter skolens originalmal, basert på dokumenterte utviklings- og testspor. Ikke innlevert; studentnummer, ordantall og egne formuleringer må personlig godkjennes. Se [prosjektstatus](PROSJEKTSTATUS.md) for teknisk status.
 
 **Om soloprosjektet:** Jeg er eneste student i gruppen. Spørsmål som gjelder arbeidsfordeling mellom gruppemedlemmer og samarbeid med andre studenter besvares derfor med reell erfaring fra egen organisering og KI-assistert utvikling. Ingen fiktive gruppemedlemmer, møter eller samarbeidskonflikter beskrives.
 
@@ -12,7 +12,7 @@
 
 **Gruppenavn:** G46 – Samtalestøtte  
 **Gruppemedlemmer:** Én student (meg)  
-**Dato:** 25.11.2026 (revidert utkast)  
+**Dato:** 06.12.2026 (revidert utkast)  
 
 Selv om prosjektet er registrert som gruppe, har jeg vært eneste student. Jeg har hatt ansvaret for idé, prioriteringer og beslutninger. Samtidig føltes det ofte som om ChatGPT var mitt «andre gruppemedlem»: Jeg diskuterte ideer, stilte spørsmål, ble frustrert og fikk hjelp til å komme videre. Det er en beskrivelse av opplevelsen, ikke en påstand om at KI er en person eller kan ta ansvar for arbeidet.
 
@@ -42,7 +42,7 @@ Frontend er utviklet med HTML, CSS og JavaScript. Backend bruker Node.js og Expr
 
 **Fase 1 – planlegging og utforsking.** Jeg begynte med å beskrive et problem fra lederhverdagen: behovet for støtte før en vanskelig samtale. Med KI utforsket jeg hvilke steg et verktøy burde inneholde, skisserte en prototype og prøvde flere løsninger. I den tidlige fasen var promptene enklere og mindre systematisk lagret. Jeg kan derfor ikke dokumentere at absolutt alle tidlige instruksjoner er bevart.
 
-BMAD ble ikke brukt som en ferdig oppskrift før første kode. Prototypen var allerede under utvikling da Product Brief, PRD, UX, arkitektur og Epics/Stories ble formalisert. Jeg mener det ville vært misvisende å påstå at hvert planleggingsdokument var godkjent før implementeringen startet. BMAD ga derimot et nyttig rammeverk for å få kontroll på det som allerede var bygget, og for videre endringer. I november ble kravene samlet i en kanonisk PRD, koblet til konkrete arkitekturkomponenter og stories, og supplert med et register som viser hvilket testbevis hvert krav faktisk har.
+BMAD ble ikke brukt som en ferdig oppskrift før første kode. Jeg begynte utviklingen lokalt før Git/GitHub var fullt etablert, og prototypen var allerede under utvikling da Product Brief, PRD, UX, arkitektur og Epics/Stories ble formalisert. Git-historikken kan derfor ikke dokumentere hele oppstarten. Det ville vært misvisende å påstå at alle planleggingsdokumentene var godkjent før implementeringen startet. BMAD ble derimot et verktøy for å få kontroll på koden og senere endringer. I november ble kravene samlet i én PRD og koblet til arkitektur, stories og konkrete testbevis.
 
 **Fase 2 – utvikling, testing og revisjoner.** Jeg gikk over til mindre oppgaver og tydeligere avgrensninger. KI foreslo kode og tester, mens jeg valgte hvilke endringer som skulle godtas. Git og daterte testlogger dokumenterer iterasjonene. Arbeidet med kildebanken lærte meg å spørre om en kilde faktisk støtter **den konkrete påstanden**, ikke bare om den passer til temaet. Yrke, sektor og kildeprioritering måtte vurderes hver for seg. Se KI-loggen fra 8. november.
 
@@ -90,7 +90,9 @@ Det viktigste gjennombruddet i testingen kom da jeg forsto at en «grønn» KI-t
 
 Golden-banken ble gradvis utvidet, til slutt til 66 caser, hvorav 40 er særlig strenge på yrke, sektor, tariff og kilder. Den første fulle live-runden av de 40 ga 37 OK og tre «bør sjekkes». Gjennomgangen viste tre forskjellige årsaker: en for rigid temafasit, en upresis testheuristikk og én reell kildeprioriteringsfeil. I sistnevnte tilfelle var statsansatteloven omtalt i rådet, men falt ut av det strukturerte kildefeltet. Jeg valgte derfor ulike tiltak: endre fasiten når flere svar var faglig forsvarlige, endre testmetoden når den målte feil, og endre systemlogikken når systemet faktisk hadde en svakhet. En ny live-kjøring 9. november mot gpt-5.6-luna ga 40/40 OK uten kritiske eller tekniske feil.
 
-Dette resultatet må tolkes nøkternt. Det er prosjektets egen fasit, utarbeidet med KI-støtte, ikke en uavhengig juridisk eller arbeidspsykologisk ekspertvurdering. Det beviser heller ikke at alle framtidige svar fra en ikke-deterministisk modell vil være riktige. Det viser at den bestemte modellen besto et dokumentert testsett på et bestemt tidspunkt.
+Dette resultatet må tolkes nøkternt. Fasiten er utviklet i prosjektet med KI-støtte, ikke uavhengig kvalitetssikret av juridisk eller arbeidspsykologisk ekspertise. En live-kjøring viser hvordan modellen svarte på valgte caser på et bestemt tidspunkt – ikke at alle framtidige svar blir riktige.
+
+**Menneskelig testing supplerte KI-testene.** Jeg vurderte selv om svarene var realistiske, konkrete og naturlige å si høyt. Pilotbrukere mente at enkelte råd var for passive eller vage, og at noen samtaleåpninger hørtes robotaktige ut. Jeg tolket dette som et tegn på at sikkerhetsreglene iblant gjorde språket for forsiktig. Vi skilte derfor tydeligere mellom det lederen faktisk kan si, og instruksjoner til lederen. Min egen gjennomgang viste senere at en for kort åpning også kunne bli kald og mekanisk; kravene ble justert for å gi rom for anerkjennelse og naturlig språk uten å bagatellisere alvorlige saker. Se [brukertestfunnene](BRUKERTEST-FUNN-OG-BACKLOG.md). Dette er reelle kvalitative pilotobservasjoner fra et lite utvalg, ikke en representativ effektstudie eller uavhengig faglig ekspertgodkjenning.
 
 Det avgjørende var å skille mellom feil i KI-svaret, feil i systemets kildevalg og feil i testens egen fasit. Jeg ville ikke endre et saklig svar bare for å få en feilaktig test grønn. Da ville kvalitetssikringen blitt en øvelse i å tilfredsstille testen, ikke i å forbedre produktet.
 
@@ -114,7 +116,7 @@ En annen ulempe er at høy implementeringshastighet kan øke scope og teknisk gj
 
 Dette er grunnen til at jeg ser **human in the loop** som mer enn en formell godkjenningsknapp. Jeg må kunne forstå hva som er foreslått, utfordre antakelsene, kontrollere tester og ta ansvar for sluttresultatet. I et soloprosjekt kan dette være krevende fordi samme person også lager kravene og vurderer dem. Jeg ville derfor ønsket mer ekstern faglig og teknisk review ved videre utvikling.
 
-På samme måte gir deterministiske tester viktig, men annen, kunnskap. De kan kontrollere at en kilde ikke lekkes til feil yrke, at personopplysninger avvises før KI-kall, eller at responsen følger et skjema. De kan ikke alene bevise at åpningen er menneskelig, omsorgsfull eller egnet i en virkelig personalsamtale. Der trengs faglig og menneskelig vurdering.
+Deterministiske tester kan kontrollere kildevalg, personvernfilter og responsstruktur, men ikke om rådene oppleves som naturlige eller treffsikre. Derfor kombinerte jeg dem med egen manuell vurdering og tilbakemeldinger fra testbrukere. Metodene gir ulike typer bevis og dekker ikke hverandres begrensninger.
 
 Jeg lærte å skille mellom **testresultat og beviskraft**. En strukturtest er ikke en nettlesertest, en Auth-mock er ikke ekte RLS, og en mock-provider måler ikke KI-kvalitet. Derfor la vi til en sammenhengende Chrome-reise gjennom råd, oppfølging, simulering, historikk og sletting, med blokkering av et fiktivt fullt navn før API-kallet. Første kjøring feilet fordi testen leste historikk før asynkron lagring var ferdig; jeg krevde kontroll mot faktisk lagrede serverdata. Senere ga ekte lokal Supabase Auth/PostgREST sterkere integrasjonsbevis, fortsatt uten å være en produksjonsgodkjenning.
 
@@ -180,7 +182,7 @@ En språkmodell kan gi overbevisende formuleringer selv når premissene er feil.
 
 I sluttfasen gikk jeg fra å kontrollere om funksjonene finnes til å spørre hvordan de feiler. Vi laget blant annet tester som starter den faktiske Express-serveren med lokale testverdier, sender uinnloggede API-kall og kontrollerer at interne repo-filer ikke publiseres. En separat test kjøres mot to syntetiske brukere i en isolert lokal database-etterligning. Disse testene er mer representative for HTTP-flyten enn bare å lete etter en bestemt kodestreng.
 
-Vi simulerte deretter 503-feil, rate limiting (429), ugyldig KI-output og brudd i forbindelsen til en lokal OpenAI-etterligning. Appens API skal da gi kontrollerte, generiske feilkoder uten å videreformidle leverandørens interne detaljer. Det var i denne testserien vi også fant den feilaktige blokkeringen av «Hvordan». Etter rettelsene besto Quality Gate 18. november med **35 automatiske deltester og 0 funn i npm audit** på revisjonsgrenen. Jeg skiller dette fra den tidligere feilende kjøringen på main og fra de historiske live KI-testene.
+Vi simulerte deretter 503-feil, rate limiting (429), ugyldig KI-output og brudd i forbindelsen til en lokal OpenAI-etterligning. Appens API skal da gi kontrollerte, generiske feilkoder uten å videreformidle leverandørens interne detaljer. Det var i denne testserien vi også fant den feilaktige blokkeringen av «Hvordan». Etter rettelsene besto Quality Gate 18. november med **35 automatiske deltester og 0 funn i npm audit** på revisjonsgrenen. Dette er et historisk testbevis. Senere ble også lokal Supabase-/PostgreSQL-testing og offline-distribusjon innlemmet i kontrollkjeden. **Siste kontrollerte `main` før rapportrevisjonen**, [Quality Gate 6. desember](https://github.com/IBE160-2026/G46-nilsen/actions/runs/47665476783) på commit `681d91e`, besto alle fem jobber. Det viser at de definerte tekniske kontrollene besto, ikke at alle KI-råd er faglig korrekte.
 
 KI følger ikke nødvendigvis beste praksis for sikkerhet, feilkontrakter eller universell utforming. Derfor har jeg prøvd å stille eksplisitte krav til blant annet tilganger, validering, kilder og bruk av tastatur. Også testene må valideres: En dårlig test kan gi feil beslutningsgrunnlag selv når den kjører uten tekniske feil.
 
@@ -188,9 +190,9 @@ KI følger ikke nødvendigvis beste praksis for sikkerhet, feilkontrakter eller 
 
 Et siste eksempel på en beslutning jeg tok om å begrense omfanget, er LIVE/tale. Vi har eksperimentert med norsk transkribering, blant annet problemer med «send» som ble «fem» og «hen» som ble «han». Fordi feiltranskribering kan endre innholdet i en sensitiv personalsituasjon, ligger denne funksjonen fremdeles kun på separat pilotgren og pilot-Render. Den er **ikke** en del av den ferdige produksjonsleveransen. FR-23 om mulig direkte tekstinngang er dessuten en annen hypotese enn tale og skal ikke blandes sammen med den.
 
-Den isolerte testen med ekte lokal Supabase Auth/PostgREST og to innloggede brukere er nå gjennomført. **Før ordinær bruk** ville jeg likevel prioritert kontroll av den faktiske skybaserte konfigurasjonen, bredere og uavhengig brukertesting, fysisk mobil- og utskriftstest, ytterligere faglig gjennomgang av KI-råd og kildegrunnlag og vurdering av intern KI for miljøer med strenge sikkerhetskrav. Jeg ville ikke utvidet med flere funksjoner før disse kontrollene var gjennomført.
+En isolert test med ekte lokal Supabase Auth/PostgREST er gjennomført med syntetiske brukere. Mot slutten ble det også implementert grensesnitt for intern KI, lokalt godkjent kildemateriale og en testet offline-installasjonspakke. **Dette er ikke faktisk drift på lukket nett:** Intern modellserver, rettighetsklarert kildepakke og godkjent installasjon i målmiljøet mangler. Før eventuell ordinær bruk trengs driftskontroll, faglig vurdering og sikkerhetsgodkjenning. Se [egen IT-installasjonsveiledning](lukket-nett/README.md) og eksisterende BMAD-dokumenter.
 
-KI-utvikling gjør modulgrenser, sporbare beslutninger og kontroll av dataflyt viktigere. Før nye funksjoner ville jeg prioritert uavhengig kvalitetssikring og faktisk driftskontroll. En intern KI-løsning er ikke implementert.
+Jeg ville prioritert uavhengig kvalitetskontroll, vedlikeholdbarhet og sikker drift framfor nye funksjoner. En viktig lærdom er å dokumentere hva som *ikke* er verifisert.
 
 ## 7. Konklusjon og læring
 
@@ -222,7 +224,7 @@ Jeg er særlig opptatt av at teknologien skal gjøre vanskelige menneskelige sam
 
 - [GitHub-repo](https://github.com/IBE160-2026/G46-nilsen) – se [prosjektstatus](PROSJEKTSTATUS.md) for gjeldende leveransegren og verifiserte tester.
 - [Product Brief](../product-brief.md), [PRD](bmad/PRD.md), [arkitektur](bmad/ARCHITECTURE-BMAD.md) og [Epics/Stories](bmad/EPICS-AND-STORIES-BMAD.md).
-- [KI-logg](ai/AI-LOGG-SAMTALESTOTTE.md), [testplan](ai/AI-TESTPLAN.md) og [testbevis](ai/TESTBEVIS-OG-DEKNING-2026-11-18.md).
+- [KI-logg](ai/AI-LOGG-SAMTALESTOTTE.md), [testplan](ai/AI-TESTPLAN.md), [testbevis](ai/TESTBEVIS-OG-DEKNING-2026-11-18.md) og [menneskelige pilotfunn](BRUKERTEST-FUNN-OG-BACKLOG.md).
 - [Ekte lokal Auth/PostgREST/RLS](ai/SUPABASE-LOCAL-AUTH-E2E-2026-11-20.md), [Chrome-reise](ai/SENSOR-KJERNEFLYT-E2E-2026-11-20.md), [mobil/PDF](ai/MOBIL-PRINT-REFLEKSJON-2026-11-20.md).
 - [Teknisk CSS-/app-/serverrevisjon](TEKNISK-REVISJON-CSS-APP-SERVER-2026-11-18.md).
 
