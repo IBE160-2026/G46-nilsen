@@ -20,6 +20,18 @@
 | Lese studentens refleksjon | [Solo-refleksjonsrapport](REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) | Hovedutkast etter skolens mal |
 | Kontrollere innleveringen | [Dokumentasjonssjekkliste](DOKUMENTASJON-SJEKKLISTE.md) | Utestående formaliteter og endelig SHA-kontroll |
 
+### Tre konkrete KI-styringsforløp – les disse før du vurderer prosesskriteriet
+
+Disse eksemplene peker til **faktiske tester og commits/PR-er**, ikke rekonstruerte ordrette prompts. De viser hvordan studenten stilte krav til KI-assistert utvikling, undersøkte avvik og krevde kontrollerbar korrigering. Den utfyllende redegjørelsen og begrensningene står i [KI-loggens leseguide](ai/AI-LOGG-SAMTALESTOTTE.md#leseguide-for-sensor-fra-instruksjon-til-dokumentert-endring).
+
+| Problem / menneskelig kontroll | Faktisk utviklings- og testspor | Hva sensor kan kontrollere |
+| --- | --- | --- |
+| **Feil KI-providerstatus (18.11):** Med bare OpenRouter aktiv rapporterte appen feil status. Studenten krevde at den reelle HTTP-flyten skulle undersøkes, ikke bare at KI-forslaget skulle godtas. | [Feil- og korrigeringsrapport](ai/REGRESJON-OPENROUTER-2026-11-18.md), [HTTP-test](../tests/test-ai-provider-status-http.cjs), [rød CI](https://github.com/IBE160-2026/G46-nilsen/actions/runs/44339406194) → [grønn CI](https://github.com/IBE160-2026/G46-nilsen/actions/runs/44339569597). | Dokumentert negativ test, avgrenset rettelse og ny grønn kontroll. |
+| **Falsk personvernvarsling for «Begge» (25.11):** Brukeren oppdaget at et alminnelig ord ble behandlet som personnavn. Kravet var å redusere feilvarsling uten å svekke reell personvernbeskyttelse. | [Merget PR #16](https://github.com/IBE160-2026/G46-nilsen/pull/16), [personverntester](../tests/test-privacy.js), [grønn `main`-kjøring](https://github.com/IBE160-2026/G46-nilsen/actions/runs/45662862335). | Produktobservasjon → testbar feil → målrettet kodeendring, uten å fjerne personvernkontrollen. |
+| **CSS-gjeld og regresjonsrisiko (30.11):** Studenten krevde opprydding i overstyringer, men uten tap av fungerende design. Store automatisk foreslåtte ombygginger ble ikke akseptert uten nettleserbasert kontroll. | [Merget PR #38](https://github.com/IBE160-2026/G46-nilsen/pull/38), [CSS-revisjon](CSS-REVISJON-2026-11-18.md), [Chrome-regresjonstest](../tests/test-css-browser-regression.cjs) og [nyeste kontrollerte `main`](https://github.com/IBE160-2026/G46-nilsen/actions/runs/47669903888). | Begrunnet reduksjon av 189 unødvendige `!important` ved den konkrete revisjonen; testet før/etter-visning. Gjenværende CSS-gjeld er fortsatt dokumentert. |
+
+**Metodegrense:** Git- og CI-spor dokumenterer arbeid og tekniske resultater, ikke alle opprinnelige instruksjoner ordrett. BMAD ble formalisert etter at prototypen startet, noe [implementeringsplanen](bmad/IMPLEMENTATION-PLAN-BMAD.md) og [refleksjonsrapporten](REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) forklarer. Menneskelig kvalitativ evaluering av KI-svar er dokumentert i [pilotfunnene](BRUKERTEST-FUNN-OG-BACKLOG.md), men utgjør ikke en uavhengig juridisk ekspertvalidering.
+
 For å skille hoveddokumenter fra tidligere utkast og daterte revisjoner, se [dokumentkartet](DOKUMENTKART.md).
 
 ## 2. Hvor ligger hva?
