@@ -1,6 +1,6 @@
 # Dokumentasjonsguide – Samtalestøtte
 
-> **Egen installasjonsveiledning for lukket nett:** [IT-README](lukket-nett/README.md), med [BMAD-sporbarhet](bmad/LUKKET-NETT-OVERLEVERING-2026-12-06.md). Denne er separat fra sensorens [hoved-README](../README.md).
+> **Egen installasjonsveiledning for lukket nett:** [IT-README](lukket-nett/README.md), med status i [eksisterende BMAD-arkitektur](bmad/ARCHITECTURE-BMAD.md). Denne er separat fra sensorens [hoved-README](../README.md).
 
 > **Start her dersom du er sensor, utvikler eller vil kontrollere prosjektets påstander.** Denne siden er en navigasjonsguide, ikke et nytt statusdokument. Den gjeldende tekniske statusen står i [PROSJEKTSTATUS](PROSJEKTSTATUS.md). Daterte revisjoner er historiske bevis, ikke nødvendigvis nåsituasjonen.
 
