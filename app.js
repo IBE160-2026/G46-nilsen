@@ -2995,6 +2995,34 @@ function getConversationTurns(){
     })
     .filter(turn => turn.text);
 }
+function showConversationSaveError(authExpired = false) {
+  let notice = document.querySelector('#conversation-save-error');
+  if (!notice) {
+    notice = document.createElement('div');
+    notice.id = 'conversation-save-error';
+    notice.setAttribute('role', 'alert');
+    notice.style.cssText = 'margin:12px 0;padding:12px;border:1px solid currentColor;border-radius:8px;';
+    const message = document.createElement('span');
+    message.className = 'conversation-save-error-message';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = 'Prøv å lagre igjen';
+    retry.style.marginLeft = '12px';
+    retry.addEventListener('click', () => { void saveCurrentConversation(); });
+    notice.append(message, retry);
+    const anchor = document.querySelector('#prototype-result:not([hidden])')
+      || document.querySelector('#conversation-thread:not([hidden])')
+      || document.querySelector('#simulation-view:not([hidden])')
+      || document.querySelector('#situation');
+    (anchor?.parentElement || document.body).appendChild(notice);
+  }
+  notice.querySelector('.conversation-save-error-message').textContent = authExpired
+    ? 'Samtalen ble ikke lagret. Innloggingen er utløpt. Logg inn på nytt, og ta vare på teksten før du forlater siden.'
+    : 'Samtalen ble ikke lagret. Ta vare på teksten før du forlater siden.';
+  const retry = notice.querySelector('button');
+  if (retry) retry.hidden = authExpired;
+  notice.hidden = false;
+}
 async function saveCurrentConversation(){
   const directSimulation = simulationSource === 'direct' && simulationDirectSituation && simulationTurns.length;
   if(!currentUser || document.querySelector('#temporary-chat')?.checked || document.querySelector('#simulation-temporary')?.checked || (!lastAiGuidance && !directSimulation)) return;
@@ -3003,8 +3031,14 @@ async function saveCurrentConversation(){
     const r=await fetch('/api/history',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       id:currentConversationId,title:(directSimulation ? `Samtaleøvelse: ${situation.slice(0,55)}` : (currentSubtopic||currentTopic?.title||situation.slice(0,70))),topic:directSimulation?'Samtaleøvelse':(currentTopic?.title||''),subtopic:directSimulation?'Direkte øvelse':(currentSubtopic||''),situation,analysis:directSimulation?null:lastAiAnalysis,guidance:directSimulation?null:lastAiGuidance,conversation:directSimulation?[]:getConversationTurns(),simulation:{fidelity:simulationFidelity,mode:simulationMode,style:simulationStyle,turns:simulationTurns,feedback:simulationFeedback}
     })});
-    if(r.ok){ const p=await r.json(); currentConversationId=p.item?.id||currentConversationId; conversationDirty=false; }
-  }catch(_){}
+    if(!r.ok){ showConversationSaveError(r.status === 401 || r.status === 403); return; }
+    const p=await r.json();
+    if(!p?.item?.id){ showConversationSaveError(); return; }
+    currentConversationId=p.item.id;
+    conversationDirty=false;
+    const notice=document.querySelector('#conversation-save-error');
+    if(notice) notice.hidden=true;
+  }catch(_){ showConversationSaveError(); }
 }
 async function openHistory() {
   setBreadcrumb('Historikk');
