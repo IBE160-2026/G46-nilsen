@@ -3006,13 +3006,36 @@ async function saveCurrentConversation(){
     if(r.ok){ const p=await r.json(); currentConversationId=p.item?.id||currentConversationId; conversationDirty=false; }
   }catch(_){}
 }
-async function openHistory(){
-  setBreadcrumb('Historikk'); showView('history');
-  const loggedOut=document.querySelector('#history-logged-out'), loggedIn=document.querySelector('#history-logged-in');
-  if(!currentUser){ loggedOut.hidden=false; loggedIn.hidden=true; return; }
-  loggedOut.hidden=true; loggedIn.hidden=false;
-  const list=document.querySelector('#history-list'); list.innerHTML='<div class="history-empty">Henter historikk …</div>';
-  try{ const r=await fetch('/api/history',{credentials:'include',cache:'no-store'}); const p=await r.json(); renderHistory(p.items||[]); }catch(_){ list.innerHTML='<div class="history-empty">Kunne ikke hente historikken.</div>'; }
+async function openHistory() {
+  setBreadcrumb('Historikk');
+  showView('history');
+  const loggedOut = document.querySelector('#history-logged-out');
+  const loggedIn = document.querySelector('#history-logged-in');
+  if (!currentUser) {
+    loggedOut.hidden = false;
+    loggedIn.hidden = true;
+    return;
+  }
+
+  loggedOut.hidden = true;
+  loggedIn.hidden = false;
+  const list = document.querySelector('#history-list');
+  const count = document.querySelector('#history-count');
+  if (count) count.textContent = '';
+  list.innerHTML = '<div class="history-empty" role="status">Henter historikk …</div>';
+  try {
+    const response = await fetch('/api/history', { credentials:'include', cache:'no-store' });
+    if (response.status === 401 || response.status === 403) {
+      list.innerHTML = '<div class="history-empty" role="alert">Innloggingen er utløpt. Logg inn på nytt for å se historikken.</div>';
+      return;
+    }
+    if (!response.ok) throw new Error('HISTORY_FETCH_FAILED');
+    const payload = await response.json();
+    if (!Array.isArray(payload?.items)) throw new Error('INVALID_HISTORY_RESPONSE');
+    renderHistory(payload.items);
+  } catch (_) {
+    list.innerHTML = '<div class="history-empty" role="alert">Kunne ikke hente historikken. Prøv igjen.</div>';
+  }
 }
 function renderHistory(items){
   const list=document.querySelector('#history-list'); document.querySelector('#history-count').textContent=`${items.length} lagrede samtaler`;
