@@ -30,7 +30,7 @@ npm run audit:submission
 Kopier `.env.example` til `.env`, fyll inn egen gyldig tjenestekonfigurasjon og kjør `npm start`. Denne varianten kan kreve tilgang til eksterne tjenester. Ikke legg nøkler i Git.
 
 ## Lukket nett – planlagt drift
-Intern KI-/databaseintegrasjon og lovlig speiling av fagkilder er under klargjøring, **ikke en ferdig, godkjent offline-produksjonsløsning**. Se [teknisk klargjøring og status](docs/LUKKET-NETT-KLARGJORING.md), [sluttkontroll 06.12.2026](docs/SLUTTKONTROLL-LUKKET-NETT-2026-12-06.md), [IT-overlevering](docs/IT-OVERLEVERING-LUKKET-NETT.md), [offline-installasjonspakke](docs/OFFLINE-INSTALLASJONSPAKKE.md) og [GO/NO-GO-sjekklisten](docs/LUKKET-NETT-AKSEPTANSE.md). Inventar over alle 167 registerkilder: `npm run sources:inventory`. Nedlasting krever separat dokumentert bruksrett per kilde; kopi-arkivet lagres ikke i GitHub.
+Intern KI-/databaseintegrasjon og lovlig speiling av fagkilder er under klargjøring, **ikke en ferdig, godkjent offline-produksjonsløsning**. Se [teknisk klargjøring og status](docs/LUKKET-NETT-KLARGJORING.md), [IT-overlevering](docs/IT-OVERLEVERING-LUKKET-NETT.md), [offline-installasjonspakke](docs/OFFLINE-INSTALLASJONSPAKKE.md) og [GO/NO-GO-sjekklisten](docs/LUKKET-NETT-AKSEPTANSE.md). Inventar over alle 167 registerkilder: `npm run sources:inventory`. Nedlasting krever separat dokumentert bruksrett per kilde; kopi-arkivet lagres ikke i GitHub.
 
 ## Dokumentasjon
 
