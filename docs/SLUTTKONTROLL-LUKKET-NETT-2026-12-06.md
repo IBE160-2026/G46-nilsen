@@ -9,7 +9,7 @@
 
 - **Egen inngang for IT:** [`docs/lukket-nett/README.md`](lukket-nett/README.md) inneholder den trinnvise installasjons-, kilde- og akseptanseprosedyren.
 - **Sensorens `README.md` i rot** forblir helt uendret av sluttføringen av lukket-nett-dokumentasjonen.
-- **BMAD:** [beslutning og kravsporing](bmad/LUKKET-NETT-OVERLEVERING-2026-12-06.md) er knyttet til PRD, Architecture, Epics og Implementation Plan. Daterte formuleringer i eldre dokumenter er historisk kontekst.
+- **BMAD:** Hva som er implementert og hva som gjenstår står direkte i eksisterende [PRD](bmad/PRD.md), [Architecture](bmad/ARCHITECTURE-BMAD.md), [Epics](bmad/EPICS-AND-STORIES-BMAD.md) og [Implementation Plan](bmad/IMPLEMENTATION-PLAN-BMAD.md). Ingen separat BMAD for lukket nett. Daterte eldre seksjoner er historisk kontekst.
 - **Avslutningsgrense:** Teknisk klargjøring og overleveringsdokumentasjon ferdigstilles; produksjonsinstallasjon, godkjente kilder og faktisk air-gap-akseptanse er uttrykkelig utenfor den dokumenterte utviklingsleveransen.
 
 ## 1. Ferdig i denne leveransen
