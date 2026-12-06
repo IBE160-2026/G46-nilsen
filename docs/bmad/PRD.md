@@ -1,5 +1,7 @@
 # Product Requirements Document – Samtalestøtte
 
+> **Lukket nett – sluttavklaring 06.12.2026:** Det implementerte offline-/intern-KI-grunnlaget og den gjenværende driftsakseptansen er sporet i [BMAD-beslutningen](LUKKET-NETT-OVERLEVERING-2026-12-06.md). Installasjonsinstruksjoner ligger i [egen IT-README](../lukket-nett/README.md), ikke i sensorens hoved-README.
+
 > **Dokumentrolle:** Kravgrunnlag med 36 identifiserte krav; dette er ikke en attest på at alle 36 er fullt akseptert. Daterte status- og versjonsopplysninger nedenfor er historiske. For siste verifiserte commit og publisering, se [prosjektstatus](../PROSJEKTSTATUS.md). For testgrunnlag og begrensninger, se [testbevisoversikten](../TESTBEVIS-OVERSIKT.md).
 
 
