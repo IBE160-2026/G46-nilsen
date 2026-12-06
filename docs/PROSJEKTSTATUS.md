@@ -1,6 +1,14 @@
 # Samtalestøtte – prosjektstatus
 
-**Statuskontroll 30.11.2026 (GitHub-kode, ikke produksjonsgodkjenning).** Denne siden viser kontrollgrunnlag og uavklarte punkter, ikke en løpende liste over tidligere commits. Se [README](../README.md) for oppstart og [dokumentasjonsguiden](OVERSIKT.md) for øvrige dokumenter.
+**Statuskontroll 06.12.2026 (GitHub-innleveringsgrunnlag, ikke produksjonsgodkjenning).** Denne siden skiller siste kontrollerte innleveringskandidat fra eldre, daterte utviklingsbevis. Se [README](../README.md) for nøkkelfri oppstart og [dokumentasjonsguiden](OVERSIKT.md) for dokumentenes roller. For senere commits skal siste resultat kontrolleres direkte i [GitHub Actions på `main`](https://github.com/IBE160-2026/G46-nilsen/actions/workflows/quality-gate.yml), ikke utledes fra denne teksten.
+
+## Sist kontrollert innleveringsversjon – 06.12.2026
+
+- **Kontrollert `main`-commit før denne dokumentasjonsjusteringen:** `0efc557bc85dba83091c26490fbe0a4b99faead1`; [Quality Gate #47669903888](https://github.com/IBE160-2026/G46-nilsen/actions/runs/47669903888) er **completed/success, 5/5 jobber**. Jobbene omfatter nøkkelfri ren installasjon og faktisk demooppstart, deterministisk nettleser-/API-kontroll, lokal Auth/PostgREST/RLS, PostgreSQL og offline-bundle. Dette er **tekniske tester**, ikke kvalitetsgaranti for levende KI eller Canvas-godkjenning.
+- **Sensorstien:** [README](../README.md) starter sensordemo uten nøkler; [dokumentasjonsguiden](OVERSIKT.md) gir de viktigste krav-, prosess- og testsporene. Tre kontrollerbare KI-styringsforløp er samlet i guiden med konkrete PR-, kode- og CI-lenker. De opprinnelige utviklingsbevisene er bevart.
+- **Refleksjonsrapporten:** [Maltilpasset soloutkast](REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) har omtrent 4 776 mellomromsdelte ord og alle hoveddeler i skolemalen. Den står fortsatt korrekt som **arbeidsutkast**, fordi studenten selv må gjennomlese/godkjenne og legge personlige opplysninger i selve innleveringsfilen – aldri offentlig i Git.
+- **Fortsatt ikke attestert:** eksakt Canvas-frist/format, studentens personlige godkjenning og innleveringshandling, samt hvorvidt publisert Render-pilot matcher `main`. Faktisk lukket-nett-installasjon er framtidig virksomhetsarbeid og ikke en del av studentens kjørbare sensorleveranse.
+- **Kildehierarki:** Dette avsnittet har forrang for eldre statusavsnitt på denne siden. Det endelige innleveringsgrunnlaget er likevel den **faktiske commiten ved fristen** og dens Quality Gate – ikke en datert statuspåstand.
 
 ## Sluttkontroll 06.12.2026
 
