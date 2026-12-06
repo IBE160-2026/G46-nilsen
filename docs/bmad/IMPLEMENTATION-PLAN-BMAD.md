@@ -1,5 +1,7 @@
 # Implementation Plan – Samtalestøtte
 
+> **Lukket nett – sluttavklaring 06.12.2026:** Det implementerte offline-/intern-KI-grunnlaget og den gjenværende driftsakseptansen er sporet i [BMAD-beslutningen](LUKKET-NETT-OVERLEVERING-2026-12-06.md). Installasjonsinstruksjoner ligger i [egen IT-README](../lukket-nett/README.md), ikke i sensorens hoved-README.
+
 > **Dokumentrolle:** Historisk implementeringsplan og prosesspor, ikke en liste over gjenstående oppgaver eller bevis for at alle foreslåtte deler er ferdige. Les faser og versjoner med tilhørende datoer. For gjeldende status og sluttoppgaver, se [prosjektstatus](../PROSJEKTSTATUS.md) og [sluttkontrollen](../DOKUMENTASJON-SJEKKLISTE.md).
 
 
