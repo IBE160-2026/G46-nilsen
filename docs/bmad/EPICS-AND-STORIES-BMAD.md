@@ -1,6 +1,6 @@
 # Epics & User Stories – Samtalestøtte
 
-> **Lukket nett – sluttavklaring 06.12.2026:** Det implementerte offline-/intern-KI-grunnlaget og den gjenværende driftsakseptansen er sporet i [BMAD-beslutningen](LUKKET-NETT-OVERLEVERING-2026-12-06.md). Installasjonsinstruksjoner ligger i [egen IT-README](../lukket-nett/README.md), ikke i sensorens hoved-README.
+> **Epic 23 – status 06.12.2026:** Teknisk støtte for intern KI, lokal kildeindeks, offline-artefakt og installasjonsinstruksjoner er implementert og testet med syntetiske tjenester. Story om faktisk utrulling er **åpen**: IT må etablere og teste intern modell, Auth/PostgREST/PostgreSQL og lukket nett; fagansvarlige må godkjenne kildetekstene; systemeier må godkjenne driften. Installasjonstrinn står i [egen IT-README](../lukket-nett/README.md); sensorens hoved-README endres ikke.
 
 > **Statuskontroll 25.11.2026:** User stories fra tidligere datoer beholdes med opprinnelig status; PR #16 og #17 er feilrettinger, ikke ny epics-plan. «Implementert» er ikke det samme som uavhengig faglig kvalitetssikret. Gjeldende kode/Render: `61d282dc`, [Quality Gate](https://github.com/IBE160-2026/G46-nilsen/actions/runs/45662862335) = grønn, Render = `live` før denne dokumentasjonsrevisjonen. Se [prosjektstatus](../PROSJEKTSTATUS.md) og [revisjonsrapport](../DOKUMENTASJONSREVISJON-2026-11-25.md).
 
