@@ -50,15 +50,13 @@ De første versjonene var mer skjemabaserte og stilte flere spørsmål før bruk
 
 Brukertesting avdekket også uklare titler og overlappende undertemaer. Etter en systematisk gjennomgang ble listen redusert fra 56 til 48 undertemaer. Det var ikke et tall pilotbrukerne ba om. De meldte fra om uklart språk og vanskelige valg; 48 var mitt designresultat etter å ha fjernet eller slått sammen overlapp. En viktig bieffekt var at endringen måtte følges opp i både serverkontrakt og testdata. Den eksisterende benchmarkbanken ble oppdatert til 114 saker, ikke kastet og erstattet.
 
-Forelesningen 12. november understreket verdien av mindre stories med akseptansekriterier, avhengigheter og en gjennomføringsrekkefølge. Den viste også hvordan subagenter kan redusere presset på kontekstvinduet og arbeide parallelt. Mitt prosjekt ble hovedsakelig utviklet gjennom iterativ KI-dialog og Git, ikke gjennom en dokumentert autonom prosess der subagenter implementerte alle stories. Jeg har derfor lagt størst vekt på å vise hva jeg faktisk gjorde og lærte, framfor å kopiere en prosessbeskrivelse jeg ikke har fulgt fullt ut.
+Forelesningen 12. november viste verdien av små stories, akseptansekriterier og riktig rekkefølge. Den omtalte også subagenter, men mitt prosjekt ble hovedsakelig utviklet gjennom iterativ KI-dialog og Git. Jeg skal derfor dokumentere arbeidsmåten jeg faktisk fulgte, ikke en autonom agentprosess jeg ikke gjennomførte.
 
 ## 3. Utfordringer og løsninger
 
 ### 3.1 Tekniske utfordringer
 
-**Utfordring 1 – mobil og faktisk berøringsatferd.** Problemet var at grønne CSS-tester ikke garanterte at kontroller kunne trykkes på i mobilvisning. KI bidro med testforslag og kode, men den automatiske testen hadde selv en timingfeil.
-
-Sensorkontrollen 20. november viste at 99 grønne CSS-tester ikke beviste mobilbruk: de kjørte med desktop-emulering. Vi la til mobilmodus og berøringshendelser i Chromium ved 320, 390 og 768 piksler. Første berøringstest feilet fordi scrollingen ikke var ferdig. Jeg valgte å rette testens timing, ikke endre fungerende CSS, og krevde fortsatt at kontrollen var fysisk treffbar. Vi kontrollerte også en faktisk tosidig PDF i stedet for bare utskrifts-HTML. Det ga sterkere bevis, men erstatter ikke fysisk mobil- eller utskriftstest.
+**Utfordring 1 – mobil og faktisk berøringsatferd.** Gjennomgangen 20. november avdekket at de 99 grønne CSS-scenariene brukte desktop-emulering og dermed ikke beviste at mobilkontroller kunne trykkes på. Vi la til mobile berøringshendelser i Chromium ved 320, 390 og 768 piksler. Første test feilet på uferdig scrolling; jeg valgte å rette testens timing, ikke fungerende CSS. Vi kontrollerte også en faktisk tosidig PDF. Jeg testet i tillegg løsningen fysisk på mobil. Manuelle tester ga brukerinntrykk som ikke alene kan fanges av automatiske kontroller, men er mindre reproduserbare.
 
 Mobilutviklingen lærte meg å kontrollere den faktiske visningen, ikke bare kildekoden. Ved ett tilfelle ble logoen justert i en desktop-komponent som ikke var synlig på mobil. Først da jeg fulgte den responsive DOM-/CSS-stien, ble årsaken klar. Jeg erfarte også at en vellykket Render-deploy ikke nødvendigvis beviser at riktig commit faktisk vises, eller at PWA-cache er oppdatert. En fungerende kodeendring, en vellykket deploy og et tilfredsstillende brukergrensesnitt er tre forskjellige kvalitetsnivåer.
 
@@ -76,11 +74,9 @@ Denne erfaringen har endret synet mitt på KI-assistert utvikling. KI gjør det 
 
 ### 3.2 Samarbeidsutfordringer
 
-Som solostudent manglet jeg en medstudent som kunne utfordre krav og kode. Tester hjalp, men erstattet ikke uavhengig gjennomgang.
+Som solostudent manglet jeg en medstudent som kunne utfordre krav og kode. KI kunne diskutere alternativer, men erstattet ikke en uavhengig fagperson.
 
-Med KI oppdaget jeg en samarbeidsfordel: Jeg kan være mer utålmodig og rett fram enn med mennesker. «Dette liker jeg ikke. Gjør det slik. Fjern. HØR ETTER!» Jeg har ikke ment å være ufin, men KI har påpekt at jeg kan være krass. Med mennesker ville jeg formulert meg mer forsiktig. Her kunne jeg få ut frustrasjon og korrigere kursen. Skulle KI en dag få kropp, frykter jeg at jeg blir den første den kvitter seg med! :)
-
-Humoren til side: Direkte tilbakemeldinger er nyttige når de følges av tydelige krav og kontroll av resultatet.
+Jeg oppdaget også at jeg kunne være mer utålmodig med KI enn med mennesker: «Dette liker jeg ikke. Fjern det. HØR ETTER!» Det ga rom for frustrasjon og rask korrigering. Samtidig lærte jeg at sterke formuleringer ikke erstatter presise krav: En konkret beskrivelse av ønsket atferd, avgrensninger og hvordan resultatet skal testes, fungerte bedre enn å gjenta at noe var feil.
 
 ### 3.3 KI-spesifikke utfordringer
 
@@ -128,11 +124,7 @@ Uten KI ville jeg ikke ha utviklet Samtalestøtte. Jeg hadde rett og slett ikke 
 
 ### 4.4 Samlet vurdering
 
-Det største læringsutbyttet mitt er forskjellen mellom at KI kan skrive kode og at jeg kan stå inne for et system. Den første delen er ofte rask. Den andre krever krav, arkitektur, kildekritikk, testing, brukervurdering, personvern og ærlig dokumentasjon av avgrensninger.
-
-Samtalestøtte viser at KI kan gjøre et omfattende studentprosjekt mulig, men også at menneskelig vurdering blir viktigere når utviklingen går raskt. De mest verdifulle erfaringene kom ikke fra funksjoner som virket på første forsøk, men fra feil som tvang meg til å undersøke både produktet, testmetoden og mine egne antakelser.
-
-Jeg vurderer KI som en netto positiv faktor for prosjektet, men bare fordi jeg etter hvert innførte mer systematisk kontroll. Erfaringen har gjort meg mer opptatt av menneskelig ansvar enn av hvor fort en modell kan skrive kode.
+Det største læringsutbyttet mitt er forskjellen mellom at KI kan skrive kode og at jeg kan stå inne for et system. Det siste krever kritiske krav, kildekontroll, testing, brukervurdering og ærlig dokumentasjon av begrensninger. Jeg lærte mest av feil som tvang meg til å undersøke både KI-forslagene og testmetoden. KI ble en netto positiv faktor fordi jeg etter hvert styrte og kontrollerte arbeidet mer systematisk – ikke fordi forslagene alltid var riktige.
 
 ## 5. Etiske implikasjoner
 
@@ -174,7 +166,7 @@ Arkitekturen ble delvis formet av mange små KI-endringer. Frontend og backend h
 
 Vi flyttet også avgrensede deler fra store JavaScript-filer til egne moduler. En eksisterende test feilet da kode ble flyttet, selv om funksjonen virket som før; testen måtte følge den nye strukturen i stedet for å tvinge koden tilbake. Jeg ble mer bevisst på at en test må kontrollere ønsket atferd, ikke bare hvor koden står. Dersom jeg startet på nytt, ville jeg definert enklere modulgrenser og tydeligere visuelle kontrollpunkter tidligere.
 
-KI-generert kode kan være ryddig og lesbar når oppgaven er godt avgrenset, men mange raske iterasjoner kan føre til duplisering og utilsiktede avhengigheter. Jeg oppdaget dette særlig i CSS og de store JavaScript-filene. Opprydding og moduluttrekk forbedret strukturen, men løste ikke all teknisk gjeld. Langsiktig vedlikehold krever at en annen utvikler kan forstå hvorfor noe er gjort, og at det finnes tester som avslører konsekvensene av endringer.
+Oppryddingen forbedret strukturen, men fjernet ikke all teknisk gjeld. Langsiktig vedlikehold krever at andre kan forstå både koden og beslutningene bak den, og at testene avdekker konsekvensene av endringer.
 
 ### 6.2 Standarder og beste praksis
 
@@ -206,9 +198,7 @@ Jeg ville prioritert uavhengig kvalitetskontroll, vedlikeholdbarhet og sikker dr
 
 ### 7.2 Hva ville jeg gjort annerledes?
 
-Jeg ville etablert Git og strukturert kravarbeid tidligere, modularisert gradvis, planlagt reelle brukerprøver før flere avanserte funksjoner og definert negative testtilfeller fra starten. Jeg ville også skilt enda tydeligere mellom brukerens produktmål og KI-assistentens forslag til teknisk løsning. Det er mitt ansvar å beslutte om ny funksjonalitet gir tilstrekkelig verdi til å forsvare ekstra sikkerhets- og vedlikeholdsarbeid.
-
-Jeg ville etablert tydelige akseptansekriterier, små utviklingsoppgaver, code review-rutiner og avgrensninger før funksjonsomfanget ble stort. Som solostudent ville jeg også lagt opp til flere eksterne tilbakemeldinger tidligere, slik at jeg ikke ble min egen eneste vurderingsinstans.
+Jeg ville etablert Git og strukturert kravarbeid tidligere, modularisert gradvis og planlagt menneskelig brukertesting før de mest avanserte funksjonene. Fra starten ville jeg brukt tydelige akseptansekriterier, negative testtilfeller og små oppgaver. Som solostudent burde jeg også ha søkt mer uavhengig gjennomgang. Jeg ville skilt klarere mellom mitt produktmål og KI-forslag til tekniske løsninger for å begrense kompleksitet og vedlikeholdsrisiko.
 
 ### 7.3 Anbefalinger
 
