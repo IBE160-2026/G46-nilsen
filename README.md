@@ -41,7 +41,7 @@ npm run demo
 
 For å teste ekte KI-svar, registrering, innlogging og lagring av samtaler trenger sensor egne tjenestenøkler og en konfigurert Supabase-database.
 
-1. Opprett et Supabase-prosjekt og klargjør databasen med [grunnoppsettet](database/SUPABASE-SETUP.sql) og de relevante SQL-filene i [database/migrations](database/migrations). Kjør migreringer i riktig rekkefølge i en separat testdatabase.
+1. Opprett et nytt Supabase-prosjekt. Kjør [grunnoppsettet](database/SUPABASE-SETUP.sql) i SQL Editor, deretter migreringene i [database/migrations](database/migrations) i denne rekkefølgen: `V20`, `V20-1`, `V20-2`, `V20-3`, `V20-4`, `V20-5`, `V20-6`, `V20-7` og `V20-8`. Bruk sensorens egen database, ikke den publiserte databasen.
 2. Kopier `.env.example` til `.env`. Fyll inn `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` og `SUPABASE_SECRET_KEY` fra sensorens eget prosjekt. Legg også inn `OPENAI_API_KEY` eller `OPENROUTER_API_KEY` for ekte KI-svar. Kontroller at `APP_BASE_URL=http://localhost:3000` og `PORT=3000`.
 3. Start den ordinære serveren:
 
