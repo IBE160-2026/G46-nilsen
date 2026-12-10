@@ -53,8 +53,8 @@ npm start
 
 Ikke legg API-nøkler eller innholdet i `.env` i Git. Ekte KI-kall kan medføre kostnader. De publiserte invitasjonslenkene ovenfor gjelder den publiserte betaversjonen, ikke sensorens egen lokale database.
 
-## Dokumentasjon
+## Dokumentasjon og kontroll
 
-[Dokumentasjonsguide for sensor](docs/OVERSIKT.md) viser vei til produktkrav (PRD), arkitektur, KI-logg, testbeskrivelser, testresultater og øvrig prosjektdokumentasjon. [Prosjektstatus](docs/PROSJEKTSTATUS.md) samler status og avgrensninger.
+Sensor kan kontrollere kode og tester med `npm test` og `npm run audit:submission`. Testene er dokumentert i [lokal Supabase-integrasjon](docs/ai/SUPABASE-LOCAL-AUTH-E2E-2026-11-20.md) og [mobil- og utskriftskontroll](docs/ai/MOBIL-PRINT-REFLEKSJON-2026-11-20.md). Se [dokumentasjonsguiden](docs/OVERSIKT.md) for PRD, arkitektur og KI-logg, [prosjektstatus](docs/PROSJEKTSTATUS.md) for status, [dokumentasjonssjekklisten](docs/DOKUMENTASJON-SJEKKLISTE.md) for innleveringskontroll og [refleksjonsutkastet](docs/REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) for rapportarbeidet.
 
 **Merk:** Dette er en studentprototype. KI-genererte råd skal vurderes kritisk og erstatter ikke lederens egne faglige vurderinger.
