@@ -1,44 +1,39 @@
 # Samtalestøtte
 
-KI-basert webapplikasjon for å hjelpe ledere med å forberede, øve på og følge opp krevende medarbeidersamtaler. Utviklet i IBE160 Programmering med KI ved Høgskolen i Molde.
+Samtalestøtte er en KI-basert webapplikasjon som hjelper ledere å forberede, øve på og følge opp krevende medarbeidersamtaler. Utviklet i emnet IBE160 Programmering med KI ved Høgskolen i Molde.
 
-## Kjør sensordemo uten nøkler
+## Prøv applikasjonen
 
-**Krav:** Git, Node.js 22–26 og npm. Ingen konto, database eller API-nøkkel er nødvendig. Demoen bruker fiktive KI-svar.
+[Åpne Samtalestøtte](https://g46-nilsen-samtalestotte.onrender.com/).
+
+Applikasjonen er en nettbasert løsning og kan brukes uten å installeres. For å opprette en konto i den publiserte betaversjonen kreves invitasjon. Følgende registreringslenker er satt av til sensorene:
+
+- [Invitasjonslenke 1](https://g46-nilsen-samtalestotte.onrender.com/?invite=Y9U0t2YNK1iqLTEFw8oVMEPT)
+- [Invitasjonslenke 2](https://g46-nilsen-samtalestotte.onrender.com/?invite=cFHerwlPxSTsqGGP3QgK4cnL)
+
+Invitasjonene er beregnet på registrering av hver sin konto og kan bli ugyldige etter bruk eller utløp. Fordi dette er et offentlig GitHub-repo, er lenkene også offentlig synlige. Den publiserte tjenesten er avhengig av at eksterne tjenester er tilgjengelige. En lokal demo uten slike avhengigheter er beskrevet nedenfor.
+
+### Installer som mobilapp (valgfritt)
+
+Åpne nettsiden på mobilen og velg **Innstillinger → Installer Samtalestøtte**. På mobil finner du **Innstillinger** nederst i menyen. Følg installasjonsveiledningen som vises i appen. På iPhone brukes **Del → Legg til på Hjem-skjerm** i Safari. På Android kan du velge **Installer app** i nettleseren, eller installasjonsvalget i Samsung Internet. Appen åpnes da som et eget appvindu. Den kan fortsatt brukes direkte i nettleseren.
+
+## Kjør lokalt uten konto eller API-nøkler
+
+Du trenger Git, Node.js 22–26 og npm. Demoen bruker fiktive KI-svar og krever verken API-nøkler, Supabase eller en eksisterende brukerkonto.
 
 ```bash
 git clone https://github.com/IBE160-2026/G46-nilsen.git
 cd G46-nilsen
-git switch main
 npm ci
 npm run demo
 ```
 
-Åpne **http://localhost:3000**. Prøv denne brukerreisen: velg tema → beskriv situasjonen → få råd → still oppfølgingsspørsmål → prøv samtaleøvelse → åpne historikk → skriv ut. Stopp serveren med `Ctrl+C`.
+Åpne **http://localhost:3000**. Avslutt med `Ctrl+C`.
 
-## Kjør tester
-
-```bash
-npm test
-npm run audit:submission
-```
-
-`audit:submission` kontrollerer teknisk sporbarhet, **ikke** Canvas-godkjenning eller faglig kvalitet på ekte KI-svar. Sensordemoen tester brukergrensesnittet med fiktive svar, ikke en live KI-modell.
-
-## Kjør med eksterne tjenester (valgfritt)
-
-Kopier `.env.example` til `.env`, fyll inn egen gyldig tjenestekonfigurasjon og kjør `npm start`. Denne varianten kan kreve tilgang til eksterne tjenester. Ikke legg nøkler i Git.
-
-## Lukket nett – planlagt drift
-Intern KI-/databaseintegrasjon og lovlig speiling av fagkilder er under klargjøring, **ikke en ferdig, godkjent offline-produksjonsløsning**. Se [teknisk klargjøring og status](docs/LUKKET-NETT-KLARGJORING.md), [IT-overlevering](docs/IT-OVERLEVERING-LUKKET-NETT.md), [offline-installasjonspakke](docs/OFFLINE-INSTALLASJONSPAKKE.md) og [GO/NO-GO-sjekklisten](docs/LUKKET-NETT-AKSEPTANSE.md). Inventar over alle 167 registerkilder: `npm run sources:inventory`. Nedlasting krever separat dokumentert bruksrett per kilde; kopi-arkivet lagres ikke i GitHub.
+For å kjøre løsningen med egne eksterne tjenester kopierer du `.env.example` til `.env`, legger inn nødvendige verdier og kjører `npm start`. Avhengig av funksjonene som skal brukes, trengs en gyldig `OPENAI_API_KEY` eller `OPENROUTER_API_KEY`, og Supabase-konfigurasjon via `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` og `SUPABASE_SECRET_KEY`. Ikke legg hemmelige nøkler i Git.
 
 ## Dokumentasjon
 
-- [Dokumentasjonsguide for sensor](docs/OVERSIKT.md) – hvor du finner krav, arkitektur, prosess og faggrunnlag.
-- [Produktkrav (PRD)](docs/bmad/PRD.md) · [Arkitektur](docs/bmad/ARCHITECTURE-BMAD.md)
-- [KI-logg](docs/ai/AI-LOGG-SAMTALESTOTTE.md) · [Testplan](docs/ai/AI-TESTPLAN.md) · [Testbevis](docs/ai/TESTBEVIS-OG-DEKNING-2026-11-18.md)
-- [Refleksjonsrapport](docs/REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) · [Dokumentasjonssjekkliste](docs/DOKUMENTASJON-SJEKKLISTE.md)
-- [Lokal Supabase-test](docs/ai/SUPABASE-LOCAL-AUTH-E2E-2026-11-20.md) · [Mobil- og utskriftstest](docs/ai/MOBIL-PRINT-REFLEKSJON-2026-11-20.md)
-- [Gjeldende prosjektstatus](docs/PROSJEKTSTATUS.md) – versjon, tester, deploy og avgrensninger.
+[Dokumentasjonsguide for sensor](docs/OVERSIKT.md) viser vei til produktkrav (PRD), arkitektur, KI-logg, testbeskrivelser, testresultater og øvrig prosjektdokumentasjon. [Prosjektstatus](docs/PROSJEKTSTATUS.md) samler status og avgrensninger.
 
-**Avgrensning:** Dette er en studentprototype, ikke et HR-, journal- eller beslutningssystem. KI-råd må vurderes kritisk av brukeren.
+**Merk:** Dette er en studentprototype. KI-genererte råd skal vurderes kritisk og erstatter ikke lederens egne faglige vurderinger.
