@@ -283,6 +283,17 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq postgresql-client
           fi
+          # Verify the README's entire fresh-database install recipe against real
+          # LOCAL Supabase, then roll it back so the existing isolated test fixture
+          # can be applied unchanged. Never connect to a hosted project here.
+          {
+            printf 'BEGIN;\n'
+            printf '\\i database/SUPABASE-SETUP.sql\n'
+            for step in V20 V20-1 V20-2 V20-3 V20-4 V20-5 V20-6 V20-7 V20-8; do
+              printf '\\i database/migrations/%s-SUPABASE-MIGRATION.sql\n' "$step"
+            done
+            printf 'ROLLBACK;\n'
+          } | psql "${DB_URL}" -X -v ON_ERROR_STOP=1
           psql "${DB_URL}" -X -v ON_ERROR_STOP=1 -f tests/sql/local-supabase-auth-fixture.sql
           psql "${DB_URL}" -X -v ON_ERROR_STOP=1 -f database/migrations/V20-8-SUPABASE-MIGRATION.sql
           psql "${DB_URL}" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema';"
