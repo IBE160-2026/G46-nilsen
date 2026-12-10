@@ -2,22 +2,24 @@
 
 Samtalestøtte er en KI-basert webapplikasjon som hjelper ledere å forberede, øve på og følge opp krevende medarbeidersamtaler. Utviklet i emnet IBE160 Programmering med KI ved Høgskolen i Molde.
 
-## Prøv applikasjonen
+## Alternativ 1: Prøv den publiserte applikasjonen direkte
 
-[Åpne Samtalestøtte](https://g46-nilsen-samtalestotte.onrender.com/).
+**Ingen lokal installasjon, egen database eller egne API-nøkler er nødvendig.** Sensor kan åpne den ferdig publiserte applikasjonen i nettleseren og registrere en brukerkonto med en av invitasjonslenkene nedenfor. Appen benytter allerede konfigurerte tjenester. Begge lenkene går til samme applikasjon, men er tiltenkt hver sin sensor:
 
-Applikasjonen er en nettbasert løsning og kan brukes uten å installeres. For å opprette en konto i den publiserte betaversjonen kreves invitasjon. Følgende registreringslenker er satt av til sensorene:
+[Åpne Samtalestøtte uten invitasjon](https://g46-nilsen-samtalestotte.onrender.com/) (registrering krever invitasjon).
 
 - [Invitasjonslenke 1](https://g46-nilsen-samtalestotte.onrender.com/?invite=Y9U0t2YNK1iqLTEFw8oVMEPT)
 - [Invitasjonslenke 2](https://g46-nilsen-samtalestotte.onrender.com/?invite=cFHerwlPxSTsqGGP3QgK4cnL)
 
-Invitasjonene er beregnet på registrering av hver sin konto og kan bli ugyldige etter bruk eller utløp. Fordi dette er et offentlig GitHub-repo, er lenkene også offentlig synlige. Den publiserte tjenesten er avhengig av at eksterne tjenester er tilgjengelige. En lokal demo uten slike avhengigheter er beskrevet nedenfor.
+Invitasjonene er beregnet på registrering av hver sin konto og kan bli ugyldige etter bruk eller utløp. Fordi dette er et offentlig GitHub-repo, er lenkene også offentlig synlige. Den publiserte tjenesten er avhengig av at eksterne tjenester er tilgjengelige. Lokal installasjon er beskrevet i alternativ 2 nedenfor.
 
 ### Installer som mobilapp (valgfritt)
 
 Åpne nettsiden på mobilen og velg **Innstillinger → Installer Samtalestøtte**. På mobil finner du **Innstillinger** nederst i menyen. Følg installasjonsveiledningen som vises i appen. På iPhone brukes **Del → Legg til på Hjem-skjerm** i Safari. På Android kan du velge **Installer app** i nettleseren, eller installasjonsvalget i Samsung Internet. Appen åpnes da som et eget appvindu. Den kan fortsatt brukes direkte i nettleseren.
 
-## Installer og kjør lokalt
+## Alternativ 2: Installer og kjør applikasjonen lokalt
+
+Dette er et **valgfritt alternativ** for sensor som vil kontrollere kodebasen og kjøre løsningen på egen maskin, eventuelt med egne KI-nøkler og egen database. Det er ikke nødvendig dersom sensor bruker invitasjonslenkene i alternativ 1.
 
 Du trenger Git, Node.js 22–26 og npm. Klon prosjektet og installer avhengighetene:
 
