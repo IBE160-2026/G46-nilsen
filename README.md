@@ -17,20 +17,39 @@ Invitasjonene er beregnet på registrering av hver sin konto og kan bli ugyldige
 
 Åpne nettsiden på mobilen og velg **Innstillinger → Installer Samtalestøtte**. På mobil finner du **Innstillinger** nederst i menyen. Følg installasjonsveiledningen som vises i appen. På iPhone brukes **Del → Legg til på Hjem-skjerm** i Safari. På Android kan du velge **Installer app** i nettleseren, eller installasjonsvalget i Samsung Internet. Appen åpnes da som et eget appvindu. Den kan fortsatt brukes direkte i nettleseren.
 
-## Kjør lokalt uten konto eller API-nøkler
+## Installer og kjør lokalt
 
-Du trenger Git, Node.js 22–26 og npm. Demoen bruker fiktive KI-svar og krever verken API-nøkler, Supabase eller en eksisterende brukerkonto.
+Du trenger Git, Node.js 22–26 og npm. Klon prosjektet og installer avhengighetene:
 
 ```bash
 git clone https://github.com/IBE160-2026/G46-nilsen.git
 cd G46-nilsen
 npm ci
+```
+
+### Kjør sensordemo uten nøkler
+
+```bash
 npm run demo
 ```
 
-Åpne **http://localhost:3000**. Avslutt med `Ctrl+C`.
+Åpne **http://localhost:3000**. Dette er en lokal versjon med fiktive KI-svar, uten behov for API-nøkler, database eller brukerkonto. Den er egnet til å prøve brukergrensesnittet, men gir ikke ekte KI-svar. Stopp serveren med `Ctrl+C`.
 
-For å kjøre løsningen med egne eksterne tjenester kopierer du `.env.example` til `.env`, legger inn nødvendige verdier og kjører `npm start`. Avhengig av funksjonene som skal brukes, trengs en gyldig `OPENAI_API_KEY` eller `OPENROUTER_API_KEY`, og Supabase-konfigurasjon via `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` og `SUPABASE_SECRET_KEY`. Ikke legg hemmelige nøkler i Git.
+### Kjør full applikasjon lokalt med egne tjenester
+
+For å teste ekte KI-svar, registrering, innlogging og lagring av samtaler trenger sensor egne tjenestenøkler og en konfigurert Supabase-database.
+
+1. Opprett et Supabase-prosjekt og klargjør databasen med [grunnoppsettet](database/SUPABASE-SETUP.sql) og de relevante SQL-filene i [database/migrations](database/migrations). Kjør migreringer i riktig rekkefølge i en separat testdatabase.
+2. Kopier `.env.example` til `.env`. Fyll inn `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` og `SUPABASE_SECRET_KEY` fra sensorens eget prosjekt. Legg også inn `OPENAI_API_KEY` eller `OPENROUTER_API_KEY` for ekte KI-svar. Kontroller at `APP_BASE_URL=http://localhost:3000` og `PORT=3000`.
+3. Start den ordinære serveren:
+
+```bash
+npm start
+```
+
+Åpne **http://localhost:3000**. Registrering i betaversjonen krever invitasjon. Opprett en invitasjonslenke mot din egen testdatabase i en ny terminal fra prosjektmappen med `npm run invite`. Åpne den genererte lenken for å registrere en testbruker.
+
+Ikke legg API-nøkler eller innholdet i `.env` i Git. Ekte KI-kall kan medføre kostnader. De publiserte invitasjonslenkene ovenfor gjelder den publiserte betaversjonen, ikke sensorens egen lokale database.
 
 ## Dokumentasjon
 
