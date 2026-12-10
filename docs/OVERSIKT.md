@@ -60,5 +60,5 @@ En grønn CI bekrefter bare kontrollene som faktisk er kjørt. En lokal sensor-d
 1. Bekreft hvilken `main`-commit som faktisk leveres.
 2. Kjør `npm ci`, `npm test` og `npm run audit:submission` fra samme commit; kontroller også tilhørende GitHub Actions-run.
 3. Prøv `npm run demo` som sensor uten nøkler.
-4. Kontroller at rapportens personlige refleksjoner og formelle Canvas-krav er godkjent av studenten.
+4. Kontroller at studenten har godkjent sine personlige refleksjoner og leverer endelig `.md`-rapport i WISEflow innen 15. desember. Faglærer tagger GitHub-repoet separat.
 5. Oppdater bare *gjeldende* statusfiler med ny SHA, resultat og eventuelle forbehold – ikke skriv om eldre revisjoner.
