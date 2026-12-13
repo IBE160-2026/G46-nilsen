@@ -21,7 +21,7 @@ Invitasjonene er beregnet på registrering av hver sin konto og kan bli ugyldige
 
 Dette er et **valgfritt alternativ** for sensor som vil kontrollere kodebasen og kjøre løsningen på egen maskin, eventuelt med egne KI-nøkler og egen database. Det er ikke nødvendig dersom sensor bruker invitasjonslenkene i alternativ 1.
 
-Du trenger Git, npm og Node.js **26 (anbefalt og testet i GitHub Actions)**. Prosjektet angir støtte for Node.js 22–26 i `package.json`; nyere hovedversjoner enn 26 er ikke verifisert. Klon prosjektet og installer avhengighetene:
+Du trenger Git, npm og Node.js **22–26** (`package.json`: `>=22 <27`). Node.js 26 anbefales og brukes i GitHub Actions; faglærer fikk også bestått `npm ci` og `npm test` på Node.js 23.11. Andre Node-versjoner i intervallet er tillatt av prosjektkonfigurasjonen, men er ikke særskilt bekreftet her. Klon prosjektet og installer avhengighetene:
 
 ```bash
 git clone https://github.com/IBE160-2026/G46-nilsen.git
