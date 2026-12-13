@@ -95,7 +95,7 @@ Prosjektet regnes som vellykket når følgende kan etterprøves:
 7. **Utvidet KI-funksjonalitet kan måles separat fra kjernen.** Når live KI er konfigurert, kan systemet registrere modell, responstid, tokenbruk, estimert kostnad og kildebruk. Dette er et tillegg for sammenligning og evaluering, ikke et krav for at kjerneflyten i v1 skal fungere.
 8. **Mobilbruk er en faktisk leveranseflate.** Kjerneflyten skal fungere responsivt på mobil, og løsningen skal kunne installeres som standalone PWA i nettlesere som støtter dette. Pilot-UX og PWA-oppsett kontrolleres i egne regresjonstester, mens fysisk mobiltest brukes som supplement fordi nettleseratferd og installasjon ikke kan verifiseres fullt ut med statiske tester.
 
-Detaljert kobling mellom krav og testfiler finnes i README og `docs/ai/AI-TESTPLAN.md`.
+Krav og akseptansekriterier finnes i [PRD](docs/bmad/PRD.md). Testmetode, dekning og testfiler er dokumentert i [KI-testplanen](docs/ai/AI-TESTPLAN.md) og [dokumentasjonsguiden](docs/OVERSIKT.md). [README](README.md) gir oppstart og kontrollkommandoer.
 
 ## Scope
 
@@ -110,7 +110,7 @@ Første versjon skal demonstrere en sammenhengende og fungerende arbeidsflyt for
 - logge inn, lagre egen historikk og gå tilbake til tidligere arbeid
 - bruke løsningen responsivt på mobil og installere den som PWA der nettleseren støtter dette
 
-Disse delene er bygget i prototypen. Kritiske deler av kjerneflyten er dekket av deterministiske tester og dokumenterte KI-tester, med testspor beskrevet i README og testplanen.
+Disse delene er bygget i prototypen. Kritiske deler av kjerneflyten er dekket av deterministiske tester og dokumenterte KI-tester, med testspor i [KI-testplanen](docs/ai/AI-TESTPLAN.md) og [dokumentasjonsguiden](docs/OVERSIKT.md).
 
 ### Tillegg som er bygget i prototypen
 
