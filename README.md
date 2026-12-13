@@ -21,7 +21,7 @@ Invitasjonene er beregnet på registrering av hver sin konto og kan bli ugyldige
 
 Dette er et **valgfritt alternativ** for sensor som vil kontrollere kodebasen og kjøre løsningen på egen maskin, eventuelt med egne KI-nøkler og egen database. Det er ikke nødvendig dersom sensor bruker invitasjonslenkene i alternativ 1.
 
-Du trenger Git, Node.js 22–26 og npm. Klon prosjektet og installer avhengighetene:
+Du trenger Git, npm og Node.js **26 (anbefalt og testet i GitHub Actions)**. Prosjektet angir støtte for Node.js 22–26 i `package.json`; nyere hovedversjoner enn 26 er ikke verifisert. Klon prosjektet og installer avhengighetene:
 
 ```bash
 git clone https://github.com/IBE160-2026/G46-nilsen.git
@@ -52,6 +52,22 @@ npm start
 Åpne **http://localhost:3000**. Registrering i betaversjonen krever invitasjon. Opprett en invitasjonslenke mot din egen testdatabase i en ny terminal fra prosjektmappen med `npm run invite`. Åpne den genererte lenken for å registrere en testbruker.
 
 Ikke legg API-nøkler eller innholdet i `.env` i Git. Ekte KI-kall kan medføre kostnader. De publiserte invitasjonslenkene ovenfor gjelder den publiserte betaversjonen, ikke sensorens egen lokale database.
+
+## Prosjektstruktur
+
+```text
+G46-nilsen/
+├── index.html, app.js, styles*.css  # Brukergrensesnitt
+├── server.js, src/                   # API, logikk og personvern
+├── data/                             # Temaer og faglig kildegrunnlag
+├── database/                         # SQL-oppsett og migreringer
+├── tests/                            # Automatiske tester
+├── scripts/                          # Demo og støtteverktøy
+├── .github/workflows/                # GitHub Actions
+└── docs/                             # Krav, arkitektur, KI-logg og testbevis
+```
+
+Se [dokumentkartet](docs/DOKUMENTKART.md) for hvilke dokumenter som er gjeldende, hvilke som er historiske, og hvor sensor finner sentrale leveranser.
 
 ## Dokumentasjon og kontroll
 
