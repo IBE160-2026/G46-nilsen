@@ -1,8 +1,19 @@
 # Samtalestøtte – prosjektstatus
 
-**Statuskontroll 06.12.2026 (GitHub-innleveringsgrunnlag, ikke produksjonsgodkjenning).** Denne siden skiller siste kontrollerte innleveringskandidat fra eldre, daterte utviklingsbevis. Se [README](../README.md) for nøkkelfri oppstart og [dokumentasjonsguiden](OVERSIKT.md) for dokumentenes roller. For senere commits skal siste resultat kontrolleres direkte i [GitHub Actions på `main`](https://github.com/IBE160-2026/G46-nilsen/actions/workflows/quality-gate.yml), ikke utledes fra denne teksten.
+**Oppdatert statuskontroll 13.12.2026 (studentprototype, ikke produksjonsgodkjenning).** Se [README](../README.md) for oppstart og [dokumentasjonsguiden](OVERSIKT.md) for krav- og testspor. Kontroller alltid den nyeste innleveringscommiten i [GitHub Actions på `main`](https://github.com/IBE160-2026/G46-nilsen/actions/workflows/quality-gate.yml), ikke bare eldre testbevis nedenfor.
 
-## Sist kontrollert innleveringsversjon – 06.12.2026
+## Aktuell innleveringsstatus – kontroll 13.12.2026
+
+- **Verifisert kodegrunnlag:** `main`-commit `b0aac45be50f24c04a5f6f1dd669c1e2564cbae9` besto [Quality Gate #48551809292](https://github.com/IBE160-2026/G46-nilsen/actions/runs/48551809292), **5 av 5 jobber** (ren installasjon/demo, deterministiske tester, lokal Supabase/Auth/RLS, PostgreSQL og offline-pakke).
+- **Nyere dokumentasjonsendringer:** README-commit `30296c2a6d74b0804136948ffc3e0b3241503092` hadde også [grønn Quality Gate](https://github.com/IBE160-2026/G46-nilsen/actions/runs/49167948334). Senere README-endring `e24c84a6bc021dd47797bffce11ae7d714873f6e` og ytterligere dokumentasjonsendringer må kontrolleres mot deres **egne** GitHub-kjøringer før endelig SHA fryses.
+- **Render:** Deploy `dep-dcfgrbetlv9c73dguhog` ble bekreftet `live` 13.12.2026 med kodecommit `b0aac45be50f24c04a5f6f1dd669c1e2564cbae9`. Nyere dokumentasjonscommits er ikke påstått deployet til Render; applikasjonskoden i disse er uendret.
+- **Sensor:** [README](../README.md) beskriver både publisert app med invitasjonslenker og lokal oppstart, inkludert demo uten nøkler. Sjekk lenkenes tilgjengelighet ved vurdering; de er offentlige og kan brukes én gang.
+- **Formalia:** Studenten har opplyst 13.12.2026 at refleksjonsnotatet er levert i WISEflow. GitHub-utkastet er historisk arbeidsmateriale, ikke bekreftelse på innholdet som faktisk ble levert. KI-erklæringens status og eksakt frist er ikke verifisert her. Faglærer skal etter opplysningene tagge repoet 15. desember.
+- **Grenser:** Grønne tekniske tester er ikke uavhengig godkjenning av live KI-råd. Reell installasjon på lukket nett er fortsatt ikke ferdig sikkerhets- og driftsgodkjent.
+
+## Historiske kontroller – 06.12.2026
+
+### Historisk innleveringskandidat – 06.12.2026
 
 - **Kontrollert `main`-commit før denne dokumentasjonsjusteringen:** `0efc557bc85dba83091c26490fbe0a4b99faead1`; [Quality Gate #47669903888](https://github.com/IBE160-2026/G46-nilsen/actions/runs/47669903888) er **completed/success, 5/5 jobber**. Jobbene omfatter nøkkelfri ren installasjon og faktisk demooppstart, deterministisk nettleser-/API-kontroll, lokal Auth/PostgREST/RLS, PostgreSQL og offline-bundle. Dette er **tekniske tester**, ikke kvalitetsgaranti for levende KI eller Canvas-godkjenning.
 - **Sensorstien:** [README](../README.md) starter sensordemo uten nøkler; [dokumentasjonsguiden](OVERSIKT.md) gir de viktigste krav-, prosess- og testsporene. Tre kontrollerbare KI-styringsforløp er samlet i guiden med konkrete PR-, kode- og CI-lenker. De opprinnelige utviklingsbevisene er bevart.
@@ -49,10 +60,10 @@
 
 ## Gjenstående sluttkontroll
 
-- [ ] Bekreft formell Canvas-frist, innleveringsfelt, rapportformat og eventuelle KI-erklæringer. Lastet opp sensorveiledning bekrefter 70 % prosjekt/applikasjon og 30 % refleksjon, men ikke disse Canvas-formalia.
-- [ ] Studenten leser og godkjenner egen [refleksjonsrapport](REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md), som nå er strammet inn uten å endre den personlige konklusjonen. Studentopplysninger i offentlig repo forblir plassholdere.
-- [ ] Velg endelig `main`-SHA; kjør `npm ci`, `npm test`, `npm run audit:submission` og bekreft grønn Quality Gate **på den valgte versjonen**.
-- [ ] Prøv sensordemoen fra ren installasjon på den endelige SHA-en. Ved levering av Render-lenke må forskjellen mellom GitHub og siste verifiserte deploy avklares eksplisitt.
+- [x] Refleksjonsnotat levert i WISEflow, opplyst av studenten 13.12.2026; faktisk kvittering og filinnhold er ikke kontrollert i dette repoet.
+- [ ] Kontroller om KI-erklæringen har eget leveringskrav og om den er levert, samt eksakt WISEflow-frist.
+- [ ] Velg og noter endelig 40-tegns SHA på `main` etter siste dokumentasjonsendringer; kontroller at tilhørende GitHub Quality Gate er grønn.
+- [ ] Unngå nye funksjonsendringer før faglærers tagging 15. desember. Kontroller eventuelt invitasjonslenkene for sensor.
 
 Se [aktiv innleveringssjekkliste](DOKUMENTASJON-SJEKKLISTE.md) for detaljer.
 
