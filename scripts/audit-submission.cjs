@@ -13,7 +13,7 @@ const required=[
   "README.md","package.json","docs/bmad/PRD.md",
   "docs/ai/SENSOR-KJERNEFLYT-E2E-2026-11-20.md",
   "docs/ai/TESTBEVIS-OG-DEKNING-2026-11-18.md",
-  "docs/REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md",
+  "docs/REFLEKSJONSRAPPORT-ENDLIG.md",
   "docs/ai/MOBIL-PRINT-REFLEKSJON-2026-11-20.md",
   "docs/ai/SUPABASE-LOCAL-AUTH-E2E-2026-11-20.md",
   "tests/test-sensor-journey-browser.cjs",
@@ -37,7 +37,7 @@ else{
   const matrix=read("docs/ai/SENSOR-KJERNEFLYT-E2E-2026-11-20.md");
   const readme=read("README.md");
   const pkg=JSON.parse(read("package.json"));
-  const report=read("docs/REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md");
+  const report=read("docs/REFLEKSJONSRAPPORT-ENDLIG.md");
   const ids=[...prd.matchAll(/^## ((?:FR|AI|NFR)-[A-Z0-9-]+)\s*[–-]/gm)].map(x=>x[1]);
   const matrixIds=[...matrix.matchAll(/^\| ((?:FR|AI|NFR)-[A-Z0-9-]+)\s*[–-]/gm)].map(x=>x[1]);
   check(ids.length===36&&new Set(ids).size===36,"PRD has exactly 36 unique requirement headings");
@@ -51,16 +51,16 @@ else{
     "README documents both offline demo and automated tests");
   check(readme.includes("DOKUMENTASJON-SJEKKLISTE.md"),
     "README links to current documentation checklist");
-  check(readme.includes("REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md"),
+  check(readme.includes("REFLEKSJONSRAPPORT-ENDLIG.md"),
     "README links to the school-template reflection report");
   check(readme.includes("SUPABASE-LOCAL-AUTH-E2E-2026-11-20.md"),
     "README cites actual LOCAL Supabase evidence");
   check(readme.includes("MOBIL-PRINT-REFLEKSJON-2026-11-20.md"),
     "README cites mobile/print evidence");
-  check(report.includes("**Student:** [Fyll inn navn/studentnummer for endelig levering]"),
+  check(report.includes("**Student:** [Fyll inn studentopplysninger før WISEflow-innlevering]"),
     "Public repository retains private student number as a placeholder");
-  check(/arbeidsutkast/i.test(report)&&/(ikke innlevert|ingen påstand om innlevering)/i.test(report),
-    "Reflection draft is not falsely labeled submitted");
+  check(report.includes("## 1. Gruppeinformasjon") && report.includes("## 2. Utviklingsprosessen"),
+    "User-confirmed reflection includes core school-template sections");
   const words=report.trim().split(/\s+/).length;
   const gitSha=git("rev-parse","HEAD");
   const branch=process.env.GITHUB_HEAD_REF||git("branch","--show-current")||"(detached HEAD)";
@@ -68,7 +68,7 @@ else{
   console.log("Repository: IBE160-2026/G46-nilsen");
   console.log("Checked out branch: "+branch+"; HEAD: "+gitSha);
   console.log("Requirements: "+ids.length+" PRD headings, "+matrixIds.length+" matrix rows.");
-  console.log("Reflection working draft: approximately "+words+" whitespace-separated words (not a Canvas word-limit claim).");
+  console.log("User-confirmed reflection: approximately "+words+" whitespace-separated words (WISEflow upload not independently verified).");
   checks.forEach(x=>console.log((x.ok?"PASS  ":"FAIL  ")+x.label));
   if(strict){
     const target=(process.env.SUBMISSION_TARGET_COMMIT||"").trim();
