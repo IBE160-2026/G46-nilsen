@@ -135,7 +135,7 @@ const followupQuestion="Hvordan følger jeg opp dersom medarbeideren er uenig?";
     if(width>640){
       assert.ok(hero.copy.left>=hero.img.right-3 && hero.intro.left>=hero.img.right-3,
         "Hero text fell under/over image at "+width+"px: "+JSON.stringify(hero));
-      assert.ok(hero.mask.includes('gradient') && hero.mask.includes('transparent 100%'),
+      assert.ok(hero.mask.includes('gradient') && /(?:transparent|rgba\(0, 0, 0, 0\)) 100%/.test(hero.mask),
         "Hero right edge is not softly faded at "+width+"px: "+hero.mask);
     } else {
       assert.ok(hero.copy.bottom<=hero.img.top+3,
