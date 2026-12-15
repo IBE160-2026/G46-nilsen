@@ -5,7 +5,7 @@
 ## Før innlevering
 
 - [ ] **Følg bekreftet eksamensinformasjon:** GitHub-koden skal bli liggende i repoet og tagges av faglærer 15. desember. Refleksjonsrapporten leveres separat som `.md` i WISEflow 15. desember. Fyll ut KI-erklæringen. Kontroller eventuell eksakt frist/klokkeslett i WISEflow.
-- [ ] **Les og godkjenn refleksjonsrapporten personlig:** [historisk hovedutkast i GitHub](REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) er ikke nødvendigvis samme fil som den endelige, personlige `.md`-rapporten. Kontroller malen og at riktig revidert fil lastes opp på WISEflow. Ikke legg studentnummer i offentlig GitHub.
+- [x] **Refleksjonsrapport:** Studenten har bekreftet at [den maltilpassede versjonen](REFLEKSJONSRAPPORT-ENDLIG.md) er den som ble levert i WISEflow. Den offentlige GitHub-kopien inneholder ikke verifiserte private innleveringsmetadata. Ikke legg studentnummer i offentlig GitHub.
 - [ ] **Frys innleveringsversjonen:** noter nøyaktig 40-tegns commit-SHA på `main` og unngå nye endringer etter sluttkontrollen.
 - [ ] **Kontroller samme SHA:** `npm ci`, `npm test`, `npm run audit:submission` og grønn GitHub Quality Gate på versjonen som leveres.
 - [ ] **Kjør sensoroppskriften:** `npm run demo` uten nøkler og kontroller at den åpnes på `http://localhost:3000`.
