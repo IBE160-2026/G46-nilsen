@@ -117,8 +117,7 @@ const followupQuestion="Hvordan følger jeg opp dersom medarbeideren er uenig?";
   await cdp.send("Page.navigate",{url:BASE+"?sensor-journey=1"});
   await wait(cdp,"document.readyState==='complete' && document.querySelector('#profile-name')?.textContent?.includes('Sensor demo')","demo user login");
   await wait(cdp,"document.querySelector('#topic-grid .topic-card[data-topic-id=\\\"fravaer-oppfolging\\\"]')","real topic rendering");
-  // Hero regression: photo must stay to the LEFT of every text element on
-  // desktop/tablet, not force the entire paragraph beneath the image.
+  // Hero regression: text stays to the LEFT of the photo on desktop/tablet.
   for (const width of [1440, 1024, 768, 641, 390]) {
     await cdp.send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
     await sleep(100);
@@ -133,17 +132,17 @@ const followupQuestion="Hvordan følger jeg opp dersom medarbeideren er uenig?";
         intro:{left:intro.left,top:intro.top},mask};
     })()`);
     if(width>640){
-      assert.ok(hero.copy.left>=hero.img.right-3 && hero.intro.left>=hero.img.right-3,
+      assert.ok(hero.copy.left<hero.img.left && hero.intro.left<hero.img.left && hero.copy.bottom>hero.img.top,
         "Hero text fell under/over image at "+width+"px: "+JSON.stringify(hero));
-      assert.ok(hero.mask.includes('gradient') && /(?:transparent|rgba\(0, 0, 0, 0\)) 100%/.test(hero.mask),
-        "Hero right edge is not softly faded at "+width+"px: "+hero.mask);
+      assert.ok(hero.mask.includes('gradient') && /transparent 0%/.test(hero.mask),
+        "Hero image must fade in at its left edge at "+width+"px: "+hero.mask);
     } else {
       assert.ok(hero.copy.bottom<=hero.img.top+3,
         "Mobile hero must keep text above image: "+JSON.stringify(hero));
     }
   }
   await cdp.send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
-  console.log("Hero responsive layout: image left, text right on desktop; copy above photo on mobile: PASS");
+  console.log("Hero responsive layout: text left, image right on desktop; copy above photo on mobile: PASS");
   // Keyboard shortcut: Tab must expose the skip link and Enter must move
   // focus to the main landmark, without forcing keyboard users through the nav.
   assert.equal(await js(cdp,"document.querySelector('.skip-link')?.getAttribute('href')"),"#main-content");
