@@ -778,20 +778,25 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
   }
 }
 
-/* v20.11.15: One real paragraph flows around the right-hand image.
-   Native float replaces JS splitting, duplicated text and prior hero overrides.
-   The image keeps its original generous width and 220px crop on desktop. */
+/* Hero: two explicit columns keep all copy to the right of the image.
+   A float allowed text to slip underneath the image at narrower widths.
+   The image fade is defined in styles-core-02-forms.css. */
 #home-view { container-type: inline-size; }
 @media (min-width: 641px) {
   #home-view .hero-panel {
-    display: flow-root;
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+    column-gap: 16px;
     min-height: 220px;
   }
   #home-view .hero-visual {
-    float: right;
-    width: 55%;
+    grid-column: 1;
+    float: none;
+    width: 100%;
+    min-width: 0;
     height: 220px;
-    margin: 0 0 0 16px;
+    margin: 0;
     position: relative;
     overflow: hidden;
   }
@@ -803,10 +808,14 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
     object-position: center center;
   }
   #home-view .hero-copy {
-    position: static;
+    grid-column: 2;
+    position: relative;
     max-width: none;
     min-width: 0;
-    padding: 22px 12px 22px 0;
+    padding: 18px 12px 18px 0;
+  }
+  #home-view .hero-copy h1 {
+    overflow-wrap: break-word;
   }
   #home-view .hero-copy > p[data-content-key="home.hero.intro"] {
     width: auto;
