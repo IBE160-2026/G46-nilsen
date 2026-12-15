@@ -806,6 +806,8 @@ html[data-theme="dark"] .sidebar .nav-logo-glyph img {
     height: 100%;
     object-fit: cover;
     object-position: center center;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 78%, transparent 100%);
   }
   #home-view .hero-copy {
     grid-column: 2;
