@@ -17,7 +17,7 @@
 | Kontrollere KI-bruk | [KI-logg](ai/AI-LOGG-SAMTALESTOTTE.md) | KI-bidrag, feil, læring og menneskelig kontroll |
 | Kontrollere testmetode og testbevis | [Testbevis – kort oversikt](TESTBEVIS-OVERSIKT.md), [KI-testplan](ai/AI-TESTPLAN.md), [detaljregister](ai/TESTBEVIS-OG-DEKNING-2026-11-18.md) | Testtyper, resultatgrunnlag og begrensninger |
 | Vurdere kilder | [Kildebank](SOURCEBANK.md), [kildedekning](KILDEDEKNING-OG-SPORBARHET-2026-11-20.md) | Kildehierarki og sporbarhet, ikke ekstern juridisk godkjenning |
-| Lese studentens refleksjon | [Solo-refleksjonsrapport](REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) | Hovedutkast etter skolens mal |
+| Lese studentens refleksjon | [Refleksjonsrapport – valgt innleveringsversjon](REFLEKSJONSRAPPORT-ENDLIG.md) | Versjonen studenten har bekreftet ble brukt i WISEflow (personopplysninger håndteres separat) |
 | Kontrollere innleveringen | [Dokumentasjonssjekkliste](DOKUMENTASJON-SJEKKLISTE.md) | Utestående formaliteter og endelig SHA-kontroll |
 
 ### Tre konkrete KI-styringsforløp – les disse før du vurderer prosesskriteriet
@@ -30,7 +30,7 @@ Disse eksemplene peker til **faktiske tester og commits/PR-er**, ikke rekonstrue
 | **Falsk personvernvarsling for «Begge» (25.11):** Brukeren oppdaget at et alminnelig ord ble behandlet som personnavn. Kravet var å redusere feilvarsling uten å svekke reell personvernbeskyttelse. | [Merget PR #16](https://github.com/IBE160-2026/G46-nilsen/pull/16), [personverntester](../tests/test-privacy.js), [grønn `main`-kjøring](https://github.com/IBE160-2026/G46-nilsen/actions/runs/45662862335). | Produktobservasjon → testbar feil → målrettet kodeendring, uten å fjerne personvernkontrollen. |
 | **CSS-gjeld og regresjonsrisiko (30.11):** Studenten krevde opprydding i overstyringer, men uten tap av fungerende design. Store automatisk foreslåtte ombygginger ble ikke akseptert uten nettleserbasert kontroll. | [Merget PR #38](https://github.com/IBE160-2026/G46-nilsen/pull/38), [CSS-revisjon](CSS-REVISJON-2026-11-18.md), [Chrome-regresjonstest](../tests/test-css-browser-regression.cjs) og [nyeste kontrollerte `main`](https://github.com/IBE160-2026/G46-nilsen/actions/runs/47669903888). | Begrunnet reduksjon av 189 unødvendige `!important` ved den konkrete revisjonen; testet før/etter-visning. Gjenværende CSS-gjeld er fortsatt dokumentert. |
 
-**Metodegrense:** Git- og CI-spor dokumenterer arbeid og tekniske resultater, ikke alle opprinnelige instruksjoner ordrett. BMAD ble formalisert etter at prototypen startet, noe [implementeringsplanen](bmad/IMPLEMENTATION-PLAN-BMAD.md) og [refleksjonsrapporten](REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) forklarer. Menneskelig kvalitativ evaluering av KI-svar er dokumentert i [pilotfunnene](BRUKERTEST-FUNN-OG-BACKLOG.md), men utgjør ikke en uavhengig juridisk ekspertvalidering.
+**Metodegrense:** Git- og CI-spor dokumenterer arbeid og tekniske resultater, ikke alle opprinnelige instruksjoner ordrett. BMAD ble formalisert etter at prototypen startet, noe [implementeringsplanen](bmad/IMPLEMENTATION-PLAN-BMAD.md) og [refleksjonsrapporten](REFLEKSJONSRAPPORT-ENDLIG.md) forklarer. Menneskelig kvalitativ evaluering av KI-svar er dokumentert i [pilotfunnene](BRUKERTEST-FUNN-OG-BACKLOG.md), men utgjør ikke en uavhengig juridisk ekspertvalidering.
 
 For å skille hoveddokumenter fra tidligere utkast og daterte revisjoner, se [dokumentkartet](DOKUMENTKART.md).
 
