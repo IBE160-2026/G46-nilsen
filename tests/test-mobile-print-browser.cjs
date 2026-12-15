@@ -169,9 +169,9 @@ async function touch(cdp,selector) {
     console.log("Image preview "+width+": full illustration inside dialog and no close button overlay: PASS");
 
   }
-  // Desktop/tablet: one real paragraph in a stable RIGHT column.
+  // Desktop/tablet: one real paragraph in a stable LEFT column.
   // A float allowed text to fall below the photo, so this tests the actual
-  // approved left-image / right-text grid at both sidebar widths.
+  // approved left-text / right-image grid at both sidebar widths.
   for(const width of [700, 768, 850, 900, 1100, 1120, 1280, 1440, 1705, 1920]){
     await cdp.send("Emulation.setDeviceMetricsOverride",{
       width,height:900,screenWidth:width,screenHeight:900,deviceScaleFactor:1,mobile:false
@@ -215,11 +215,12 @@ async function touch(cdp,selector) {
           imageLeft:imageRect.left,
           imageRight:imageRect.right,
           copyLeft:copyRect.left,
+          copyRight:copyRect.right,
           normalText:original,
           normalCount:normal.length,
           extendedCount:extended.length,
-          normalTextRightOfPhoto:normal.every(x=>x.left>=imageRect.right-2),
-          extendedTextRightOfPhoto:extended.every(x=>x.left>=imageRect.right-2),
+          normalTextLeftOfPhoto:normal.every(x=>x.right<=imageRect.left+2),
+          extendedTextLeftOfPhoto:extended.every(x=>x.right<=imageRect.left+2),
           screen:document.documentElement.clientWidth
         };
       })()`);
@@ -228,12 +229,12 @@ async function touch(cdp,selector) {
       assert.ok(hero.visualBeforeCopy,"Photo must precede the text in DOM");
       assert.equal(hero.floatSide,"none","Legacy float would let text move below image: "+JSON.stringify(hero));
       assert.equal(hero.panelDisplay,"grid","Desktop hero must use stable two-column grid: "+JSON.stringify(hero));
-      assert.ok(hero.imageRatio>=.25 && hero.imageHeight>=215 && hero.imageLeft<hero.copyLeft,
-        "Large LEFT-side image must remain visible: "+JSON.stringify(hero));
+      assert.ok(hero.imageRatio>=.25 && hero.imageHeight>=215 && hero.copyRight<=hero.imageLeft+2,
+        "Large RIGHT-side image must remain visible: "+JSON.stringify(hero));
       assert.ok(hero.normalCount>=1 && hero.extendedCount>=hero.normalCount &&
-        hero.normalTextRightOfPhoto && hero.extendedTextRightOfPhoto,
-        "Text must stay in its RIGHT column, even with long translated text: "+JSON.stringify(hero));
-      console.log("Desktop hero "+width+" collapsed="+collapsed+": image left, all text right: PASS");
+        hero.normalTextLeftOfPhoto && hero.extendedTextLeftOfPhoto,
+        "Text must stay in its LEFT column, even with long translated text: "+JSON.stringify(hero));
+      console.log("Desktop hero "+width+" collapsed="+collapsed+": text left, image right: PASS");
     }
   }
 
