@@ -71,6 +71,6 @@ Se [dokumentkartet](docs/DOKUMENTKART.md) for hvilke dokumenter som er gjeldende
 
 ## Dokumentasjon og kontroll
 
-Sensor kan kontrollere kode og tester med `npm test` og `npm run audit:submission`. Testene er dokumentert i [lokal Supabase-integrasjon](docs/ai/SUPABASE-LOCAL-AUTH-E2E-2026-11-20.md) og [mobil- og utskriftskontroll](docs/ai/MOBIL-PRINT-REFLEKSJON-2026-11-20.md). Se [dokumentasjonsguiden](docs/OVERSIKT.md) for PRD, arkitektur og KI-logg, [prosjektstatus](docs/PROSJEKTSTATUS.md) for status, [dokumentasjonssjekklisten](docs/DOKUMENTASJON-SJEKKLISTE.md) for innleveringskontroll og [refleksjonsutkastet](docs/REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) for rapportarbeidet.
+Sensor kan kontrollere kode og tester med `npm test` og `npm run audit:submission`. Testene er dokumentert i [lokal Supabase-integrasjon](docs/ai/SUPABASE-LOCAL-AUTH-E2E-2026-11-20.md) og [mobil- og utskriftskontroll](docs/ai/MOBIL-PRINT-REFLEKSJON-2026-11-20.md). Se [dokumentasjonsguiden](docs/OVERSIKT.md) for PRD, arkitektur og KI-logg, [prosjektstatus](docs/PROSJEKTSTATUS.md) for status, [dokumentasjonssjekklisten](docs/DOKUMENTASJON-SJEKKLISTE.md) for innleveringskontroll og [refleksjonsrapporten](docs/REFLEKSJONSRAPPORT-ENDLIG.md) for studentens valgte innleveringsversjon.
 
 **Merk:** Dette er en studentprototype. KI-genererte råd skal vurderes kritisk og erstatter ikke lederens egne faglige vurderinger.
