@@ -169,7 +169,9 @@ async function touch(cdp,selector) {
     console.log("Image preview "+width+": full illustration inside dialog and no close button overlay: PASS");
 
   }
-  // Desktop browser at roughly half-width: text and image must not overlap.
+  // Desktop/tablet: one real paragraph in a stable RIGHT column.
+  // A float allowed text to fall below the photo, so this tests the actual
+  // approved left-image / right-text grid at both sidebar widths.
   for(const width of [700, 768, 850, 900, 1100, 1120, 1280, 1440, 1705, 1920]){
     await cdp.send("Emulation.setDeviceMetricsOverride",{
       width,height:900,screenWidth:width,screenHeight:900,deviceScaleFactor:1,mobile:false
@@ -184,14 +186,14 @@ async function touch(cdp,selector) {
       await js(cdp,"new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))");
       const hero=await js(cdp,`(()=>{
         const panel=document.querySelector('#home-view .hero-panel');
-        const p=panel.querySelector('.hero-copy p[data-content-key="home.hero.intro"]');
+        const copy=panel.querySelector('.hero-copy');
+        const p=copy.querySelector('p[data-content-key="home.hero.intro"]');
         const visual=panel.querySelector('.hero-visual');
         const image=visual.querySelector('img');
         const original=p.textContent;
         const imageRect=image.getBoundingClientRect();
+        const copyRect=copy.getBoundingClientRect();
         const panelRect=panel.getBoundingClientRect();
-        const overlaps=(a,b)=>a.left<b.right-1 && a.right>b.left+1 &&
-          a.top<b.bottom-1 && a.bottom>b.top+1;
         const lines=()=>{
           const range=document.createRange();
           range.selectNodeContents(p);
@@ -199,42 +201,39 @@ async function touch(cdp,selector) {
             .map(x=>({left:x.left,right:x.right,top:x.top,bottom:x.bottom}));
         };
         const normal=lines();
-        // Probe long translated/admin text: it must continue below the
-        // float in the SAME paragraph and recover the full usable width.
         p.textContent=(original+" ").repeat(8).trim();
         const extended=lines();
         p.textContent=original;
-        const beneath=extended.filter(x=>x.top>=imageRect.bottom-1);
         return {
           textNodeCount:panel.querySelectorAll('p[data-content-key="home.hero.intro"]').length,
           duplicateCount:panel.querySelectorAll('.hero-intro-rest,.hero-intro-lead').length,
-          visualBeforeCopy:visual.compareDocumentPosition(panel.querySelector('.hero-copy')) & Node.DOCUMENT_POSITION_FOLLOWING,
+          visualBeforeCopy:visual.compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING,
           panelDisplay:getComputedStyle(panel).display,
           floatSide:getComputedStyle(visual).float,
           imageRatio:imageRect.width/panelRect.width,
-          imageAtRight:imageRect.right>=panelRect.right-3,
           imageHeight:imageRect.height,
-          normalText:original,normalLines:normal,
+          imageLeft:imageRect.left,
+          imageRight:imageRect.right,
+          copyLeft:copyRect.left,
+          normalText:original,
+          normalCount:normal.length,
           extendedCount:extended.length,
-          normalCollision:normal.some(x=>overlaps(x,imageRect)),
-          extendedCollision:extended.some(x=>overlaps(x,imageRect)),
-          flowsBelowImage:beneath.some(x=>x.right>imageRect.left+10),
-          beneathCount:beneath.length,
+          normalTextRightOfPhoto:normal.every(x=>x.left>=imageRect.right-2),
+          extendedTextRightOfPhoto:extended.every(x=>x.left>=imageRect.right-2),
           screen:document.documentElement.clientWidth
         };
       })()`);
       assert.equal(hero.textNodeCount,1,"Exactly one source introduction is allowed: "+JSON.stringify(hero));
       assert.equal(hero.duplicateCount,0,"No split or duplicated text blocks: "+JSON.stringify(hero));
-      assert.ok(hero.visualBeforeCopy,"Photo must precede text in DOM for native floating");
-      assert.equal(hero.floatSide,"right","Photo must float right: "+JSON.stringify(hero));
-      assert.equal(hero.panelDisplay,"flow-root","Native wrap must own a float formatting context: "+JSON.stringify(hero));
-      assert.ok(hero.imageRatio>=.46 && hero.imageAtRight && hero.imageHeight>=215,
-        "Original large right-hand image must remain visible: "+JSON.stringify(hero));
-      assert.ok(!hero.normalCollision && !hero.extendedCollision,
-        "Rendered introduction overlaps photo: "+JSON.stringify(hero));
-      assert.ok(hero.flowsBelowImage && hero.beneathCount>=1,
-        "Long introduction must continue at FULL width below image: "+JSON.stringify(hero));
-      console.log("Desktop hero "+width+" collapsed="+collapsed+": native paragraph wraps around photo: PASS");
+      assert.ok(hero.visualBeforeCopy,"Photo must precede the text in DOM");
+      assert.equal(hero.floatSide,"none","Legacy float would let text move below image: "+JSON.stringify(hero));
+      assert.equal(hero.panelDisplay,"grid","Desktop hero must use stable two-column grid: "+JSON.stringify(hero));
+      assert.ok(hero.imageRatio>=.25 && hero.imageHeight>=215 && hero.imageLeft<hero.copyLeft,
+        "Large LEFT-side image must remain visible: "+JSON.stringify(hero));
+      assert.ok(hero.normalCount>=1 && hero.extendedCount>=hero.normalCount &&
+        hero.normalTextRightOfPhoto && hero.extendedTextRightOfPhoto,
+        "Text must stay in its RIGHT column, even with long translated text: "+JSON.stringify(hero));
+      console.log("Desktop hero "+width+" collapsed="+collapsed+": image left, all text right: PASS");
     }
   }
 
