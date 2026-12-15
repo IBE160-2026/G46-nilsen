@@ -15,7 +15,7 @@ Dette er et orienteringskart for Samtalestøttes dokumentasjon, ikke en alternat
 | KI-bruk | [KI-logg](ai/AI-LOGG-SAMTALESTOTTE.md) |
 | Testmetode og evidens | [KI-testplan](ai/AI-TESTPLAN.md), [testbevis](ai/TESTBEVIS-OG-DEKNING-2026-11-18.md) |
 | Faggrunnlag | [Kildebank](SOURCEBANK.md), [kildedekning](KILDEDEKNING-OG-SPORBARHET-2026-11-20.md) |
-| Studentens refleksjon | [Hovedutkast etter skolens mal](REFLEKSJONSRAPPORT-MAL-TILPASSET-SOLO.md) |
+| Studentens refleksjon | [Valgt endelig refleksjonsrapport](REFLEKSJONSRAPPORT-ENDLIG.md) |
 
 ## Dokumenter med ulike roller – ikke likestill dem
 
@@ -25,7 +25,7 @@ Dette er et orienteringskart for Samtalestøttes dokumentasjon, ikke en alternat
 
 **Historiske revisjoner, testprotokoller og milepæler:** Daterte dokumenter som `docs/REVISJON-IBE160-2026-11-18.md`, `docs/INNLEVERINGSKONTROLL-2026-11-20.md`, `docs/CSS-REVISJON-2026-11-18.md`, `docs/BRUKERTEST-*.md` og de daterte `docs/ai/`-rapportene. Disse kan beskrive tidligere feil, åpne PR-er og mellomliggende resultater. Les dem med deres opprinnelige dato.
 
-**Tidligere refleksjonsutkast:** `docs/REFLEKSJONSRAPPORT-UTKAST.md`, `docs/REFLEKSJONSRAPPORT-KONSENTRERT-UTKAST.md`, `docs/REFLECTION-NOTES-v20.md` og `docs/REFLEKSJONSADDENDUM-2026-11-02.md` er prosessdokumentasjon, **ikke** konkurrerende innleveringsrapporter.
+**Historiske refleksjonsnotater:** `docs/REFLECTION-NOTES-v20.md` og `docs/REFLEKSJONSADDENDUM-2026-11-02.md` er utviklingsspor, **ikke** konkurrerende innleveringsrapporter. Tidligere rapportutkast er fjernet fra gjeldende filtre, men kan fortsatt finnes i Git-historikken.
 
 **Arkiv:** `docs/archive/` inneholder bevarte eldre versjoner av README, sjekkliste og prosjektstatus. [Dokumentasjonsrevisjonen 25.11](DOKUMENTASJONSREVISJON-2026-11-25.md) er et mer detaljert fil-for-fil-register for daværende status.
 
